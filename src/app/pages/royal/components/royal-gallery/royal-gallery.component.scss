@@ -1,0 +1,237 @@
+.gallery-wall-section {
+  position: relative;
+  background-color: #f6f1e6;
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(4rem, 7vw, 5.5rem);
+  overflow: hidden;
+}
+
+.floral-wallpaper {
+  position: absolute;
+  inset: 0;
+  opacity: 0.24;
+  background-image:
+    radial-gradient(circle at 20px 20px, rgba(168, 122, 92, 0.25) 2px, transparent 2.5px),
+    radial-gradient(circle at 60px 60px, rgba(168, 122, 92, 0.2) 1.5px, transparent 2px);
+  background-size: 80px 80px;
+  pointer-events: none;
+}
+
+.top-garland {
+  position: relative;
+  z-index: 2;
+  width: min(55vw, 240px);
+  margin: 0 auto 0.75rem;
+
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+}
+
+.wall-header {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin-bottom: 2rem;
+  padding-inline: 16px;
+}
+
+.wall-kicker {
+  margin: 0 0 0.35rem;
+  font-family: 'Noto Sans Gujarati', 'Cinzel', serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: #701c24;
+}
+
+.wall-title {
+  margin: 0;
+  font-family: 'Cormorant Garamond', 'Noto Serif Gujarati', serif;
+  font-size: clamp(1.9rem, 4vw, 2.75rem);
+  font-weight: 600;
+  color: #461016;
+}
+
+.rail-wrapper {
+  position: relative;
+  z-index: 2;
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+.hanging-rail {
+  height: 7px;
+  width: 100%;
+  background: linear-gradient(180deg, #8b1e28 0%, #5b1017 65%, #37070c 100%);
+  box-shadow: 0 4px 10px rgba(42, 8, 12, 0.28);
+}
+
+.frames-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3.2vw, 2.75rem);
+  align-items: start;
+  padding-inline: clamp(16px, 4vw, 42px);
+}
+
+.hanging-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+}
+
+.hanging-unit.is-visible {
+  animation: gentleSwing 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes gentleSwing {
+  0% {
+    opacity: 0;
+    transform: rotate(-2.5deg) translateY(16px);
+  }
+  55% {
+    opacity: 1;
+    transform: rotate(1.1deg) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(0deg) translateY(0);
+  }
+}
+
+.hanger-cords {
+  position: relative;
+  width: 120px;
+  height: 40px;
+  margin-top: -5px;
+
+  svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+}
+
+.nail-dot {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f5d88f, #9c6a16);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+.wood-frame {
+  width: 100%;
+  background-color: #faf6ee;
+  border: 11px solid #65141c;
+  border-radius: 3px;
+  padding: clamp(0.85rem, 1.8vw, 1.15rem);
+  box-shadow:
+    0 18px 34px rgba(38, 12, 15, 0.2),
+    inset 0 0 0 1px rgba(200, 146, 43, 0.45),
+    0 0 0 1.5px #440c11;
+  transition: transform 0.25s ease;
+}
+
+.photo-frame-btn {
+  cursor: pointer;
+  text-align: center;
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-4px);
+    outline: none;
+  }
+}
+
+.mat-inner {
+  overflow: hidden;
+  background-color: #fffdf9;
+  border: 1px solid #e7d9c2;
+
+  img {
+    width: 100%;
+    aspect-ratio: 4 / 4.2;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.frame-caption {
+  margin: 0.75rem 0 0.1rem;
+  font-family: 'Cormorant Garamond', 'Noto Serif Gujarati', serif;
+  font-style: italic;
+  font-size: 1.06rem;
+  color: #4a2024;
+}
+
+.quote-frame {
+  text-align: center;
+}
+
+.quote-mat {
+  padding: clamp(1.4rem, 3vw, 2.2rem) clamp(1rem, 2.2vw, 1.5rem);
+  min-height: 290px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.quote-flourish {
+  font-size: 1.45rem;
+  color: #9e6b1d;
+  margin-bottom: 0.6rem;
+}
+
+.story-quote {
+  margin: 0;
+  font-family: 'Cormorant Garamond', 'Noto Serif Gujarati', serif;
+  font-size: clamp(1rem, 1.55vw, 1.14rem);
+  line-height: 1.65;
+  color: #3f2023;
+}
+
+.view-album-link {
+  margin-top: 1.25rem;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #8b1e28;
+  padding: 0 0 2px;
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Gujarati', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #6b1d24;
+  cursor: pointer;
+}
+
+@media (max-width: 860px) {
+  .hanging-rail {
+    display: none;
+  }
+
+  .frames-grid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    margin-inline: auto;
+    gap: 2rem;
+  }
+
+  .hanger-cords {
+    height: 30px;
+    margin-top: 0;
+    border-top: 4px solid #65141c;
+    width: 140px;
+  }
+
+  .quote-mat {
+    min-height: 210px;
+  }
+}

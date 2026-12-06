@@ -1,0 +1,90 @@
+<section class="gallery-wall-section">
+  <div class="floral-wallpaper"></div>
+
+  <div class="top-garland" aria-hidden="true">
+    <img src="/assets/royal/lotus-crest.png" alt="" />
+  </div>
+
+  <div class="wall-header" appRoyalReveal>
+    <p class="wall-kicker">
+      {{ lang() === 'gu' ? 'અમારી સફર' : 'OUR STORY' }}
+    </p>
+    <h2 class="wall-title">
+      {{ lang() === 'gu' ? 'પ્રેમની યાદગાર ક્ષણો' : 'Moments & Memories' }}
+    </h2>
+  </div>
+
+  <!-- Horizontal Maroon Rail -->
+  <div class="rail-wrapper">
+    <div class="hanging-rail" aria-hidden="true"></div>
+
+    <div class="frames-grid">
+      <!-- Left Photo Frame -->
+      <div class="hanging-unit" appRoyalReveal [revealDelayMs]="0">
+        <div class="hanger-cords" aria-hidden="true">
+          <span class="nail-dot"></span>
+          <svg viewBox="0 0 120 42" fill="none">
+            <path d="M60 4L10 40M60 4L110 40" stroke="#9D7226" stroke-width="1.5" />
+          </svg>
+        </div>
+        <button
+          type="button"
+          class="wood-frame photo-frame-btn"
+          (click)="openPhoto.emit(0)"
+          aria-label="Open Raj and Honey portrait photo"
+        >
+          <div class="mat-inner">
+            <img [src]="frames.leftImage" alt="Raj and Honey portrait" loading="lazy" />
+          </div>
+          <p class="frame-caption">
+            {{ lang() === 'gu' ? frames.leftCaptionGu : frames.leftCaptionEn }}
+          </p>
+        </button>
+      </div>
+
+      <!-- Center Story Quote Frame -->
+      <div class="hanging-unit" appRoyalReveal [revealDelayMs]="130">
+        <div class="hanger-cords" aria-hidden="true">
+          <span class="nail-dot"></span>
+          <svg viewBox="0 0 120 42" fill="none">
+            <path d="M60 4L10 40M60 4L110 40" stroke="#9D7226" stroke-width="1.5" />
+          </svg>
+        </div>
+        <article class="wood-frame quote-frame">
+          <div class="mat-inner quote-mat">
+            <span class="quote-flourish" aria-hidden="true">❧</span>
+            <p class="story-quote">
+              {{ lang() === 'gu' ? frames.centerQuoteGu : frames.centerQuoteEn }}
+            </p>
+            <button type="button" class="view-album-link" (click)="openPhoto.emit(2)">
+              {{ lang() === 'gu' ? 'બધા ફોટા જુઓ →' : 'View full album →' }}
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Right Photo Frame -->
+      <div class="hanging-unit" appRoyalReveal [revealDelayMs]="260">
+        <div class="hanger-cords" aria-hidden="true">
+          <span class="nail-dot"></span>
+          <svg viewBox="0 0 120 42" fill="none">
+            <path d="M60 4L10 40M60 4L110 40" stroke="#9D7226" stroke-width="1.5" />
+          </svg>
+        </div>
+        <button
+          type="button"
+          class="wood-frame photo-frame-btn"
+          (click)="openPhoto.emit(1)"
+          aria-label="Open Our Story collage photo"
+        >
+          <div class="mat-inner">
+            <img [src]="frames.rightImage" alt="Honey and Raj story collage" loading="lazy" />
+          </div>
+          <p class="frame-caption">
+            {{ lang() === 'gu' ? frames.rightCaptionGu : frames.rightCaptionEn }}
+          </p>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

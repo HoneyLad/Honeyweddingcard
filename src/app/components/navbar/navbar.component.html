@@ -1,0 +1,13 @@
+<header class="site-header">
+  <div class="container nav-inner">
+    <a href="#" class="brand-logo" (click)="scrollToTop($event)" aria-label="Honey and Raj home">
+      {{ couple.first }} <span class="amp">&amp;</span> {{ couple.second }}
+    </a>
+
+    <nav class="nav-links" aria-label="Primary navigation">
+      @for (item of navItems; track item.targetId) {
+        <a class="nav-link" [href]="'#' + item.targetId">{{ item.label }}</a>
+      }
+    </nav>
+  </div>
+</header>

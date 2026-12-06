@@ -1,0 +1,25 @@
+<section id="gallery" class="gallery-section">
+  <div class="container">
+    <div class="gallery-header">
+      <p class="eyebrow">{{ gallery.eyebrow }}</p>
+      <h2 class="section-title gallery-title">{{ gallery.title }}</h2>
+    </div>
+
+    <div class="gallery-grid">
+      @for (item of gallery.items; track item.id) {
+        <article class="gallery-card">
+          <div class="gallery-image-wrap">
+            <img
+              [src]="item.imageSrc"
+              [alt]="item.imageAlt"
+              width="1080"
+              height="850"
+              loading="lazy"
+            />
+          </div>
+          <h3 class="gallery-caption">{{ item.caption }}</h3>
+        </article>
+      }
+    </div>
+  </div>
+</section>

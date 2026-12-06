@@ -1,0 +1,34 @@
+<section id="story" class="story-section">
+  <div class="container story-grid">
+    <div class="story-media">
+      <div class="story-polaroid">
+        <img
+          [src]="story.photoSrc"
+          [alt]="story.photoAlt"
+          width="1080"
+          height="850"
+          loading="lazy"
+        />
+      </div>
+    </div>
+
+    <div class="story-content">
+      <p class="eyebrow">{{ story.eyebrow }}</p>
+      <h2 class="section-title story-title">{{ story.title }}</h2>
+
+      @for (paragraph of story.paragraphs; track $index) {
+        <p class="story-paragraph">{{ paragraph }}</p>
+      }
+
+      <div class="sparkle-ornament" aria-hidden="true">
+        <svg class="sparkle-icon" width="12" height="12" viewBox="0 0 16 16" fill="currentColor">
+          <path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2L8 0Z" />
+        </svg>
+        <span class="sparkle-dot"></span>
+        <svg class="sparkle-icon" width="12" height="12" viewBox="0 0 16 16" fill="currentColor">
+          <path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2L8 0Z" />
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>

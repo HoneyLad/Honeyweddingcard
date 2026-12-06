@@ -1,0 +1,35 @@
+<section id="countdown" class="countdown-section">
+  <div class="container">
+    <div class="countdown-card">
+      <p class="eyebrow">{{ config.eyebrow }}</p>
+      <h2 class="section-title countdown-title">{{ config.title }}</h2>
+
+      <div class="timer-grid" role="timer" aria-live="off">
+        <div class="timer-unit">
+          <span class="timer-value">{{ time().days }}</span>
+          <span class="timer-label">DAYS</span>
+        </div>
+        <div class="timer-unit">
+          <span class="timer-value">{{ time().hours }}</span>
+          <span class="timer-label">HOURS</span>
+        </div>
+        <div class="timer-unit">
+          <span class="timer-value">{{ time().minutes }}</span>
+          <span class="timer-label">MINUTES</span>
+        </div>
+        <div class="timer-unit">
+          <span class="timer-value">{{ time().seconds }}</span>
+          <span class="timer-label">SECONDS</span>
+        </div>
+      </div>
+
+      <p class="countdown-caption">
+        @if (time().isComplete) {
+          Today is the celebration day!
+        } @else {
+          {{ config.caption }}
+        }
+      </p>
+    </div>
+  </div>
+</section>

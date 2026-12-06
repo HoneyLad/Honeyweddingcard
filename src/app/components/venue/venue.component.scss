@@ -1,0 +1,105 @@
+.venue-section {
+  background-color: var(--bg-ivory);
+  padding: clamp(4.25rem, 8vw, 6.5rem) 0 clamp(3.25rem, 6vw, 4.75rem);
+}
+
+.venue-header {
+  text-align: center;
+}
+
+.venue-title {
+  font-size: clamp(2.5rem, 4.6vw, 3.6rem);
+}
+
+.venue-subtitle {
+  margin: 1.15rem 0 0;
+  font-size: clamp(0.98rem, 1.4vw, 1.08rem);
+  color: var(--text-body);
+}
+
+.venue-card {
+  max-width: 900px;
+  margin: clamp(2.25rem, 4.5vw, 3rem) auto 0;
+  background-color: var(--surface-venue);
+  background-image: repeating-linear-gradient(
+    -22deg,
+    transparent,
+    transparent 52px,
+    rgba(210, 186, 155, 0.14) 52px,
+    rgba(210, 186, 155, 0.14) 53px
+  );
+  border: 1px solid #ebd9d0;
+  border-radius: 20px;
+  padding: 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.venue-card-inner {
+  border: 1px solid #dfc6b0;
+  border-radius: 14px;
+  padding: clamp(2.5rem, 6vw, 4.25rem) clamp(1.25rem, 4vw, 3rem);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pin-icon {
+  color: var(--text-mauve);
+  margin-bottom: 1.1rem;
+}
+
+.venue-card-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.venue-card-address {
+  margin: 0.65rem 0 1.85rem;
+  font-size: 0.95rem;
+  color: var(--text-body);
+}
+
+.maps-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background-color: var(--surface-card);
+  border: 1px solid var(--accent-gold);
+  border-radius: 9999px;
+  padding: 0.85rem 1.85rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    background-color: #f6ebe5;
+    border-color: var(--text-mauve);
+    transform: translateY(-1px);
+    outline: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .venue-card {
+    padding: 10px;
+  }
+
+  .maps-button {
+    width: auto;
+    max-width: 100%;
+    white-space: nowrap;
+    padding: 0.8rem 1.15rem;
+    font-size: 0.82rem;
+  }
+}

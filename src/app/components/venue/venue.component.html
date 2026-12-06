@@ -1,0 +1,45 @@
+<section id="venue" class="venue-section">
+  <div class="container">
+    <div class="venue-header">
+      <p class="eyebrow">{{ venue.eyebrow }}</p>
+      <h2 class="section-title venue-title">{{ venue.title }}</h2>
+      <p class="venue-subtitle">{{ venue.fullAddress }}</p>
+    </div>
+
+    <div class="venue-card">
+      <div class="venue-card-inner">
+        <svg
+          class="pin-icon"
+          width="32"
+          height="40"
+          viewBox="0 0 24 28"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path
+            d="M12 26C12 26 21 17.6 21 11C21 6.02944 16.9706 2 12 2C7.02944 2 3 6.02944 3 11C3 17.6 12 26 12 26Z"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <circle cx="12" cy="11" r="3.2" stroke="currentColor" stroke-width="1.65" />
+        </svg>
+
+        <h3 class="venue-card-title">{{ venue.shortAddress }}</h3>
+        <p class="venue-card-address">{{ venue.fullAddress }}</p>
+
+        <a
+          class="maps-button"
+          [href]="venue.mapsUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>{{ venue.ctaLabel }}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

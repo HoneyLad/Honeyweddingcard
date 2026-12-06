@@ -1,0 +1,131 @@
+.hero-section {
+  background-color: var(--bg-blush);
+  padding: clamp(2.75rem, 5.5vw, 4.5rem) 0 clamp(3.5rem, 6.5vw, 5.5rem);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.floral-divider {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  margin-bottom: 1.35rem;
+}
+
+.divider-line {
+  width: 56px;
+  height: 1px;
+  background-color: var(--accent-gold-line);
+}
+
+.flower-icon {
+  color: var(--accent-gold);
+  flex-shrink: 0;
+}
+
+.hero-eyebrow {
+  margin-bottom: 0.75rem;
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 6.2vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.hero-subtitle {
+  margin: 1.4rem 0 0;
+  max-width: 440px;
+  font-size: clamp(0.98rem, 1.35vw, 1.08rem);
+  color: var(--text-body);
+  line-height: 1.65;
+}
+
+.save-date-block {
+  margin-top: 2.25rem;
+}
+
+.save-date-label {
+  margin-bottom: 0.35rem;
+}
+
+.save-date-value {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.hero-polaroid-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding-inline: 10px;
+}
+
+.hero-polaroid {
+  width: min(100%, 440px);
+  background-color: #ffffff;
+  transform: rotate(-1.8deg);
+  box-shadow: var(--shadow-polaroid);
+  border-radius: 2px;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    display: block;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .hero-content {
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-title br {
+    display: none;
+  }
+
+  .hero-subtitle {
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 640px) {
+  .divider-line {
+    width: 44px;
+  }
+
+  .hero-title {
+    font-size: clamp(3rem, 12vw, 3.75rem);
+  }
+
+  .hero-polaroid {
+    width: min(86vw, 360px);
+    transform: rotate(-1.5deg);
+  }
+}

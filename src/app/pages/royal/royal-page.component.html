@@ -1,0 +1,34 @@
+<app-royal-gate
+  [isOpen]="gateOpened()"
+  [lang]="lang()"
+  (openGate)="handleOpenGate()"
+  (toggleLang)="handleLangChange($event)"
+/>
+
+<main class="royal-experience" [class.is-locked]="!gateOpened()">
+  <app-royal-courtyard [lang]="lang()" (toggleLang)="handleLangChange($event)" />
+  <app-royal-scroll [lang]="lang()" />
+  <app-royal-date [lang]="lang()" />
+  <app-royal-events [lang]="lang()" />
+  <app-royal-gallery [lang]="lang()" (openPhoto)="openLightbox($event)" />
+  <app-royal-easel [lang]="lang()" (openAlbum)="openLightbox(0)" />
+</main>
+
+@if (activePhoto(); as photo) {
+  <div class="lightbox-backdrop" (click)="closeLightbox()" role="dialog" aria-modal="true">
+    <div class="lightbox-dialog" (click)="$event.stopPropagation()">
+      <button type="button" class="lb-close" (click)="closeLightbox()" aria-label="Close photo">
+        ✕
+      </button>
+
+      <img [src]="photo.src" [alt]="photo.caption" class="lb-image" />
+      <p class="lb-caption">{{ photo.caption }}</p>
+
+      <div class="lb-nav">
+        <button type="button" class="lb-btn" (click)="stepLightbox(-1)">← Prev</button>
+        <span>{{ (lightboxIndex() ?? 0) + 1 }} / {{ albumPhotos.length }}</span>
+        <button type="button" class="lb-btn" (click)="stepLightbox(1)">Next →</button>
+      </div>
+    </div>
+  </div>
+}

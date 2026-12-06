@@ -1,0 +1,92 @@
+<footer class="easel-footer-section">
+  <!-- 3 Floral-Crowned Circular Action Buttons -->
+  <div class="action-bar" appRoyalReveal>
+    <button
+      type="button"
+      class="floral-action-btn"
+      (click)="openAlbum.emit()"
+      aria-label="Open wedding photo album"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <rect x="3" y="3" width="18" height="18" rx="4" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+      </svg>
+      <span>{{ lang() === 'gu' ? 'ફોટો' : 'Photos' }}</span>
+    </button>
+
+    <a
+      class="floral-action-btn"
+      [href]="venue.mapsUrl"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Open wedding venue in Google Maps"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z" />
+        <circle cx="12" cy="10" r="2.6" />
+      </svg>
+      <span>{{ lang() === 'gu' ? 'સ્થળ' : 'Venue' }}</span>
+    </a>
+
+    <button
+      type="button"
+      class="floral-action-btn"
+      (click)="downloadCalendar()"
+      aria-label="Save wedding date to calendar"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <rect x="3" y="5" width="18" height="16" rx="2.5" />
+        <path d="M16 3v4M8 3v4M3 10h18" />
+      </svg>
+      <span>{{ lang() === 'gu' ? 'તારીખ સાચવો' : 'Save Date' }}</span>
+    </button>
+  </div>
+
+  <!-- Palace Easel Showcase -->
+  <div class="easel-stage">
+    <img
+      src="/assets/royal/palace-easel.jpg"
+      alt="Royal Palace Courtyard Garden Easel"
+      class="easel-bg"
+      loading="lazy"
+    />
+
+    <div class="easel-canvas-overlay" appRoyalReveal>
+      <p class="easel-message">
+        {{ lang() === 'gu' ? venue.easelHeadlineGu : venue.easelHeadlineEn }}
+      </p>
+
+      <p class="easel-couple">
+        @if (lang() === 'gu') {
+          <span>{{ couple.brideGu }}</span>
+          <span class="easel-sang">{{ couple.sangGu }}</span>
+          <span>{{ couple.groomGu }}</span>
+        } @else {
+          {{ couple.brideEn }} &amp; {{ couple.groomEn }}
+        }
+      </p>
+
+      <p class="easel-address">
+        {{ lang() === 'gu' ? venue.addressGu : venue.addressEn }}
+      </p>
+
+      <div class="easel-phones">
+        @for (phone of venue.phones; track phone.tel) {
+          <a [href]="'tel:' + phone.tel">
+            ☎ {{ lang() === 'gu' ? phone.gu : phone.display }}
+          </a>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="royal-bottom-strip">
+    <span>
+      {{ lang() === 'gu' ? 'હની અને રાજ · ૨૨ ફેબ્રુઆરી ૨૦૨૭ · સુરત' : 'Honey & Raj · 22 February 2027 · Surat' }}
+    </span>
+    <a routerLink="/" class="switch-design-link">
+      {{ lang() === 'gu' ? 'ક્લાસિક ડિઝાઇન જુઓ →' : 'View Classic Design →' }}
+    </a>
+  </div>
+</footer>

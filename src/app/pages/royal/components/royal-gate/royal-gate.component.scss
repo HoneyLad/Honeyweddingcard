@@ -1,0 +1,298 @@
+.gate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition:
+    opacity 0.65s ease 0.85s,
+    visibility 0.65s ease 0.85s;
+
+  &.is-open {
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+
+    .door-left {
+      transform: translateX(-104%);
+    }
+
+    .door-right {
+      transform: translateX(104%);
+    }
+
+    .center-panel {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+  }
+}
+
+.door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background: radial-gradient(circle at 50% 45%, #6a1820 0%, #4e0f15 70%, #3b0a0e 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(2rem, 5vh, 4rem) clamp(1rem, 3vw, 3rem);
+  transition: transform 1.15s cubic-bezier(0.76, 0, 0.24, 1);
+  box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.35);
+}
+
+.door-left {
+  left: 0;
+  border-right: 2px solid #c8922b;
+}
+
+.door-right {
+  right: 0;
+  border-left: 2px solid #c8922b;
+}
+
+.door-trim {
+  position: absolute;
+  inset: 14px;
+  border: 1px dashed rgba(218, 178, 96, 0.45);
+  pointer-events: none;
+}
+
+.door-lotus {
+  width: min(72%, 230px);
+  height: auto;
+  opacity: 0.92;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.28));
+  pointer-events: none;
+}
+
+.door-elephant {
+  width: min(78%, 270px);
+  height: auto;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
+  pointer-events: none;
+}
+
+.door-elephant-left {
+  transform: scaleX(-1);
+}
+
+.center-panel {
+  position: relative;
+  z-index: 3;
+  width: min(90vw, 410px);
+  min-height: min(88dvh, 660px);
+  background: linear-gradient(180deg, #fcf9f2 0%, #f5efe2 100%);
+  border: 2px solid #c8922b;
+  box-shadow:
+    0 24px 70px rgba(18, 3, 5, 0.55),
+    inset 0 0 0 6px #fcf9f2,
+    inset 0 0 0 7px rgba(200, 146, 43, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2rem, 5vw, 3rem) clamp(1.5rem, 4vw, 2.5rem);
+  transition:
+    opacity 0.55s ease,
+    transform 0.55s ease;
+}
+
+.panel-inner {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ganesha-icon {
+  width: 56px;
+  height: 66px;
+  color: #5c1920;
+  margin-bottom: 0.9rem;
+}
+
+  .mantra {
+  margin: 0 0 0.75rem;
+  font-family: 'Noto Serif Gujarati', 'Cormorant Garamond', serif;
+  font-size: clamp(1.22rem, 2.5vw, 1.5rem);
+  font-weight: 600;
+  color: #541219;
+}
+
+.gate-shlok {
+  width: 100%;
+  margin: 0 0 0.85rem;
+  padding: 0.6rem 0.65rem;
+  border-block: 1px solid rgba(200, 146, 43, 0.42);
+  background-color: rgba(255, 250, 240, 0.78);
+
+  p {
+    margin: 0;
+    font-family: 'Noto Serif Gujarati', 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(0.84rem, 1.4vw, 0.94rem);
+    font-weight: 600;
+    line-height: 1.55;
+    color: #581118;
+  }
+}
+
+.invite-copy {
+  margin: 0;
+  font-family: 'Cormorant Garamond', 'Noto Serif Gujarati', serif;
+  font-size: clamp(0.96rem, 1.8vw, 1.1rem);
+  font-weight: 600;
+  line-height: 1.52;
+  color: #3d181c;
+  max-width: 300px;
+}
+
+.gate-couple {
+  margin: 1rem 0 1.25rem;
+  font-family: 'Cinzel', 'Noto Serif Gujarati', serif;
+  font-size: clamp(1.32rem, 2.8vw, 1.65rem);
+  font-weight: 600;
+  color: #4c0f15;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+
+  .sang {
+    font-size: 0.56em;
+    font-weight: 600;
+    color: #82530d;
+    margin-inline: 0.15rem;
+  }
+}
+
+.open-btn {
+  background: linear-gradient(135deg, #6e1821 0%, #4d0e14 100%);
+  color: #fcf7eb;
+  border: 1.5px solid #d5a649;
+  border-radius: 9999px;
+  padding: 0.8rem 2.25rem;
+  font-family: 'Cormorant Garamond', 'Noto Sans Gujarati', serif;
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(77, 14, 20, 0.35);
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease;
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 14px 32px rgba(77, 14, 20, 0.45);
+    outline: none;
+  }
+}
+
+.audio-hint {
+  margin: 0.8rem 0 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #6b3b3d;
+}
+
+.gate-lang-bar {
+  display: inline-flex;
+  border: 1px solid rgba(200, 146, 43, 0.55);
+  border-radius: 9999px;
+  padding: 2px;
+  background-color: rgba(255, 252, 245, 0.9);
+}
+
+.gate-lang-btn {
+  border: none;
+  background: transparent;
+  color: #541219;
+  font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.24rem 0.65rem;
+  border-radius: 9999px;
+  cursor: pointer;
+
+  &.active {
+    background-color: #541219;
+    color: #fcf7eb;
+  }
+}
+
+@media (max-width: 640px) {
+  .gate-overlay {
+    align-items: flex-start;
+    padding-top: clamp(2.8rem, 7.5dvh, 4.25rem);
+  }
+
+  .door {
+    padding: 0.85rem 0.45rem 0.75rem;
+  }
+
+  .door-lotus {
+    width: 84%;
+  }
+
+  .door-elephant {
+    width: 96%;
+    max-height: 22dvh;
+    object-fit: contain;
+  }
+
+  .center-panel {
+    width: min(88vw, 344px);
+    min-height: 0;
+    padding: 1.05rem 0.95rem;
+  }
+
+  .ganesha-icon {
+    width: 38px;
+    height: 44px;
+    margin-bottom: 0.45rem;
+  }
+
+  .mantra {
+    margin-bottom: 0.45rem;
+    font-size: 1.08rem;
+  }
+
+  .gate-shlok {
+    margin-bottom: 0.55rem;
+    padding: 0.42rem 0.4rem;
+
+    p {
+      font-size: 0.76rem;
+      line-height: 1.45;
+    }
+  }
+
+  .invite-copy {
+    font-size: 0.88rem;
+    line-height: 1.42;
+  }
+
+  .gate-couple {
+    margin: 0.6rem 0 0.8rem;
+    font-size: 1.24rem;
+  }
+
+  .open-btn {
+    padding: 0.62rem 1.85rem;
+    font-size: 1rem;
+  }
+
+  .audio-hint {
+    margin: 0.55rem 0 0.45rem;
+    font-size: 0.72rem;
+  }
+}

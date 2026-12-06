@@ -1,0 +1,145 @@
+:root {
+  --bg-ivory: #faf6f0;
+  --bg-blush: #f8efeb;
+  --bg-events: #f4e8e5;
+  --bg-footer: #eadbd5;
+  --surface-card: #fffdf9;
+  --surface-venue: #f9eee9;
+
+  --text-primary: #302629;
+  --text-body: #4b4042;
+  --text-muted: #6c5f62;
+  --text-mauve: #8d525b;
+
+  --accent-gold: #a8875e;
+  --accent-gold-line: #d2ba9b;
+  --border-card: #eadfd9;
+  --border-divider: #ece2dc;
+
+  --shadow-card: 0 10px 30px rgba(48, 38, 41, 0.045);
+  --shadow-polaroid: 0 18px 42px rgba(48, 38, 41, 0.11);
+
+  --font-display: 'Italiana', 'Cormorant Garamond', Georgia, serif;
+  --font-amp: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --nav-height: 76px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-ivory);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 28px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-mauve);
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.amp {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 400;
+  display: inline-block;
+  margin-inline: 0.03em;
+}
+
+section[id] {
+  scroll-margin-top: var(--nav-height);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --nav-height: 98px;
+  }
+
+  .container {
+    padding-inline: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --nav-height: 112px;
+  }
+
+  .container {
+    padding-inline: 16px;
+  }
+}
+
+.royal-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+
+  &.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .royal-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,74 @@
+<section class="courtyard-section">
+  <div class="courtyard-scene">
+    <img
+      src="/assets/royal/palace-mandap.jpg"
+      alt="Royal Indian Palace Mandap Courtyard"
+      class="scene-bg"
+      fetchpriority="high"
+    />
+    <div class="scene-scrim"></div>
+
+    <!-- Language Toggle Top Left -->
+    <div class="lang-switch" role="group" aria-label="Language switch">
+      <button
+        type="button"
+        class="lang-btn"
+        [class.active]="lang() === 'gu'"
+        (click)="toggleLang.emit('gu')"
+      >
+        ગુજરાતી
+      </button>
+      <button
+        type="button"
+        class="lang-btn"
+        [class.active]="lang() === 'en'"
+        (click)="toggleLang.emit('en')"
+      >
+        EN
+      </button>
+    </div>
+
+    <!-- Center Blessing & Couple Header -->
+    <div class="courtyard-content">
+      <p class="invocations">
+        {{ lang() === 'gu' ? data.invocationsGu : data.invocationsEn }}
+      </p>
+
+      <h1 class="courtyard-names">
+        @if (lang() === 'gu') {
+          <span>{{ data.couple.brideGu }}</span>
+          <span class="sang-pill">{{ data.couple.sangGu }}</span>
+          <span>{{ data.couple.groomGu }}</span>
+        } @else {
+          <span>{{ data.couple.brideEn }}</span>
+          <span class="amp-royal">&amp;</span>
+          <span>{{ data.couple.groomEn }}</span>
+        }
+      </h1>
+
+      <div class="parents-card">
+        <p class="parent-line">
+          {{ lang() === 'gu' ? data.couple.brideParentsGu : data.couple.brideParentsEn }}
+        </p>
+        <p class="parent-line">
+          {{ lang() === 'gu' ? data.couple.groomParentsGu : data.couple.groomParentsEn }}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Smooth Scroll Cue Into Royal Patrika -->
+  <div class="scroll-bridge">
+    <button
+      type="button"
+      class="scroll-bridge-btn"
+      (click)="scrollToScrollSection()"
+      aria-label="Scroll down to open the royal invitation scroll"
+    >
+      <span class="scroll-cue">
+        {{ lang() === 'gu' ? 'કંકોત્રી ખોલવા નીચે સ્ક્રોલ કરો' : 'Scroll down to open invitation' }}
+      </span>
+      <span class="scroll-chevrons" aria-hidden="true">⌄</span>
+    </button>
+  </div>
+</section>
