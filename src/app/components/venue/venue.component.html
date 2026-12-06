@@ -1,12 +1,12 @@
 <section id="venue" class="venue-section">
   <div class="container">
-    <div class="venue-header">
+    <div class="venue-header" appRoyalReveal>
       <p class="eyebrow">{{ venue.eyebrow }}</p>
       <h2 class="section-title venue-title">{{ venue.title }}</h2>
       <p class="venue-subtitle">{{ venue.fullAddress }}</p>
     </div>
 
-    <div class="venue-card">
+    <div class="venue-card" appRoyalReveal [revealDelayMs]="110">
       <div class="venue-card-inner">
         <svg
           class="pin-icon"

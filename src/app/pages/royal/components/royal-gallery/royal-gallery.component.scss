@@ -81,24 +81,36 @@
   flex-direction: column;
   align-items: center;
   transform-origin: top center;
+
+  &.royal-reveal {
+    transition: none;
+  }
 }
 
 .hanging-unit.is-visible {
-  animation: gentleSwing 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: gentleSwing 1.05s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) both;
 }
 
 @keyframes gentleSwing {
   0% {
     opacity: 0;
-    transform: rotate(-2.5deg) translateY(16px);
+    transform: rotate(-3deg) translateY(20px);
   }
-  55% {
+  58% {
     opacity: 1;
-    transform: rotate(1.1deg) translateY(0);
+    transform: rotate(1.3deg) translateY(-2px);
   }
   100% {
     opacity: 1;
     transform: rotate(0deg) translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hanging-unit.is-visible {
+    animation: none;
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -213,25 +225,52 @@
 }
 
 @media (max-width: 860px) {
+  .gallery-wall-section {
+    padding: 1.75rem 0 2.5rem;
+  }
+
+  .top-garland {
+    width: min(44vw, 175px);
+    margin-bottom: 0.45rem;
+  }
+
+  .wall-header {
+    margin-bottom: 1.2rem;
+  }
+
   .hanging-rail {
     display: none;
   }
 
   .frames-grid {
     grid-template-columns: 1fr;
-    max-width: 400px;
+    max-width: 380px;
     margin-inline: auto;
-    gap: 2rem;
+    gap: 1.25rem;
   }
 
   .hanger-cords {
-    height: 30px;
+    height: 22px;
     margin-top: 0;
     border-top: 4px solid #65141c;
-    width: 140px;
+    width: 130px;
+  }
+
+  .wood-frame {
+    border-width: 8px;
+    padding: 0.7rem;
+  }
+
+  .mat-inner img {
+    aspect-ratio: 4 / 3.2;
   }
 
   .quote-mat {
-    min-height: 210px;
+    min-height: 150px;
+    padding: 1rem 0.9rem;
+  }
+
+  .view-album-link {
+    margin-top: 0.8rem;
   }
 }

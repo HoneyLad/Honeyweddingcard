@@ -59,6 +59,7 @@
 
   <!-- Smooth Scroll Cue Into Royal Patrika -->
   <div class="scroll-bridge">
+    <span class="bridge-line" aria-hidden="true"></span>
     <button
       type="button"
       class="scroll-bridge-btn"
@@ -68,7 +69,13 @@
       <span class="scroll-cue">
         {{ lang() === 'gu' ? 'કંકોત્રી ખોલવા નીચે સ્ક્રોલ કરો' : 'Scroll down to open invitation' }}
       </span>
-      <span class="scroll-chevrons" aria-hidden="true">⌄</span>
+      <span class="scroll-chevrons" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 7l6 6 6-6" />
+          <path d="M6 13l6 6 6-6" />
+        </svg>
+      </span>
     </button>
+    <span class="bridge-line bridge-line-right" aria-hidden="true"></span>
   </div>
 </section>

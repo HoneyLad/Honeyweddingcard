@@ -26,11 +26,11 @@ export interface ElderPair {
 
 export const KANKOTRI_DATA = {
   invocationsGu: '॥ ઓમ સાંઈ ॥   •   ॥ શ્રી ગણેશાય નમઃ ॥   •   ॥ જય અંબે માં ॥',
-  invocationsEn: '|| Om Sai ||   •   || Shree Ganeshay Namah ||   •   || Jai Ambe Maa ||',
+  invocationsEn: 'Om Sai   •   Shree Ganeshay Namah   •   Jai Ambe Maa',
   shlokaGu:
     'રિધ્ધિ, સિધ્ધિ સહિત પધારજો, ગૌરીનંદન ગણેશ, સહકુટુંબ પધારજો બ્રહ્મા, વિષ્ણુ, મહેશ ॥',
   shlokaEn:
-    'May Lord Ganesha grace our home with Riddhi & Siddhi, and shower eternal blessings upon our union.',
+    'May Lord Ganesha grace our home with Riddhi & Siddhi, and may Brahma, Vishnu, and Mahesh bless this sacred union.',
   gate: {
     mantra: '॥ શ્રી ગણેશાય નમઃ ॥',
     shlokLinesGu: [
@@ -39,14 +39,14 @@ export const KANKOTRI_DATA = {
     ],
     shlokLinesEn: [
       'The auspicious hour of union has arrived; beloved guests are warmly invited,',
-      'The joyful wedding procession has set forth to welcome the graceful bride and groom.',
+      'With joyous hearts we gather to celebrate the sacred bond of bride and groom.',
     ],
-    subtitleEn: 'We cordially invite you to grace the auspicious occasion of the marriage of',
+    subtitleEn: 'With the blessings of Shree Ambe Maa, we cordially invite you to the wedding of',
     subtitleGu: 'પરમ કૃપાળુ શ્રી અંબા માતાજીની અસીમ કૃપાથી શુભ લગ્ન પ્રસંગે પધારવા ભાવભર્યું નિમંત્રણ',
-    ctaEn: 'Tap to open',
+    ctaEn: 'Tap to Open',
     ctaGu: 'નિમંત્રણ ખોલો',
     audioHintGu: '♪ મધુર લગ્ન સંગીત સાથે',
-    audioHintEn: '♪ Includes wedding music',
+    audioHintEn: '♪ With Wedding Music',
   },
   couple: {
     brideEn: 'Honey',
@@ -56,7 +56,7 @@ export const KANKOTRI_DATA = {
     sangGu: 'સંગ',
     brideParentsEn: 'Daughter of Late Smt. Hemlataben & Shri Piyushbhai Balubhai Lad',
     brideParentsGu: 'સ્વ. હેમલતાબેન તથા શ્રી પિયુષભાઈ બાલુભાઈ લાડની સુપુત્રી',
-    groomParentsEn: 'Son of A.Sau. Parvatiben & Shri Kantibhai Somabhai Mistri (Jahangirpura)',
+    groomParentsEn: 'Son of Smt. Parvatiben & Shri Kantibhai Somabhai Mistri (Jahangirpura)',
     groomParentsGu:
       'જહાંગીરપુરા નિવાસી અ.સૌ. પાર્વતીબેન તથા શ્રી કાંતિભાઈ સોમાભાઈ મિસ્ત્રીના સુપુત્ર',
     inviteLineEn:
@@ -66,16 +66,16 @@ export const KANKOTRI_DATA = {
   },
   weddingDate: {
     day: '22',
-    month: 'FEB',
+    month: 'February',
     year: '2027',
-    fullEn: 'Monday, 22 February 2027',
+    fullEn: 'Monday, 22 February 2027 · Vikram Samvat 2083',
     fullGu: 'સોમવાર, તા. ૨૨-૨-૨૦૨૭ · સંવત ૨૦૮૩ મહા વદ બીજ',
     targetYear: 2027,
     targetMonthIndex: 1,
     targetDay: 22,
   },
   nimantrak: {
-    titleEn: 'With Warm Regards — Hosts (Nimantrak)',
+    titleEn: 'With Warm Regards — Hosts',
     titleGu: '॥ :: નિમંત્રક :: ॥',
     namesGu: [
       'શ્રી બાલુભાઈ નાથુભાઈ લાડ',
@@ -85,9 +85,9 @@ export const KANKOTRI_DATA = {
     ],
     namesEn: [
       'Shri Balubhai Nathubhai Lad',
-      'Late Parvatiben Balubhai Lad',
+      'Late Smt. Parvatiben Balubhai Lad',
       'Shri Piyushbhai Balubhai Lad',
-      'Late Hemlataben Piyushbhai Lad',
+      'Late Smt. Hemlataben Piyushbhai Lad',
     ],
   },
   snehadhin: {
@@ -97,74 +97,74 @@ export const KANKOTRI_DATA = {
       {
         leftGu: 'સ્વ. નાથુભાઈ દલપતભાઈ લાડ',
         rightGu: 'સ્વ. મણીબેન નાથુભાઈ લાડ',
-        leftEn: 'Late Nathubhai Dalpatbhai Lad',
-        rightEn: 'Late Maniben Nathubhai Lad',
+        leftEn: 'Late Shri Nathubhai Dalpatbhai Lad',
+        rightEn: 'Late Smt. Maniben Nathubhai Lad',
       },
       {
         leftGu: 'સ્વ. રામુભાઈ નાથુભાઈ લાડ',
         rightGu: 'સ્વ. જમનાબેન રામુભાઈ લાડ',
-        leftEn: 'Late Ramubhai Nathubhai Lad',
-        rightEn: 'Late Jamnaben Ramubhai Lad',
+        leftEn: 'Late Shri Ramubhai Nathubhai Lad',
+        rightEn: 'Late Smt. Jamnaben Ramubhai Lad',
       },
       {
         leftGu: 'શ્રી બાલુભાઈ નાથુભાઈ લાડ',
         rightGu: 'સ્વ. પાર્વતીબેન બાલુભાઈ લાડ',
         leftEn: 'Shri Balubhai Nathubhai Lad',
-        rightEn: 'Late Parvatiben Balubhai Lad',
+        rightEn: 'Late Smt. Parvatiben Balubhai Lad',
       },
       {
         leftGu: 'શ્રી પિયુષભાઈ બાલુભાઈ લાડ',
         rightGu: 'સ્વ. હેમલતાબેન પિયુષભાઈ લાડ',
         leftEn: 'Shri Piyushbhai Balubhai Lad',
-        rightEn: 'Late Hemlataben Piyushbhai Lad',
+        rightEn: 'Late Smt. Hemlataben Piyushbhai Lad',
       },
       {
         leftGu: 'શ્રી હિતેશભાઈ બાલુભાઈ લાડ',
         rightGu: 'અ.સૌ. હેતલબેન હિતેશભાઈ લાડ',
         leftEn: 'Shri Hiteshbhai Balubhai Lad',
-        rightEn: 'A.Sau. Hetalben Hiteshbhai Lad',
+        rightEn: 'Smt. Hetalben Hiteshbhai Lad',
       },
       {
         leftGu: 'શ્રી ધનસુખભાઈ રામુભાઈ લાડ',
         rightGu: 'અ.સૌ. નયનાબેન ધનસુખભાઈ લાડ',
         leftEn: 'Shri Dhansukhbhai Ramubhai Lad',
-        rightEn: 'A.Sau. Nayanaben Dhansukhbhai Lad',
+        rightEn: 'Smt. Nayanaben Dhansukhbhai Lad',
       },
       {
         leftGu: 'શ્રી રાજેશભાઈ રામુભાઈ લાડ',
         rightGu: 'અ.સૌ. નિમિષાબેન રાજેશભાઈ લાડ',
         leftEn: 'Shri Rajeshbhai Ramubhai Lad',
-        rightEn: 'A.Sau. Nimishaben Rajeshbhai Lad',
+        rightEn: 'Smt. Nimishaben Rajeshbhai Lad',
       },
       {
         leftGu: 'સ્વ. કેશવભાઈ રતનજીભાઈ લાડ',
         rightGu: 'ગં.સ્વ. મણીબેન કેશવભાઈ લાડ',
-        leftEn: 'Late Keshavbhai Ratanjibhai Lad',
-        rightEn: 'G.Sw. Maniben Keshavbhai Lad',
+        leftEn: 'Late Shri Keshavbhai Ratanjibhai Lad',
+        rightEn: 'Smt. Maniben Keshavbhai Lad',
       },
       {
         leftGu: 'સ્વ. ચંદ્રકાંતભાઈ રતનજીભાઈ લાડ',
         rightGu: 'ગં.સ્વ. વિજયાબેન ચંદ્રકાંતભાઈ લાડ',
-        leftEn: 'Late Chandrakantbhai Ratanjibhai Lad',
-        rightEn: 'G.Sw. Vijayaben Chandrakantbhai Lad',
+        leftEn: 'Late Shri Chandrakantbhai Ratanjibhai Lad',
+        rightEn: 'Smt. Vijayaben Chandrakantbhai Lad',
       },
       {
         leftGu: 'શ્રી કાંતિભાઈ ઈશ્વરભાઈ લાડ',
         rightGu: 'અ.સૌ. રેખાબેન કાંતિભાઈ લાડ',
         leftEn: 'Shri Kantibhai Ishwarbhai Lad',
-        rightEn: 'A.Sau. Rekhaben Kantibhai Lad',
+        rightEn: 'Smt. Rekhaben Kantibhai Lad',
       },
       {
         leftGu: 'શ્રી વિનોદભાઈ ઈશ્વરભાઈ લાડ',
         rightGu: 'અ.સૌ. પુષ્પાબેન વિનોદભાઈ લાડ',
         leftEn: 'Shri Vinodbhai Ishwarbhai Lad',
-        rightEn: 'A.Sau. Pushpaben Vinodbhai Lad',
+        rightEn: 'Smt. Pushpaben Vinodbhai Lad',
       },
       {
         leftGu: 'શ્રી મહેશભાઈ ગોવિંદભાઈ લાડ',
         rightGu: 'અ.સૌ. ભારતીબેન મહેશભાઈ લાડ',
         leftEn: 'Shri Maheshbhai Govindbhai Lad',
-        rightEn: 'A.Sau. Bhartiben Maheshbhai Lad',
+        rightEn: 'Smt. Bhartiben Maheshbhai Lad',
       },
     ] as ElderPair[],
   },
@@ -178,19 +178,19 @@ export const KANKOTRI_DATA = {
       'અ.સૌ. શિલ્પાબેન નિકેશકુમાર લાડ',
     ],
     membersEn: [
-      'Late Chimanbhai Vallabhbhai Lad',
-      'G.Sw. Manuben Chimanbhai Lad',
+      'Late Shri Chimanbhai Vallabhbhai Lad',
+      'Smt. Manuben Chimanbhai Lad',
       'Shri Nikeshkumar Chimanbhai Lad',
-      'A.Sau. Shilpaben Nikeshkumar Lad',
+      'Smt. Shilpaben Nikeshkumar Lad',
     ],
   },
   mithoTahuko: {
-    titleEn: 'Little Messengers (Mitho Tahuko)',
+    titleEn: 'A Sweet Note From the Little Ones',
     titleGu: 'મીઠો ટહુકો',
     verseGu:
       'પત્રિકા લેજો સંભાળીને, જો જો પડી ના જાય, ધીરે ધીરે વાંચજો, લીટી ભુલાય ના જાય, લગ્ન છે અમારા ફોઈ/માસી/દીદીના, જો... જો... આવવાનું ભુલાય ના જાય.',
     verseEn:
-      'Hold this invitation close and read every line with care — it is our beloved Foi / Masi / Didi’s wedding, so please don’t forget to be there!',
+      'Hold this invitation close and read every line with care — it is our beloved Foi, Masi & Didi’s wedding, so please don’t forget to be there!',
     kidsGu: 'રાજવી  •  ફ્રેયા  •  ક્રેયા  •  પ્રવ્યા  •  સુયશ  •  અથર્વ',
     kidsEn: 'Rajvi  •  Freya  •  Kreya  •  Pravya  •  Suyash  •  Atharva',
   },
@@ -205,8 +205,13 @@ export const KANKOTRI_DATA = {
       'હવે દીકરી થઈ ગઈ, નહિ છોડતા આ મોકો તમે, જો દીકરી તમારી હજુ કોઈની નથી થઈ ગઈ,',
       'વિતાવજો સમય સાથે, નહીં તો ખબર નહિ પડે કે ક્યારે દીકરી મોટી થઈ ગઈ....',
     ],
-    summaryEn:
-      'From her very first steps in our courtyard to this sacred day, watching our daughter grow has been life’s greatest blessing. May she bring light, laughter, and love to her new home forever.',
+    linesEn: [
+      'The day she was born in our home, one of life’s greatest wishes came true;',
+      'Before we knew it, her childhood flew by and she grew into a graceful young woman.',
+      'When we gently tell her new family that our daughter now adorns their home,',
+      'They smile back and say she is not just an adornment, she is now our very own daughter.',
+      'Cherish every moment together with love and joy, for time passes in the blink of an eye.',
+    ],
   },
   ceremonies: [
     {

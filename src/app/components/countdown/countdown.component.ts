@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit, signal } from '@angular/core';
 import { WEDDING_DATA } from '../../data/wedding.data';
+import { RoyalRevealDirective } from '../../pages/royal/royal-reveal.directive';
 
 interface CountdownState {
   days: string;
@@ -12,6 +13,7 @@ interface CountdownState {
 @Component({
   selector: 'app-countdown',
   standalone: true,
+  imports: [RoyalRevealDirective],
   templateUrl: './countdown.component.html',
   styleUrl: './countdown.component.scss',
 })

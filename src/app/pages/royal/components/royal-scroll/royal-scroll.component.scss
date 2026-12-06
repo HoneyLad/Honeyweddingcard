@@ -31,6 +31,31 @@
   align-items: center;
 }
 
+.patrika-spacer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  max-width: 420px;
+  margin: clamp(2rem, 5vw, 3.25rem) auto;
+}
+
+.spacer-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(182, 134, 42, 0.72));
+}
+
+.spacer-line-right {
+  background: linear-gradient(90deg, rgba(182, 134, 42, 0.72), transparent);
+}
+
+.spacer-emblem {
+  font-size: 1.25rem;
+  line-height: 1;
+  color: #a8741e;
+}
+
 .scroll-roller {
   width: 100%;
   height: 30px;
@@ -39,10 +64,16 @@
   position: relative;
   z-index: 3;
   filter: drop-shadow(0 8px 14px rgba(34, 7, 10, 0.28));
+  transition: transform 0.6s ease;
 }
 
-.roller-middle {
-  margin-block: -2px;
+.scroll-roller-bottom {
+  margin-top: -4px;
+  transition: margin-top 2.35s cubic-bezier(0.38, 0.05, 0.2, 1);
+}
+
+.patrika-scroll.is-unrolled .scroll-roller-bottom {
+  margin-top: 0;
 }
 
 .roller-bar {
@@ -88,10 +119,11 @@
   border-inline: 2px solid #c8922b;
   color: #f8e3b0;
   text-align: center;
-  opacity: 0;
+  opacity: 0.92;
+  box-shadow: inset 0 12px 24px rgba(24, 3, 5, 0.35);
   transition:
-    grid-template-rows 1.35s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.55s ease;
+    grid-template-rows 2.35s cubic-bezier(0.38, 0.05, 0.2, 1),
+    opacity 0.65s ease;
 }
 
 .scroll-body-clip {
@@ -101,8 +133,8 @@
 
 .scroll-body-pad {
   padding: 12px;
-  transform: translateY(-10px);
-  transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0;
+  transition: opacity 0.85s ease 0.22s;
 }
 
 .patrika-scroll.is-unrolled .scroll-body {
@@ -111,11 +143,7 @@
 }
 
 .patrika-scroll.is-unrolled .scroll-body-pad {
-  transform: translateY(0);
-}
-
-.patrika-scroll.is-unrolled .scroll-body-lower {
-  transition-delay: 0.28s;
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -126,7 +154,12 @@
   }
 
   .scroll-body-pad {
-    transform: none;
+    opacity: 1;
+    transition: none;
+  }
+
+  .scroll-roller-bottom {
+    margin-top: 0;
     transition: none;
   }
 }
@@ -230,21 +263,15 @@
   color: #fde4a6;
 }
 
-.mobile-concise-list {
-  display: none;
-}
-
-@media (max-width: 768px) {
-  .desktop-only-list {
-    display: none;
-  }
-
-  .mobile-concise-list {
-    display: block;
-  }
-}
-
 @media (max-width: 640px) {
+  .scroll-section {
+    padding: 0.4rem 0 1.75rem;
+  }
+
+  .patrika-spacer {
+    margin: 1.35rem auto;
+  }
+
   .scroll-roller {
     height: 26px;
   }
@@ -266,13 +293,30 @@
     padding: 8px;
   }
 
+  .scroll-inner-trim {
+    padding: 1rem 0.75rem;
+  }
+
+  .scroll-shloka {
+    margin-bottom: 1.05rem;
+    line-height: 1.5;
+  }
+
+  .scroll-heading {
+    margin-bottom: 0.65rem;
+  }
+
+  .lotus-line-divider {
+    margin: 0.95rem auto;
+  }
+
   .nimantrak-grid,
   .elder-row {
     grid-template-columns: 1fr;
-    gap: 0.25rem;
+    gap: 0.2rem;
   }
 
   .elder-row {
-    padding-block: 0.4rem;
+    padding-block: 0.28rem;
   }
 }

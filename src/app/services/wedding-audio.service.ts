@@ -3,6 +3,10 @@ import { Injectable, signal } from '@angular/core';
 interface YTPlayerInstance {
   playVideo(): void;
   pauseVideo(): void;
+  seekTo(seconds: number, allowSeekAhead: boolean): void;
+  loadVideoById(videoId: string): void;
+  setLoop?(loopPlaylists: boolean): void;
+  getVideoData?(): { video_id?: string };
   unMute(): void;
   mute(): void;
   setVolume(volume: number): void;
@@ -108,6 +112,7 @@ export class WeddingAudioService {
       events: {
         onReady: (event) => {
           this.youtubeReady.set(true);
+          event.target.setLoop?.(true);
           // Ensure iframe has strict-origin-when-cross-origin referrer policy
           const iframe = this.ytContainer?.querySelector('iframe') ?? document.getElementById('yt-wedding-player');
           if (iframe instanceof HTMLIFrameElement) {
@@ -123,6 +128,11 @@ export class WeddingAudioService {
         onStateChange: (event) => {
           // 1 = PLAYING, 2 = PAUSED, 0 = ENDED
           if (event.data === 1) {
+            const currentVideoId = this.ytPlayer?.getVideoData?.()?.video_id;
+            if (currentVideoId && currentVideoId !== this.youtubeVideoId) {
+              this.ytPlayer?.loadVideoById(this.youtubeVideoId);
+              return;
+            }
             this.activeSource.set('youtube');
             this.isPlaying.set(true);
             this.stopFallback();
@@ -131,7 +141,11 @@ export class WeddingAudioService {
               this.isPlaying.set(false);
             }
           } else if (event.data === 0) {
-            this.ytPlayer?.playVideo();
+            if (this.wantPlayOnReady) {
+              this.ytPlayer?.seekTo(0, true);
+              this.ytPlayer?.playVideo();
+              this.isPlaying.set(true);
+            }
           }
         },
         onError: () => {
@@ -167,6 +181,12 @@ export class WeddingAudioService {
       audio.addEventListener('pause', () => {
         if (this.activeSource() === 'fallback') {
           this.isPlaying.set(false);
+        }
+      });
+      audio.addEventListener('ended', () => {
+        if (this.activeSource() === 'fallback' && this.wantPlayOnReady) {
+          audio.currentTime = 0;
+          void audio.play();
         }
       });
       this.fallbackAudio = audio;

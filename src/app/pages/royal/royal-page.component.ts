@@ -53,6 +53,11 @@ export class RoyalPageComponent implements OnInit, OnDestroy {
     if (typeof document !== 'undefined') {
       document.body.style.overflow = '';
     }
+    if (typeof window !== 'undefined') {
+      requestAnimationFrame(() => {
+        window.dispatchEvent(new Event('royal-gate-opened'));
+      });
+    }
     void this.audioService.play();
   }
 

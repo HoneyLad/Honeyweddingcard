@@ -1,6 +1,6 @@
 .venue-section {
   background-color: var(--bg-ivory);
-  padding: clamp(4.25rem, 8vw, 6.5rem) 0 clamp(3.25rem, 6vw, 4.75rem);
+  padding: clamp(2.5rem, 7.5vw, 6.5rem) 0 clamp(2rem, 6vw, 4.75rem);
 }
 
 .venue-header {
@@ -98,8 +98,10 @@
   .maps-button {
     width: auto;
     max-width: 100%;
-    white-space: nowrap;
-    padding: 0.8rem 1.15rem;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.35;
+    padding: 0.75rem 1.15rem;
     font-size: 0.82rem;
   }
 }
