@@ -1,10 +1,11 @@
-<section #scrollAnchor id="royal-patrika-scroll" class="scroll-section">
+<section id="royal-patrika-scroll" class="scroll-section">
   <div class="damask-backdrop"></div>
 
   <div class="royal-container">
-    <div class="patrika-scroll" [class.is-unrolled]="unrolled()">
+    <!-- Lekhan Patra 1: Shloka + Nimantrak + Snehadhin -->
+    <div #upperScroll class="patrika-scroll" [class.is-unrolled]="upperUnrolled()">
       <!-- Top Gold-Tipped Roller -->
-      <div class="scroll-roller" aria-hidden="true">
+      <div class="scroll-roller scroll-roller-top" aria-hidden="true">
         <span class="roller-knob roller-knob-left"></span>
         <span class="roller-bar"></span>
         <span class="roller-knob roller-knob-right"></span>
@@ -15,150 +16,136 @@
         <div class="scroll-body-clip">
           <div class="scroll-body-pad">
             <div class="scroll-inner-trim">
-          <!-- Shloka -->
-          <p class="scroll-shloka">
-            {{ lang() === 'gu' ? data.shlokaGu : data.shlokaEn }}
-          </p>
-
-          <!-- Nimantrak (Hosts) -->
-          <div class="scroll-block">
-            <h2 class="scroll-heading">
-              {{ lang() === 'gu' ? data.nimantrak.titleGu : data.nimantrak.titleEn }}
-            </h2>
-            <div class="nimantrak-grid desktop-only-list">
-              @for (
-                name of lang() === 'gu' ? data.nimantrak.namesGu : data.nimantrak.namesEn;
-                track name
-              ) {
-                <p class="gold-name">{{ name }}</p>
-              }
-            </div>
-            <div class="mobile-concise-list">
-              <p class="gold-name">
-                {{
-                  lang() === 'gu'
-                    ? 'શ્રી બાલુભાઈ નાથુભાઈ લાડ'
-                    : 'Shri Balubhai Nathubhai Lad'
-                }}
+              <!-- Shloka -->
+              <p class="scroll-shloka">
+                {{ lang() === 'gu' ? data.shlokaGu : data.shlokaEn }}
               </p>
-              <p class="gold-name">
-                {{
-                  lang() === 'gu'
-                    ? 'શ્રી પિયુષભાઈ બાલુભાઈ લાડ'
-                    : 'Shri Piyushbhai Balubhai Lad'
-                }}
-              </p>
-            </div>
-          </div>
 
-          <div class="lotus-line-divider" aria-hidden="true">
-            <span></span>
-            <span class="lotus-dot">❖</span>
-            <span></span>
-          </div>
-
-          <!-- Snehadhin (Lad Parivar Elders) -->
-          <div class="scroll-block">
-            <h2 class="scroll-heading">
-              {{ lang() === 'gu' ? data.snehadhin.titleGu : data.snehadhin.titleEn }}
-            </h2>
-            <div class="elders-grid desktop-only-list">
-              @for (pair of data.snehadhin.pairs; track $index) {
-                <div class="elder-row">
-                  <span>{{ lang() === 'gu' ? pair.leftGu : pair.leftEn }}</span>
-                  <span>{{ lang() === 'gu' ? pair.rightGu : pair.rightEn }}</span>
+              <!-- Nimantrak (Hosts) -->
+              <div class="scroll-block">
+                <h2 class="scroll-heading">
+                  {{ lang() === 'gu' ? data.nimantrak.titleGu : data.nimantrak.titleEn }}
+                </h2>
+                <div class="nimantrak-grid">
+                  @for (
+                    name of lang() === 'gu' ? data.nimantrak.namesGu : data.nimantrak.namesEn;
+                    track name
+                  ) {
+                    <p class="gold-name">{{ name }}</p>
+                  }
                 </div>
-              }
-            </div>
-            <p class="gold-name mobile-concise-list">
-              {{
-                lang() === 'gu'
-                  ? 'સમસ્ત લાડ પરિવારના સ્નેહભર્યા આશીર્વાદ સહ'
-                  : 'With warm blessings of the entire Lad Parivar'
-              }}
-            </p>
-          </div>
+              </div>
+
+              <div class="lotus-line-divider" aria-hidden="true">
+                <span></span>
+                <span class="lotus-dot">❖</span>
+                <span></span>
+              </div>
+
+              <!-- Snehadhin (Lad Parivar Elders) -->
+              <div class="scroll-block">
+                <h2 class="scroll-heading">
+                  {{ lang() === 'gu' ? data.snehadhin.titleGu : data.snehadhin.titleEn }}
+                </h2>
+                <div class="elders-grid">
+                  @for (pair of data.snehadhin.pairs; track $index) {
+                    <div class="elder-row">
+                      <span>{{ lang() === 'gu' ? pair.leftGu : pair.leftEn }}</span>
+                      <span>{{ lang() === 'gu' ? pair.rightGu : pair.rightEn }}</span>
+                    </div>
+                  }
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Middle Decorative Double Rollers -->
-      <div class="scroll-roller roller-middle" aria-hidden="true">
+      <!-- Closing Roller of Lekhan Patra 1 -->
+      <div class="scroll-roller scroll-roller-bottom" aria-hidden="true">
+        <span class="roller-knob roller-knob-left"></span>
+        <span class="roller-bar"></span>
+        <span class="roller-knob roller-knob-right"></span>
+      </div>
+    </div>
+
+    <!-- Ornamental Space Between Both Lekhan Patras -->
+    <div class="patrika-spacer" aria-hidden="true">
+      <span class="spacer-line"></span>
+      <span class="spacer-emblem">❦</span>
+      <span class="spacer-line spacer-line-right"></span>
+    </div>
+
+    <!-- Lekhan Patra 2: Mosal Paksh + Mitho Tahuko + Parents Poem -->
+    <div #lowerScroll class="patrika-scroll" [class.is-unrolled]="lowerUnrolled()">
+      <!-- Opening Roller of Lekhan Patra 2 -->
+      <div class="scroll-roller scroll-roller-top" aria-hidden="true">
         <span class="roller-knob roller-knob-left"></span>
         <span class="roller-bar"></span>
         <span class="roller-knob roller-knob-right"></span>
       </div>
 
-      <!-- Lower Scroll Unroll: Mosal Paksh + Mitho Tahuko + Parents Poem -->
-      <div class="scroll-body scroll-body-lower">
+      <!-- Lower Scroll Unroll -->
+      <div class="scroll-body">
         <div class="scroll-body-clip">
           <div class="scroll-body-pad">
             <div class="scroll-inner-trim">
-          <div class="scroll-block">
-            <h3 class="scroll-heading">
-              {{ lang() === 'gu' ? data.mosalPaksh.titleGu : data.mosalPaksh.titleEn }}
-            </h3>
-            <div class="nimantrak-grid desktop-only-list">
-              @for (
-                member of lang() === 'gu' ? data.mosalPaksh.membersGu : data.mosalPaksh.membersEn;
-                track member
-              ) {
-                <p class="gold-name">{{ member }}</p>
-              }
-            </div>
-            <p class="gold-name mobile-concise-list">
-              {{
-                lang() === 'gu'
-                  ? 'શ્રી નિકેશકુમાર ચીમનભાઈ લાડ પરિવાર'
-                  : 'Shri Nikeshkumar Chimanbhai Lad & Family'
-              }}
-            </p>
-          </div>
+              <div class="scroll-block">
+                <h3 class="scroll-heading">
+                  {{ lang() === 'gu' ? data.mosalPaksh.titleGu : data.mosalPaksh.titleEn }}
+                </h3>
+                <div class="nimantrak-grid">
+                  @for (
+                    member of lang() === 'gu' ? data.mosalPaksh.membersGu : data.mosalPaksh.membersEn;
+                    track member
+                  ) {
+                    <p class="gold-name">{{ member }}</p>
+                  }
+                </div>
+              </div>
 
-          <div class="lotus-line-divider" aria-hidden="true">
-            <span></span>
-            <span class="lotus-dot">✿</span>
-            <span></span>
-          </div>
+              <div class="lotus-line-divider" aria-hidden="true">
+                <span></span>
+                <span class="lotus-dot">✿</span>
+                <span></span>
+              </div>
 
-          <div class="scroll-block">
-            <h3 class="scroll-heading">
-              {{ lang() === 'gu' ? data.mithoTahuko.titleGu : data.mithoTahuko.titleEn }}
-            </h3>
-            <p class="scroll-verse">
-              {{ lang() === 'gu' ? data.mithoTahuko.verseGu : data.mithoTahuko.verseEn }}
-            </p>
-            <p class="kids-names">
-              {{ lang() === 'gu' ? data.mithoTahuko.kidsGu : data.mithoTahuko.kidsEn }}
-            </p>
-          </div>
+              <div class="scroll-block">
+                <h3 class="scroll-heading">
+                  {{ lang() === 'gu' ? data.mithoTahuko.titleGu : data.mithoTahuko.titleEn }}
+                </h3>
+                <p class="scroll-verse">
+                  {{ lang() === 'gu' ? data.mithoTahuko.verseGu : data.mithoTahuko.verseEn }}
+                </p>
+                <p class="kids-names">
+                  {{ lang() === 'gu' ? data.mithoTahuko.kidsGu : data.mithoTahuko.kidsEn }}
+                </p>
+              </div>
 
-          <div class="lotus-line-divider" aria-hidden="true">
-            <span></span>
-            <span class="lotus-dot">♥</span>
-            <span></span>
-          </div>
+              <div class="lotus-line-divider" aria-hidden="true">
+                <span></span>
+                <span class="lotus-dot">♥</span>
+                <span></span>
+              </div>
 
-          <div class="scroll-block poem-block">
-            <h3 class="scroll-heading">
-              {{ lang() === 'gu' ? data.parentsPoem.titleGu : data.parentsPoem.titleEn }}
-            </h3>
-            @if (lang() === 'gu') {
-              @for (line of data.parentsPoem.linesGu; track $index) {
-                <p class="poem-line">{{ line }}</p>
-              }
-            } @else {
-              <p class="poem-line">{{ data.parentsPoem.summaryEn }}</p>
-            }
-          </div>
+              <div class="scroll-block poem-block">
+                <h3 class="scroll-heading">
+                  {{ lang() === 'gu' ? data.parentsPoem.titleGu : data.parentsPoem.titleEn }}
+                </h3>
+                @for (
+                  line of lang() === 'gu' ? data.parentsPoem.linesGu : data.parentsPoem.linesEn;
+                  track $index
+                ) {
+                  <p class="poem-line">{{ line }}</p>
+                }
+              </div>
             </div>
           </div>
         </div>
       </div>
 
       <!-- Bottom Gold-Tipped Roller -->
-      <div class="scroll-roller" aria-hidden="true">
+      <div class="scroll-roller scroll-roller-bottom" aria-hidden="true">
         <span class="roller-knob roller-knob-left"></span>
         <span class="roller-bar"></span>
         <span class="roller-knob roller-knob-right"></span>

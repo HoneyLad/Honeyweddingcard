@@ -1,6 +1,6 @@
 <section id="story" class="story-section">
   <div class="container story-grid">
-    <div class="story-media">
+    <div class="story-media" appRoyalReveal>
       <div class="story-polaroid">
         <img
           [src]="story.photoSrc"
@@ -12,7 +12,7 @@
       </div>
     </div>
 
-    <div class="story-content">
+    <div class="story-content" appRoyalReveal [revealDelayMs]="120">
       <p class="eyebrow">{{ story.eyebrow }}</p>
       <h2 class="section-title story-title">{{ story.title }}</h2>
 

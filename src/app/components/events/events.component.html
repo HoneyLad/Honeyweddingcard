@@ -1,13 +1,13 @@
 <section id="events" class="events-section">
   <div class="container">
-    <div class="section-header">
+    <div class="section-header" appRoyalReveal>
       <p class="eyebrow">{{ events.eyebrow }}</p>
       <h2 class="section-title events-title">{{ events.title }}</h2>
     </div>
 
     <div class="events-grid">
-      @for (day of events.days; track day.dateTitle) {
-        <article class="event-card">
+      @for (day of events.days; track day.dateTitle; let i = $index) {
+        <article class="event-card" appRoyalReveal [revealDelayMs]="i * 120">
           <h3 class="event-date">{{ day.dateTitle }}</h3>
 
           <ul class="event-list">

@@ -1,6 +1,6 @@
 .hero-section {
   background-color: var(--bg-blush);
-  padding: clamp(2.75rem, 5.5vw, 4.5rem) 0 clamp(3.5rem, 6.5vw, 5.5rem);
+  padding: clamp(1.75rem, 5.5vw, 4.5rem) 0 clamp(2.25rem, 6.5vw, 5.5rem);
 }
 
 .hero-grid {
@@ -15,6 +15,7 @@
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
+  animation: heroRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .floral-divider {
@@ -88,10 +89,40 @@
   box-shadow: var(--shadow-polaroid);
   border-radius: 2px;
   overflow: hidden;
+  animation: heroPolaroidIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
 
   img {
     width: 100%;
     display: block;
+  }
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroPolaroidIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px) rotate(-4deg) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(-1.8deg) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-content,
+  .hero-polaroid {
+    animation: none;
   }
 }
 

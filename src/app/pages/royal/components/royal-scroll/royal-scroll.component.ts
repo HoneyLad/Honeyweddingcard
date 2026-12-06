@@ -21,72 +21,118 @@ import { InviteLang, KANKOTRI_DATA } from '../../../../data/kankotri.data';
 export class RoyalScrollComponent implements AfterViewInit, OnDestroy {
   readonly lang = input.required<InviteLang>();
   protected readonly data = KANKOTRI_DATA;
-  protected readonly unrolled = signal(false);
+  protected readonly upperUnrolled = signal(false);
+  protected readonly lowerUnrolled = signal(false);
 
-  @ViewChild('scrollAnchor', { static: true })
-  private readonly scrollAnchor!: ElementRef<HTMLElement>;
+  @ViewChild('upperScroll', { static: true })
+  private readonly upperScroll!: ElementRef<HTMLElement>;
+
+  @ViewChild('lowerScroll', { static: true })
+  private readonly lowerScroll!: ElementRef<HTMLElement>;
 
   private readonly ngZone = inject(NgZone);
-  private observer: IntersectionObserver | null = null;
-  private removeScrollListener: (() => void) | null = null;
+  private cleanupFns: Array<() => void> = [];
+  private timers: Array<ReturnType<typeof setTimeout>> = [];
 
   ngAfterViewInit(): void {
     if (typeof window === 'undefined') {
-      this.unrolled.set(true);
+      this.upperUnrolled.set(true);
+      this.lowerUnrolled.set(true);
       return;
     }
 
-    const triggerCheck = (): boolean => {
-      const rect = this.scrollAnchor.nativeElement.getBoundingClientRect();
-      if (rect.top <= window.innerHeight * 0.88 && rect.bottom >= 0) {
-        this.unrolled.set(true);
-        this.cleanupListeners();
-        return true;
-      }
-      return false;
-    };
+    this.watchPatrika(this.upperScroll.nativeElement, 0.74, 420, () => {
+      this.upperUnrolled.set(true);
 
-    if (typeof IntersectionObserver !== 'undefined') {
-      this.observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              this.ngZone.run(() => {
-                this.unrolled.set(true);
-                this.cleanupListeners();
-              });
-            }
-          }
-        },
-        { threshold: 0.02, rootMargin: '0px 0px -10% 0px' }
-      );
-      this.observer.observe(this.scrollAnchor.nativeElement);
-    }
-
-    // Fallback scroll listener guarantees unrolling even during rapid flick-scrolls
-    this.ngZone.runOutsideAngular(() => {
-      const onScroll = () => {
-        const rect = this.scrollAnchor.nativeElement.getBoundingClientRect();
-        if (rect.top <= window.innerHeight * 0.88 && rect.bottom >= 0) {
-          this.ngZone.run(() => triggerCheck());
-        }
-      };
-      window.addEventListener('scroll', onScroll, { passive: true });
-      this.removeScrollListener = () => window.removeEventListener('scroll', onScroll);
+      // Start watching Lekhan Patra 2 after Patrika 1 has mostly unrolled and pushed it down
+      const lowerTimer = setTimeout(() => {
+        this.watchPatrika(this.lowerScroll.nativeElement, 0.78, 420, () => {
+          this.lowerUnrolled.set(true);
+        });
+      }, 1500);
+      this.timers.push(lowerTimer);
     });
-
-    // If page starts scrolled to the scroll section, open smoothly right after paint
-    requestAnimationFrame(() => triggerCheck());
   }
 
   ngOnDestroy(): void {
-    this.cleanupListeners();
+    for (const timer of this.timers) {
+      clearTimeout(timer);
+    }
+    this.timers = [];
+    for (const fn of this.cleanupFns) {
+      fn();
+    }
+    this.cleanupFns = [];
   }
 
-  private cleanupListeners(): void {
-    this.observer?.disconnect();
-    this.observer = null;
-    this.removeScrollListener?.();
-    this.removeScrollListener = null;
+  private watchPatrika(
+    element: HTMLElement,
+    viewportRatio: number,
+    pauseMs: number,
+    onReveal: () => void
+  ): void {
+    let triggered = false;
+    let observer: IntersectionObserver | null = null;
+    let removeListeners: (() => void) | null = null;
+
+    const cleanup = () => {
+      observer?.disconnect();
+      observer = null;
+      removeListeners?.();
+      removeListeners = null;
+    };
+
+    const scheduleOpen = () => {
+      if (triggered) {
+        return;
+      }
+      triggered = true;
+      cleanup();
+      const timer = setTimeout(() => {
+        this.ngZone.run(onReveal);
+      }, pauseMs);
+      this.timers.push(timer);
+    };
+
+    const checkPosition = () => {
+      if (triggered || document.body.style.overflow === 'hidden') {
+        return;
+      }
+      const rect = element.getBoundingClientRect();
+      if (rect.top <= window.innerHeight * viewportRatio && rect.bottom >= 0) {
+        scheduleOpen();
+      }
+    };
+
+    if (typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (triggered || document.body.style.overflow === 'hidden') {
+            return;
+          }
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              checkPosition();
+            }
+          }
+        },
+        { threshold: [0.05, 0.25, 0.5], rootMargin: '0px 0px -18% 0px' }
+      );
+      observer.observe(element);
+    }
+
+    this.ngZone.runOutsideAngular(() => {
+      window.addEventListener('scroll', checkPosition, { passive: true });
+      window.addEventListener('resize', checkPosition, { passive: true });
+      window.addEventListener('royal-gate-opened', checkPosition);
+      removeListeners = () => {
+        window.removeEventListener('scroll', checkPosition);
+        window.removeEventListener('resize', checkPosition);
+        window.removeEventListener('royal-gate-opened', checkPosition);
+      };
+    });
+
+    this.cleanupFns.push(cleanup);
+    requestAnimationFrame(() => checkPosition());
   }
 }

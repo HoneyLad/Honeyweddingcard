@@ -1,13 +1,13 @@
 <section id="gallery" class="gallery-section">
   <div class="container">
-    <div class="gallery-header">
+    <div class="gallery-header" appRoyalReveal>
       <p class="eyebrow">{{ gallery.eyebrow }}</p>
       <h2 class="section-title gallery-title">{{ gallery.title }}</h2>
     </div>
 
     <div class="gallery-grid">
-      @for (item of gallery.items; track item.id) {
-        <article class="gallery-card">
+      @for (item of gallery.items; track item.id; let i = $index) {
+        <article class="gallery-card" appRoyalReveal [revealDelayMs]="i * 120">
           <div class="gallery-image-wrap">
             <img
               [src]="item.imageSrc"

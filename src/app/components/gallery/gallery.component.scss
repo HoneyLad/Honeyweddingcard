@@ -1,6 +1,6 @@
 .gallery-section {
   background-color: var(--bg-ivory);
-  padding: clamp(3rem, 6vw, 4.5rem) 0 clamp(4.5rem, 8vw, 6.75rem);
+  padding: clamp(2rem, 6vw, 4.5rem) 0 clamp(2.75rem, 7.5vw, 6.75rem);
 }
 
 .gallery-header {
@@ -34,7 +34,12 @@
   img {
     width: 100%;
     display: block;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   }
+}
+
+.gallery-card:hover .gallery-image-wrap img {
+  transform: scale(1.03);
 }
 
 .gallery-caption {
