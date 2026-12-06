@@ -32,3 +32,12 @@ npm run build
 ```
 
 Output is generated in `dist/honey-raj/browser`.
+
+## CI/CD Auto-Deploy (GitHub Actions -> Vercel)
+
+Every push/commit merged to `main` automatically runs `npm ci && npm run build` and deploys to Vercel (`https://honey-raj.vercel.app`) via [.github/workflows/deploy.yml](.github/workflows/deploy.yml).
+
+### One-Time Repository Secret Setup
+1. Create a Vercel token at https://vercel.com/account/tokens.
+2. Open GitHub repo **Settings -> Secrets and variables -> Actions -> New repository secret**.
+3. Add **`VERCEL_TOKEN`** (optionally also `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`; defaults are already preconfigured for `prince-fa63/honey-raj`).
