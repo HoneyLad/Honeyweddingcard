@@ -269,9 +269,11 @@
 
 @media (max-width: 640px) {
   .gate-overlay {
-    align-items: flex-start;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
     overflow-y: auto;
-    padding: clamp(2rem, 6.5dvh, 3.75rem) 0 1.5rem;
+    padding: 1.25rem 0;
   }
 
   .door {
@@ -291,7 +293,8 @@
   .center-panel {
     width: min(88vw, 344px);
     min-height: 0;
-    padding: 1.05rem 0.95rem;
+    margin-block: auto;
+    padding: 1.35rem 1.05rem;
   }
 
   .ganesha-icon {
