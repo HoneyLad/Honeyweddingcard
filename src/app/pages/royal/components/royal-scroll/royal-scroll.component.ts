@@ -41,12 +41,12 @@ export class RoyalScrollComponent implements AfterViewInit, OnDestroy {
       return;
     }
 
-    this.watchPatrika(this.upperScroll.nativeElement, 0.74, 420, () => {
+    this.watchPatrika(this.upperScroll.nativeElement, 0.74, 420, true, () => {
       this.upperUnrolled.set(true);
 
       // Start watching Lekhan Patra 2 after Patrika 1 has mostly unrolled and pushed it down
       const lowerTimer = setTimeout(() => {
-        this.watchPatrika(this.lowerScroll.nativeElement, 0.78, 420, () => {
+        this.watchPatrika(this.lowerScroll.nativeElement, 0.78, 420, false, () => {
           this.lowerUnrolled.set(true);
         });
       }, 1500);
@@ -69,6 +69,7 @@ export class RoyalScrollComponent implements AfterViewInit, OnDestroy {
     element: HTMLElement,
     viewportRatio: number,
     pauseMs: number,
+    requireScroll: boolean,
     onReveal: () => void
   ): void {
     let triggered = false;
@@ -96,6 +97,9 @@ export class RoyalScrollComponent implements AfterViewInit, OnDestroy {
 
     const checkPosition = () => {
       if (triggered || document.body.style.overflow === 'hidden') {
+        return;
+      }
+      if (requireScroll && window.scrollY <= 24) {
         return;
       }
       const rect = element.getBoundingClientRect();
