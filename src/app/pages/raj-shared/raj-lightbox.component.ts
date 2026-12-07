@@ -159,8 +159,8 @@ import { RajGalleryPhoto } from './raj-invite.utils';
       }
 
       .lb-nav-btn:hover {
-        background: #6b213a;
-        border-color: #6b213a;
+        background: #4b745a;
+        border-color: #4b745a;
         color: #faf7f1;
       }
 

@@ -1,0 +1,111 @@
+<section id="raj-v1-events" class="mint-ceremonies-section">
+  <!-- Top Ornate Corner Filigree Brackets (Frame 4) -->
+  <svg class="corner-bracket bracket-left" viewBox="0 0 180 120" fill="none" aria-hidden="true">
+    <path d="M4 12H164L126 38C96 58 58 84 22 114L4 92V12Z" fill="#EFE4D2" stroke="#9B6E3A" stroke-width="1.5" />
+    <path d="M16 24H132C94 46 60 72 28 98V24H16Z" stroke="#6E9A7E" stroke-width="1.2" stroke-dasharray="3 3" />
+    <circle cx="52" cy="48" r="10" fill="#E698A2" stroke="#8C4856" stroke-width="1" />
+    <circle cx="88" cy="36" r="6" fill="#C9993F" />
+  </svg>
+  <svg class="corner-bracket bracket-right" viewBox="0 0 180 120" fill="none" aria-hidden="true">
+    <path d="M4 12H164L126 38C96 58 58 84 22 114L4 92V12Z" fill="#EFE4D2" stroke="#9B6E3A" stroke-width="1.5" />
+    <path d="M16 24H132C94 46 60 72 28 98V24H16Z" stroke="#6E9A7E" stroke-width="1.2" stroke-dasharray="3 3" />
+    <circle cx="52" cy="48" r="10" fill="#E698A2" stroke="#8C4856" stroke-width="1" />
+    <circle cx="88" cy="36" r="6" fill="#C9993F" />
+  </svg>
+
+  <div class="mint-events-wrap">
+    <div class="mint-events-header" appRajReveal>
+      <p class="events-kicker">
+        {{ lang() === 'gu' ? 'સંવત ૨૦૮૩ના માંગલિક પ્રસંગો' : 'WEDDING CELEBRATIONS' }}
+      </p>
+      <h2 class="events-title">
+        {{ lang() === 'gu' ? 'માંગલિક પ્રસંગો' : 'Ceremonies' }}
+      </h2>
+    </div>
+
+    <!-- Top Row: 3 Pointed Lancet Mughal Arch Cards -->
+    <div class="lancet-grid-three">
+      @for (item of topRow; track item.id; let i = $index) {
+        <article class="lancet-card" appRajReveal [revealDelayMs]="i * 100">
+          <svg class="lancet-arch-cap" viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M2 96V76C42 62 118 42 160 6C202 42 278 62 318 76V96Z" fill="#FAF7F0" stroke="#5E896F" stroke-width="2.5" />
+            <path d="M9 96V80C48 67 121 48 160 15C199 48 272 67 311 80V96" fill="none" stroke="#BFA065" stroke-width="1.2" />
+          </svg>
+          <div class="lancet-body">
+            <div class="lancet-art">
+              <img [src]="item.imageSrc" [alt]="lang() === 'gu' ? item.titleGu : item.titleEn" loading="lazy" />
+            </div>
+            <h3 class="lancet-title">{{ lang() === 'gu' ? item.titleGu : item.titleEn }}</h3>
+            <p class="lancet-sub">{{ lang() === 'gu' ? item.titleEn : item.titleGu }}</p>
+
+            <div class="lancet-center-meta">
+              <p class="lancet-venue">{{ lang() === 'gu' ? item.venueGu : item.venueEn }}</p>
+              <p class="lancet-host">
+                {{ lang() === 'gu' ? item.hostsGu.join(', ') : 'Host: ' + item.hostsEn.join(', ') }}
+              </p>
+              <a class="lancet-pin" [href]="item.mapsUrl" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Map for ' + item.titleEn">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z" />
+                </svg>
+                <span>{{ lang() === 'gu' ? 'નકશો' : 'Map' }}</span>
+              </a>
+            </div>
+
+            <div class="lancet-footer">
+              <span>{{ lang() === 'gu' ? item.dateGu : item.dateEn }}</span>
+              <strong>{{ lang() === 'gu' ? item.timeGu : item.timeEn }}</strong>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+
+    <!-- Signature Gold Lotus Vine Divider Between Top 3 and Bottom 2 (Frame 3) -->
+    <div class="mint-lotus-divider" appRajReveal aria-hidden="true">
+      <span class="gold-line"></span>
+      <svg width="46" height="30" viewBox="0 0 46 30" fill="none">
+        <path d="M23 4C20 11 19 16 23 22C27 16 26 11 23 4Z" fill="#E89AA5" stroke="#B58022" stroke-width="1.2" />
+        <path d="M23 22C16 19 13 13 13 8C18 11 21 15 23 22Z" fill="#F2B8C0" stroke="#B58022" stroke-width="1.2" />
+        <path d="M23 22C30 19 33 13 33 8C28 11 25 15 23 22Z" fill="#F2B8C0" stroke="#B58022" stroke-width="1.2" />
+      </svg>
+      <span class="gold-line"></span>
+    </div>
+
+    <!-- Bottom Row: 2 Centered Pointed Lancet Mughal Arch Cards (Frame 3) -->
+    <div class="lancet-grid-two">
+      @for (item of bottomRow; track item.id; let i = $index) {
+        <article class="lancet-card" appRajReveal [revealDelayMs]="i * 110">
+          <svg class="lancet-arch-cap" viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M2 96V76C42 62 118 42 160 6C202 42 278 62 318 76V96Z" fill="#FAF7F0" stroke="#5E896F" stroke-width="2.5" />
+            <path d="M9 96V80C48 67 121 48 160 15C199 48 272 67 311 80V96" fill="none" stroke="#BFA065" stroke-width="1.2" />
+          </svg>
+          <div class="lancet-body">
+            <div class="lancet-art">
+              <img [src]="item.imageSrc" [alt]="lang() === 'gu' ? item.titleGu : item.titleEn" loading="lazy" />
+            </div>
+            <h3 class="lancet-title">{{ lang() === 'gu' ? item.titleGu : item.titleEn }}</h3>
+            <p class="lancet-sub">{{ lang() === 'gu' ? item.titleEn : item.titleGu }}</p>
+
+            <div class="lancet-center-meta">
+              <p class="lancet-venue">{{ lang() === 'gu' ? item.venueGu : item.venueEn }}</p>
+              <p class="lancet-host">
+                {{ lang() === 'gu' ? item.hostsGu.join(', ') : 'Host: ' + item.hostsEn.join(', ') }}
+              </p>
+              <a class="lancet-pin" [href]="item.mapsUrl" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Map for ' + item.titleEn">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z" />
+                </svg>
+                <span>{{ lang() === 'gu' ? 'નકશો' : 'Map' }}</span>
+              </a>
+            </div>
+
+            <div class="lancet-footer">
+              <span>{{ lang() === 'gu' ? item.dateGu : item.dateEn }}</span>
+              <strong>{{ lang() === 'gu' ? item.timeGu : item.timeEn }}</strong>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
