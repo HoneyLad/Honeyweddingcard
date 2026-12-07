@@ -1,12 +1,11 @@
 import { Component, input, output } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { InviteLang, KANKOTRI_DATA } from '../../../../data/kankotri.data';
 import { RoyalRevealDirective } from '../../royal-reveal.directive';
 
 @Component({
   selector: 'app-royal-easel',
   standalone: true,
-  imports: [RouterLink, RoyalRevealDirective],
+  imports: [RoyalRevealDirective],
   templateUrl: './royal-easel.component.html',
   styleUrl: './royal-easel.component.scss',
 })

@@ -143,17 +143,11 @@
   padding: 0.95rem 20px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  text-align: center;
   flex-wrap: wrap;
   gap: 0.75rem;
   font-size: 0.82rem;
-}
-
-.switch-design-link {
-  color: #f7d586;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 @media (max-width: 820px) {

@@ -41,8 +41,6 @@ export const KANKOTRI_DATA = {
       'The auspicious hour of union has arrived; beloved guests are warmly invited,',
       'With joyous hearts we gather to celebrate the sacred bond of bride and groom.',
     ],
-    subtitleEn: 'With the blessings of Shree Ambe Maa, we cordially invite you to the wedding of',
-    subtitleGu: 'પરમ કૃપાળુ શ્રી અંબા માતાજીની અસીમ કૃપાથી શુભ લગ્ન પ્રસંગે પધારવા ભાવભર્યું નિમંત્રણ',
     ctaEn: 'Tap to Open',
     ctaGu: 'નિમંત્રણ ખોલો',
     audioHintGu: '♪ મધુર લગ્ન સંગીત સાથે',
@@ -318,25 +316,17 @@ export const KANKOTRI_DATA = {
     },
   ] as RoyalCeremony[],
   storyFrames: {
-    leftImage: '/assets/images/hero-couple.jpg',
+    leftImage: '/assets/images/gallery-011.jpg',
     leftCaptionEn: 'How it started',
     leftCaptionGu: 'પ્રેમની શરૂઆત',
     centerQuoteEn:
       'Our story began with a beautiful coincidence at a family celebration. Through four wonderful years of togetherness, we chose each other every day — two hearts, one love, two families, one beautiful beginning.',
     centerQuoteGu:
       'એક પારિવારિક પ્રસંગથી શરૂ થયેલી અમારી સુંદર મુલાકાત, ચાર વર્ષના વિશ્વાસ અને પ્રેમ પછી હવે પરિવારના આશીર્વાદ સાથે જીવનભરના સાથમાં ફેરવાઈ રહી છે.',
-    rightImage: '/assets/images/story-001.jpg',
+    rightImage: '/assets/images/gallery-010.jpg',
     rightCaptionEn: 'Together forever',
     rightCaptionGu: 'જીવનભરનો સાથ',
     extraGallery: [
-      {
-        src: '/assets/images/hero-couple.jpg',
-        caption: 'Raj & Honey',
-      },
-      {
-        src: '/assets/images/story-001.jpg',
-        caption: '001 — Our Story',
-      },
       {
         src: '/assets/images/gallery-011.jpg',
         caption: '011 — Together',
@@ -344,6 +334,46 @@ export const KANKOTRI_DATA = {
       {
         src: '/assets/images/gallery-010.jpg',
         caption: '010 — With love',
+      },
+      {
+        src: '/assets/images/eng-234a1595.jpg',
+        caption: 'Raj & Honey — Joyful Moments',
+      },
+      {
+        src: '/assets/images/eng-234a1517.jpg',
+        caption: 'Raj & Honey — Effortlessly Together',
+      },
+      {
+        src: '/assets/images/eng-234a1642.jpg',
+        caption: 'Raj & Honey — Close to the Heart',
+      },
+      {
+        src: '/assets/images/eng-234a1505.jpg',
+        caption: 'Raj & Honey — Wrapped in Love',
+      },
+      {
+        src: '/assets/images/eng-234a1554.jpg',
+        caption: 'Raj & Honey — Quietly in Love',
+      },
+      {
+        src: '/assets/images/eng-234a1666.jpg',
+        caption: 'Raj & Honey — Hand in Hand',
+      },
+      {
+        src: '/assets/images/eng-234a1656.jpg',
+        caption: 'Raj & Honey — Forever Promise',
+      },
+      {
+        src: '/assets/images/eng-234a1697.jpg',
+        caption: 'Raj & Honey — Stepping Into Forever',
+      },
+      {
+        src: '/assets/images/hero-couple.jpg',
+        caption: 'Raj & Honey',
+      },
+      {
+        src: '/assets/images/story-001.jpg',
+        caption: '001 — Our Story',
       },
     ],
   },
