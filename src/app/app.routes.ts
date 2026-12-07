@@ -14,6 +14,12 @@ export const routes: Routes = [
     title: 'Honey & Raj — Shubh Lagna Invitation',
   },
   {
+    path: 'raj',
+    loadComponent: () =>
+      import('./pages/raj/raj-page.component').then((m) => m.RajPageComponent),
+    title: 'Raj & Honey — Shubh Vivah Invitation',
+  },
+  {
     path: '**',
     redirectTo: '',
   },

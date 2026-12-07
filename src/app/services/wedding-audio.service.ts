@@ -53,7 +53,7 @@ export class WeddingAudioService {
   readonly youtubeBlocked = signal(false);
   readonly activeSource = signal<'youtube' | 'fallback'>('youtube');
 
-  private readonly youtubeVideoId = 'MWT0Bg1D1P4';
+  private youtubeVideoId = 'MWT0Bg1D1P4';
   private readonly fallbackAudioSrc = '/assets/audio/wedding-song.mp3';
 
   private ytPlayer: YTPlayerInstance | null = null;
@@ -61,6 +61,23 @@ export class WeddingAudioService {
   private ytInitStarted = false;
   private wantPlayOnReady = false;
   private fallbackAudio: HTMLAudioElement | null = null;
+
+  setVideoId(videoId: string): void {
+    if (!videoId || this.youtubeVideoId === videoId) {
+      return;
+    }
+    this.youtubeVideoId = videoId;
+    if (this.ytPlayer && this.youtubeReady() && !this.youtubeBlocked()) {
+      try {
+        this.ytPlayer.loadVideoById(videoId);
+        if (!this.wantPlayOnReady && !this.isPlaying()) {
+          this.ytPlayer.pauseVideo();
+        }
+      } catch {
+        // ignore if player is not ready yet
+      }
+    }
+  }
 
   initYouTubePlayer(hostElement: HTMLElement): void {
     if (typeof window === 'undefined' || this.ytInitStarted || this.youtubeBlocked()) {

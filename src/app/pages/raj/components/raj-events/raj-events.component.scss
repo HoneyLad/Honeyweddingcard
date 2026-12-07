@@ -1,0 +1,245 @@
+.royal-events-section {
+  background: radial-gradient(circle at 50% 0%, #165041 0%, #0d362b 65%, #07221b 100%);
+  padding: clamp(3.5rem, 7vw, 5.5rem) 16px;
+  color: #f9e6be;
+}
+
+.events-inner {
+  max-width: 1080px;
+  margin-inline: auto;
+}
+
+.events-header {
+  text-align: center;
+  margin-bottom: 2.25rem;
+}
+
+.events-kicker {
+  margin: 0 0 0.5rem;
+  font-family: 'Noto Serif Gujarati', 'Cinzel', serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  color: #e4ba6a;
+}
+
+.events-title {
+  margin: 0;
+  font-family: 'Noto Serif Gujarati', 'Cinzel', serif;
+  font-size: clamp(1.75rem, 3.8vw, 2.75rem);
+  font-weight: 500;
+  color: #fff5df;
+}
+
+.day-heading {
+  text-align: center;
+  margin-bottom: 1.75rem;
+
+  span {
+    display: inline-block;
+    padding: 0.38rem 1.25rem;
+    border: 1px solid rgba(228, 186, 106, 0.58);
+    border-radius: 9999px;
+    background-color: rgba(255, 245, 223, 0.08);
+    font-family: 'Noto Sans Gujarati', 'Cormorant Garamond', serif;
+    font-size: clamp(0.88rem, 1.5vw, 1.02rem);
+    font-weight: 600;
+    color: #fae1a8;
+  }
+}
+
+.ceremony-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 1.85rem);
+}
+
+.ceremony-grid-single {
+  grid-template-columns: minmax(0, 360px);
+  justify-content: center;
+}
+
+.ceremony-card {
+  background-color: #fffdf9;
+  color: #13362c;
+  border-radius: 14px;
+  padding: 8px;
+  box-shadow: 0 18px 40px rgba(4, 16, 12, 0.42);
+
+  &.arch-card {
+    border-radius: 140px 140px 14px 14px;
+
+    .card-art {
+      border-radius: 126px 126px 8px 8px;
+    }
+  }
+}
+
+.card-border-inner {
+  height: 100%;
+  border: 1.5px solid #d4a243;
+  border-radius: inherit;
+  overflow: hidden;
+  padding: 1rem 1.15rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-art {
+  width: 100%;
+  aspect-ratio: 4 / 4.4;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #fffdf9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.85rem;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+}
+
+.ceremony-name {
+  margin: 0;
+  text-align: center;
+  font-family: 'Noto Serif Gujarati', 'Cinzel', serif;
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  font-weight: 600;
+  color: #0e3a2f;
+}
+
+.ceremony-subname {
+  margin: 0.15rem 0 0.85rem;
+  text-align: center;
+  font-family: 'Cormorant Garamond', 'Noto Sans Gujarati', serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #6b4e1e;
+}
+
+.ceremony-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.65rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid #e6dbc7;
+  margin-top: auto;
+}
+
+.ceremony-venue {
+  margin: 0 0 0.3rem;
+  font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #164035;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.ceremony-hosts {
+  margin: 0;
+  font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #7c5613;
+}
+
+.pin-link {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #f6f0e3;
+  border: 1px solid #d5a649;
+  color: #0e3a2f;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    background-color: #0e3a2f;
+    color: #fffdf9;
+    transform: scale(1.06);
+    outline: none;
+  }
+}
+
+.ceremony-footer {
+  margin-top: 0.85rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed #e2cfaf;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #2c4a40;
+}
+
+.ceremony-time {
+  font-weight: 600;
+  color: #0e3a2f;
+  white-space: nowrap;
+}
+
+.sapphire-lotus-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: clamp(2rem, 4.5vw, 3rem) auto;
+  max-width: 680px;
+}
+
+.gold-rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #e4ba6a, transparent);
+}
+
+.divider-gem {
+  color: #f4d48a;
+  font-size: 1.15rem;
+}
+
+@media (max-width: 960px) {
+  .ceremony-grid:not(.ceremony-grid-single) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .royal-events-section {
+    padding: 2.25rem 14px;
+  }
+
+  .ceremony-grid,
+  .ceremony-grid-single {
+    grid-template-columns: 1fr;
+    max-width: 380px;
+    margin-inline: auto;
+    gap: 1rem;
+  }
+
+  .ceremony-card.arch-card {
+    border-radius: 90px 90px 14px 14px;
+    .card-art {
+      border-radius: 80px 80px 8px 8px;
+    }
+  }
+
+  .card-art {
+    aspect-ratio: 16 / 10;
+    max-height: 175px;
+    margin-bottom: 0.55rem;
+  }
+}

@@ -1,0 +1,87 @@
+<section class="date-section">
+  <div class="damask-backdrop"></div>
+
+  <div class="date-container" appRoyalReveal [revealThreshold]="0.2">
+    <img src="/assets/royal/lotus-crest.png" alt="Mughal lotus floral arch" class="date-crown" aria-hidden="true" />
+
+    <p class="date-kicker">
+      {{ lang() === 'gu' ? 'શુભ લગ્ન તારીખ' : 'THE AUSPICIOUS DATE' }}
+    </p>
+
+    <div class="date-stage" appRoyalReveal [revealThreshold]="0.25">
+      <img src="/assets/royal/royal-elephant.png" alt="" class="date-elephant elephant-left" aria-hidden="true" />
+
+      <div class="date-reels">
+        <div class="date-badge">
+          <span class="badge-label">{{ lang() === 'gu' ? 'તારીખ' : 'DATE' }}</span>
+          <div class="arch-window">
+            <div class="slot-strip slot-day">
+              <span>{{ lang() === 'gu' ? '૧૭' : '17' }}</span>
+              <span>{{ lang() === 'gu' ? '૧૮' : '18' }}</span>
+              <span>{{ lang() === 'gu' ? '૧૯' : '19' }}</span>
+              <span>{{ lang() === 'gu' ? '૨૦' : '20' }}</span>
+              <span>{{ lang() === 'gu' ? '૨૧' : '21' }}</span>
+              <span class="final-val">{{ lang() === 'gu' ? '૨૨' : dateInfo.day }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="date-badge">
+          <span class="badge-label">{{ lang() === 'gu' ? 'માસ' : 'MONTH' }}</span>
+          <div class="arch-window arch-window-month">
+            <div class="slot-strip slot-month">
+              <span>{{ lang() === 'gu' ? 'સપ્ટેમ્બર' : 'September' }}</span>
+              <span>{{ lang() === 'gu' ? 'ઓક્ટોબર' : 'October' }}</span>
+              <span>{{ lang() === 'gu' ? 'નવેમ્બર' : 'November' }}</span>
+              <span>{{ lang() === 'gu' ? 'ડિસેમ્બર' : 'December' }}</span>
+              <span>{{ lang() === 'gu' ? 'જાન્યુઆરી' : 'January' }}</span>
+              <span class="final-val">{{ lang() === 'gu' ? 'ફેબ્રુઆરી' : dateInfo.month }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="date-badge">
+          <span class="badge-label">{{ lang() === 'gu' ? 'વર્ષ' : 'YEAR' }}</span>
+          <div class="arch-window">
+            <div class="slot-strip slot-year">
+              <span>{{ lang() === 'gu' ? '૨૦૨૨' : '2022' }}</span>
+              <span>{{ lang() === 'gu' ? '૨૦૨૩' : '2023' }}</span>
+              <span>{{ lang() === 'gu' ? '૨૦૨૪' : '2024' }}</span>
+              <span>{{ lang() === 'gu' ? '૨૦૨૫' : '2025' }}</span>
+              <span>{{ lang() === 'gu' ? '૨૦૨૬' : '2026' }}</span>
+              <span class="final-val">{{ lang() === 'gu' ? '૨૦૨૭' : dateInfo.year }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <img src="/assets/royal/royal-elephant.png" alt="" class="date-elephant elephant-right" aria-hidden="true" />
+    </div>
+
+    <p class="samvat-line">
+      {{ lang() === 'gu' ? dateInfo.fullGu : dateInfo.fullEn }}
+    </p>
+
+    <div class="royal-countdown" role="timer" aria-live="off">
+      <div class="cd-item">
+        <span class="cd-num">{{ remaining().days }}</span>
+        <span class="cd-unit">{{ lang() === 'gu' ? 'દિવસ' : 'DAYS' }}</span>
+      </div>
+      <span class="cd-sep">•</span>
+      <div class="cd-item">
+        <span class="cd-num">{{ remaining().hours }}</span>
+        <span class="cd-unit">{{ lang() === 'gu' ? 'કલાક' : 'HRS' }}</span>
+      </div>
+      <span class="cd-sep">•</span>
+      <div class="cd-item">
+        <span class="cd-num">{{ remaining().minutes }}</span>
+        <span class="cd-unit">{{ lang() === 'gu' ? 'મિનિટ' : 'MINS' }}</span>
+      </div>
+      <span class="cd-sep">•</span>
+      <div class="cd-item">
+        <span class="cd-num">{{ remaining().seconds }}</span>
+        <span class="cd-unit">{{ lang() === 'gu' ? 'સેકન્ડ' : 'SECS' }}</span>
+      </div>
+    </div>
+  </div>
+</section>

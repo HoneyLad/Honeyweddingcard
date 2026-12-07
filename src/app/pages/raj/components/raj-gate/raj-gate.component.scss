@@ -1,0 +1,317 @@
+.gate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: opacity 0.75s ease 1.55s, visibility 0.75s ease 1.55s;
+
+  &.is-open {
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+
+    .door-left {
+      transform: translateX(-104%);
+    }
+
+    .door-right {
+      transform: translateX(104%);
+    }
+
+    .center-panel {
+      animation: gateCardOut 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  }
+}
+
+@keyframes gateCardOut {
+  to {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+.door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background: radial-gradient(circle at 50% 45%, #165041 0%, #0d362b 70%, #07221b 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(2rem, 5vh, 4rem) clamp(1rem, 3vw, 3rem);
+  transition: transform 1.85s cubic-bezier(0.65, 0, 0.25, 1) 0.2s;
+  box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.38);
+}
+
+.door-left {
+  left: 0;
+  border-right: 2px solid #d4a243;
+}
+
+.door-right {
+  right: 0;
+  border-left: 2px solid #d4a243;
+}
+
+.door-trim {
+  position: absolute;
+  inset: 14px;
+  border: 1px dashed rgba(218, 178, 96, 0.48);
+  pointer-events: none;
+}
+
+.door-lotus {
+  width: min(72%, 230px);
+  height: auto;
+  opacity: 0.94;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.28));
+  pointer-events: none;
+}
+
+.door-elephant {
+  width: min(78%, 270px);
+  height: auto;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
+  pointer-events: none;
+}
+
+.door-elephant-left {
+  transform: scaleX(-1);
+}
+
+.center-panel {
+  position: relative;
+  z-index: 3;
+  width: min(90vw, 410px);
+  min-height: min(84dvh, 610px);
+  background: linear-gradient(180deg, #fcfaf2 0%, #f5efe1 100%);
+  border: 2px solid #d4a243;
+  box-shadow:
+    0 24px 70px rgba(5, 22, 17, 0.56),
+    inset 0 0 0 6px #fcfaf2,
+    inset 0 0 0 7px rgba(212, 162, 67, 0.54);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2rem, 5vw, 3rem) clamp(1.5rem, 4vw, 2.5rem);
+  animation: gateCardIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes gateCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.panel-inner {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ganesha-icon {
+  width: 56px;
+  height: 66px;
+  color: #0e3a2f;
+  margin-bottom: 0.85rem;
+}
+
+.mantra {
+  margin: 0 0 0.75rem;
+  font-family: 'Noto Serif Gujarati', 'Cormorant Garamond', serif;
+  font-size: clamp(1.22rem, 2.5vw, 1.5rem);
+  font-weight: 600;
+  color: #0e3a2f;
+}
+
+.gate-shlok {
+  width: 100%;
+  margin: 0 0 0.9rem;
+  padding: 0.62rem 0.65rem;
+  border-block: 1px solid rgba(212, 162, 67, 0.45);
+  background-color: rgba(255, 251, 241, 0.84);
+
+  p {
+    margin: 0;
+    font-family: 'Noto Serif Gujarati', 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(0.84rem, 1.4vw, 0.94rem);
+    font-weight: 600;
+    line-height: 1.55;
+    color: #134034;
+  }
+}
+
+.gate-couple {
+  margin: 0.7rem 0 1.25rem;
+  font-family: 'Cinzel', 'Noto Serif Gujarati', serif;
+  font-size: clamp(1.34rem, 2.8vw, 1.68rem);
+  font-weight: 600;
+  color: #0b3329;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+
+  .sang {
+    font-size: 0.56em;
+    font-weight: 600;
+    color: #966818;
+    margin-inline: 0.15rem;
+  }
+}
+
+.open-btn {
+  background: linear-gradient(135deg, #165041 0%, #0b3127 100%);
+  color: #fcf7eb;
+  border: 1.5px solid #d5a649;
+  border-radius: 9999px;
+  padding: 0.8rem 2.25rem;
+  font-family: 'Cormorant Garamond', 'Noto Sans Gujarati', serif;
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  animation: ctaGlow 2.4s ease-in-out infinite;
+  transition: transform 0.22s ease;
+
+  &:hover,
+  &:focus-visible {
+    animation-play-state: paused;
+    transform: translateY(-2px) scale(1.03);
+    outline: none;
+  }
+}
+
+@keyframes ctaGlow {
+  0%,
+  100% {
+    box-shadow: 0 10px 26px rgba(11, 49, 39, 0.34), 0 0 0 0 rgba(213, 166, 73, 0.38);
+  }
+  50% {
+    box-shadow: 0 12px 30px rgba(11, 49, 39, 0.44), 0 0 0 8px rgba(213, 166, 73, 0);
+  }
+}
+
+.audio-hint {
+  margin: 0.8rem 0 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #2f5247;
+}
+
+.gate-lang-bar {
+  display: inline-flex;
+  border: 1px solid rgba(212, 162, 67, 0.58);
+  border-radius: 9999px;
+  padding: 2px;
+  background-color: rgba(255, 252, 245, 0.92);
+}
+
+.gate-lang-btn {
+  border: none;
+  background: transparent;
+  color: #0e3a2f;
+  font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.24rem 0.65rem;
+  border-radius: 9999px;
+  cursor: pointer;
+
+  &.active {
+    background-color: #0e3a2f;
+    color: #fcf7eb;
+  }
+}
+
+@media (max-width: 640px) {
+  .gate-overlay {
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow-y: auto;
+    padding: clamp(3.5rem, 8.2dvh, 4.5rem) 0 1.25rem;
+  }
+
+  .door {
+    padding: 0.75rem 0.45rem;
+  }
+
+  .door-lotus {
+    width: 84%;
+  }
+
+  .door-elephant {
+    width: 96%;
+    max-height: 22dvh;
+    object-fit: contain;
+  }
+
+  .center-panel {
+    width: min(88vw, 344px);
+    min-height: 0;
+    margin: 0;
+    padding: 1.05rem 1rem;
+  }
+
+  .ganesha-icon {
+    width: 38px;
+    height: 44px;
+    margin-bottom: 0.45rem;
+  }
+
+  .mantra {
+    margin-bottom: 0.45rem;
+    font-size: 1.08rem;
+  }
+
+  .gate-shlok {
+    margin-bottom: 0.55rem;
+    padding: 0.42rem 0.4rem;
+
+    p {
+      font-size: 0.76rem;
+      line-height: 1.45;
+    }
+  }
+
+  .gate-couple {
+    margin: 0.6rem 0 0.8rem;
+    font-size: 1.24rem;
+  }
+
+  .open-btn {
+    padding: 0.62rem 1.85rem;
+    font-size: 1rem;
+  }
+
+  .audio-hint {
+    margin: 0.55rem 0 0.45rem;
+    font-size: 0.72rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gate-overlay,
+  .door,
+  .center-panel,
+  .open-btn {
+    animation: none;
+    transition: none;
+  }
+}
