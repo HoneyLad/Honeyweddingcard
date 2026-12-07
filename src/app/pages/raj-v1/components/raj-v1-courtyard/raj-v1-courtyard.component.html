@@ -1,0 +1,67 @@
+<section class="mint-courtyard-section">
+  <div class="mint-courtyard-scene">
+    <img
+      src="/assets/royal/palace-mandap.jpg"
+      alt="Pastel Mint Palace Mandap Courtyard"
+      class="scene-bg"
+      fetchpriority="high"
+    />
+    <div class="mint-aqua-wash"></div>
+
+    <!-- Language Toggle Top Left -->
+    <div class="mint-lang-switch" role="group" aria-label="Language switch">
+      <button
+        type="button"
+        class="mint-lang-btn"
+        [class.active]="lang() === 'gu'"
+        (click)="toggleLang.emit('gu')"
+      >
+        ગુજરાતી
+      </button>
+      <button
+        type="button"
+        class="mint-lang-btn"
+        [class.active]="lang() === 'en'"
+        (click)="toggleLang.emit('en')"
+      >
+        EN
+      </button>
+    </div>
+
+    <div class="courtyard-hero-box">
+      <p class="mint-invocations">
+        {{ lang() === 'gu' ? data.invocationsGu : data.invocationsEn }}
+      </p>
+
+      <h1 class="mint-names">
+        @if (lang() === 'gu') {
+          <span>{{ data.couple.groomGu }}</span>
+          <span class="mint-sang">{{ data.couple.sangGu }}</span>
+          <span>{{ data.couple.brideGu }}</span>
+        } @else {
+          <span>{{ data.couple.groomEn }}</span>
+          <span class="mint-amp">&amp;</span>
+          <span>{{ data.couple.brideEn }}</span>
+        }
+      </h1>
+
+      <div class="mint-parents-card">
+        <p>{{ lang() === 'gu' ? data.couple.groomParentsGu : data.couple.groomParentsEn }}</p>
+        <p>{{ lang() === 'gu' ? data.couple.brideParentsGu : data.couple.brideParentsEn }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Seamless Scroll Cue into Cream-Gold Parchment Scrolls -->
+  <div class="mint-scroll-cue-strip">
+    <button
+      type="button"
+      class="scroll-cue-pill"
+      (click)="scrollToScrolls()"
+      aria-label="Scroll down to read invitation scrolls"
+    >
+      <span>{{ lang() === 'gu' ? 'કંકોત્રી વાંચવા નીચે સ્ક્રોલ કરો' : 'Scroll down to unroll' }}</span>
+      <span class="cue-arrow" aria-hidden="true">⌄</span>
+    </button>
+  </div>
+</section>

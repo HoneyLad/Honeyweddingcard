@@ -1,0 +1,92 @@
+<section class="mint-date-section">
+  <div class="mint-date-container" appRajReveal>
+    <p class="mint-date-kicker">
+      {{ lang() === 'gu' ? '॥ શુભ લગ્ન તારીખ ॥' : 'SAVE THE DATE' }}
+    </p>
+
+    <div class="date-stage">
+      <img
+        src="/assets/royal/royal-elephant.png"
+        alt=""
+        class="stage-elephant ele-left"
+        aria-hidden="true"
+      />
+
+      <div class="mint-arches">
+        <div class="arch-col">
+          <span class="arch-chip">{{ lang() === 'gu' ? 'તારીખ' : 'DATE' }}</span>
+          <div class="mint-arch-window">
+            <div class="reel-strip reel-day">
+              <span>{{ lang() === 'gu' ? '૨૦' : '20' }}</span>
+              <span>{{ lang() === 'gu' ? '૨૧' : '21' }}</span>
+              <span>{{ lang() === 'gu' ? '૨૨' : '22' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="arch-col">
+          <span class="arch-chip">{{ lang() === 'gu' ? 'માસ' : 'MONTH' }}</span>
+          <div class="mint-arch-window">
+            <div class="reel-strip reel-month">
+              <span>{{ lang() === 'gu' ? 'ડિસે.' : 'DEC' }}</span>
+              <span>{{ lang() === 'gu' ? 'જાન્યુ.' : 'JAN' }}</span>
+              <span>{{ lang() === 'gu' ? 'ફેબ્રુ.' : 'FEB' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="arch-col">
+          <span class="arch-chip">{{ lang() === 'gu' ? 'વર્ષ' : 'YEAR' }}</span>
+          <div class="mint-arch-window">
+            <div class="reel-strip reel-year">
+              <span>{{ lang() === 'gu' ? '૨૦૨૫' : '2025' }}</span>
+              <span>{{ lang() === 'gu' ? '૨૦૨૬' : '2026' }}</span>
+              <span>{{ lang() === 'gu' ? '૨૦૨૭' : '2027' }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <img
+        src="/assets/royal/royal-elephant.png"
+        alt=""
+        class="stage-elephant ele-right"
+        aria-hidden="true"
+      />
+    </div>
+
+    <div class="blush-ribbon-badge">
+      {{ lang() === 'gu' ? 'શુભ લગ્ન તારીખ' : 'Reveal the Date' }}
+    </div>
+
+    <p class="samvat-subtitle">
+      {{ lang() === 'gu' ? dateInfo.fullGu : dateInfo.fullEn }}
+    </p>
+
+    <div class="mint-countdown-pill" role="timer" aria-live="off">
+      <div class="cd-unit-box">
+        <strong>{{ num(remaining().days) }}</strong>
+        <span>{{ lang() === 'gu' ? 'દિવસ' : 'DAYS' }}</span>
+      </div>
+      <span class="cd-sep">•</span>
+      <div class="cd-unit-box">
+        <strong>{{ num(remaining().hours) }}</strong>
+        <span>{{ lang() === 'gu' ? 'કલાક' : 'HRS' }}</span>
+      </div>
+      <span class="cd-sep">•</span>
+      <div class="cd-unit-box">
+        <strong>{{ num(remaining().minutes) }}</strong>
+        <span>{{ lang() === 'gu' ? 'મિનિટ' : 'MIN' }}</span>
+      </div>
+      <span class="cd-sep">•</span>
+      <div class="cd-unit-box">
+        <strong>{{ num(remaining().seconds) }}</strong>
+        <span>{{ lang() === 'gu' ? 'સેકન્ડ' : 'SEC' }}</span>
+      </div>
+    </div>
+
+    <button type="button" class="save-date-pill" (click)="saveDate()">
+      {{ lang() === 'gu' ? 'તારીખ સાચવો (.ics) ↓' : 'Save Date (.ics) ↓' }}
+    </button>
+  </div>
+</section>

@@ -1,25 +1,28 @@
 import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
-import { InviteLang, RAJ_KANKOTRI_DATA } from '../../data/raj-kankotri.data';
+import { InviteLang } from '../../data/raj-kankotri.data';
 import { WeddingAudioService } from '../../services/wedding-audio.service';
-import {
-  RAJ_ENGAGEMENT_PHOTOS,
-  computeRajCountdown,
-  downloadRajCalendarIcs,
-  formatDigitDisplay,
-} from '../raj-shared/raj-invite.utils';
+import { RAJ_ENGAGEMENT_PHOTOS } from '../raj-shared/raj-invite.utils';
 import { RajLightboxComponent } from '../raj-shared/raj-lightbox.component';
-import { RajRevealDirective } from '../raj-shared/raj-reveal.directive';
-import { RajV1EventsComponent } from './components/raj-v1-events.component';
-import { RajV1FamilyComponent } from './components/raj-v1-family.component';
+import { RajV1GateComponent } from './components/raj-v1-gate/raj-v1-gate.component';
+import { RajV1CourtyardComponent } from './components/raj-v1-courtyard/raj-v1-courtyard.component';
+import { RajV1ScrollComponent } from './components/raj-v1-scroll/raj-v1-scroll.component';
+import { RajV1DateComponent } from './components/raj-v1-date/raj-v1-date.component';
+import { RajV1EventsComponent } from './components/raj-v1-events/raj-v1-events.component';
+import { RajV1GalleryComponent } from './components/raj-v1-gallery/raj-v1-gallery.component';
+import { RajV1EaselComponent } from './components/raj-v1-easel/raj-v1-easel.component';
 
 @Component({
   selector: 'app-raj-v1-page',
   standalone: true,
   imports: [
-    RajRevealDirective,
-    RajLightboxComponent,
+    RajV1GateComponent,
+    RajV1CourtyardComponent,
+    RajV1ScrollComponent,
+    RajV1DateComponent,
     RajV1EventsComponent,
-    RajV1FamilyComponent,
+    RajV1GalleryComponent,
+    RajV1EaselComponent,
+    RajLightboxComponent,
   ],
   templateUrl: './raj-v1-page.component.html',
   styleUrl: './raj-v1-page.component.scss',
@@ -27,10 +30,8 @@ import { RajV1FamilyComponent } from './components/raj-v1-family.component';
 export class RajV1PageComponent implements OnInit, OnDestroy {
   private readonly audioService = inject(WeddingAudioService);
 
-  protected readonly data = RAJ_KANKOTRI_DATA;
+  protected readonly gateOpened = signal(false);
   protected readonly lang = signal<InviteLang>('gu');
-  protected readonly coverOpened = signal(false);
-  protected readonly countdown = signal(computeRajCountdown());
   protected readonly lightboxIndex = signal<number | null>(null);
   protected readonly photos = RAJ_ENGAGEMENT_PHOTOS;
 
@@ -39,28 +40,20 @@ export class RajV1PageComponent implements OnInit, OnDestroy {
     return idx === null ? null : this.photos[idx];
   });
 
-  private timerId: ReturnType<typeof setInterval> | null = null;
-
   ngOnInit(): void {
-    if (typeof document !== 'undefined' && !this.coverOpened()) {
+    if (typeof document !== 'undefined' && !this.gateOpened()) {
       document.body.style.overflow = 'hidden';
     }
-    this.timerId = setInterval(() => {
-      this.countdown.set(computeRajCountdown());
-    }, 1000);
   }
 
   ngOnDestroy(): void {
-    if (this.timerId) {
-      clearInterval(this.timerId);
-    }
     if (typeof document !== 'undefined') {
       document.body.style.overflow = '';
     }
   }
 
-  protected openInvitation(): void {
-    this.coverOpened.set(true);
+  protected handleOpenGate(): void {
+    this.gateOpened.set(true);
     if (typeof document !== 'undefined') {
       document.body.style.overflow = '';
     }
@@ -70,16 +63,8 @@ export class RajV1PageComponent implements OnInit, OnDestroy {
     void this.audioService.play();
   }
 
-  protected setLang(next: InviteLang): void {
+  protected handleLangChange(next: InviteLang): void {
     this.lang.set(next);
-  }
-
-  protected num(value: string): string {
-    return formatDigitDisplay(value, this.lang());
-  }
-
-  protected saveDate(): void {
-    downloadRajCalendarIcs();
   }
 
   protected openLightbox(index: number): void {

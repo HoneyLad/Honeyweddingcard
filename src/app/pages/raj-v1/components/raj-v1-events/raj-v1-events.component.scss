@@ -1,0 +1,224 @@
+.mint-ceremonies-section {
+  position: relative;
+  background: linear-gradient(180deg, #dcece6 0%, #c9e2d9 100%);
+  padding: clamp(3rem, 6.5vw, 5rem) 16px clamp(3.5rem, 7vw, 5.5rem);
+  overflow: hidden;
+}
+
+.corner-bracket {
+  position: absolute;
+  top: 0;
+  width: clamp(95px, 14vw, 175px);
+  height: auto;
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+.bracket-left {
+  left: 0;
+}
+
+.bracket-right {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+.mint-events-wrap {
+  position: relative;
+  z-index: 2;
+  max-width: 1060px;
+  margin-inline: auto;
+}
+
+.mint-events-header {
+  text-align: center;
+  margin-bottom: 2.25rem;
+}
+
+.events-kicker {
+  margin: 0 0 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #5e896f;
+}
+
+.events-title {
+  margin: 0;
+  font-family: 'Noto Serif Gujarati', 'Cormorant Garamond', serif;
+  font-size: clamp(1.85rem, 3.8vw, 2.75rem);
+  font-weight: 600;
+  color: #243c2e;
+}
+
+.lancet-grid-three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 1.85rem);
+}
+
+.lancet-grid-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 330px));
+  justify-content: center;
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.lancet-card {
+  display: flex;
+  flex-direction: column;
+  filter: drop-shadow(0 14px 26px rgba(34, 58, 44, 0.14));
+}
+
+.lancet-arch-cap {
+  width: 100%;
+  height: 76px;
+  display: block;
+  margin-bottom: -1px;
+}
+
+.lancet-body {
+  flex: 1;
+  background-color: #faf7f0;
+  border-inline: 2px solid #5e896f;
+  border-bottom: 2px solid #5e896f;
+  border-radius: 0 0 10px 10px;
+  box-shadow:
+    inset 5px 0 0 #faf7f0,
+    inset -5px 0 0 #faf7f0,
+    inset 0 -5px 0 #faf7f0,
+    inset 6.5px 0 0 rgba(191, 160, 101, 0.45),
+    inset -6.5px 0 0 rgba(191, 160, 101, 0.45),
+    inset 0 -6.5px 0 rgba(191, 160, 101, 0.45);
+  padding: 0 1.1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.lancet-art {
+  margin: -18px auto 0.7rem;
+  width: 88%;
+  aspect-ratio: 4 / 4.15;
+  clip-path: polygon(0% 100%, 0% 16%, 50% 0%, 100% 16%, 100% 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+}
+
+.lancet-title {
+  margin: 0;
+  font-family: 'Noto Serif Gujarati', 'Cinzel', serif;
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: #243c2e;
+}
+
+.lancet-sub {
+  margin: 0.12rem 0 0.75rem;
+  font-family: 'Cormorant Garamond', 'Noto Sans Gujarati', serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #6b4e35;
+}
+
+.lancet-center-meta {
+  padding-top: 0.7rem;
+  border-top: 1px solid #e3dac6;
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.lancet-venue {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.44;
+  color: #2d322e;
+  text-wrap: balance;
+}
+
+.lancet-host {
+  margin: 0 0 0.2rem;
+  font-size: 0.76rem;
+  color: #544b43;
+}
+
+.lancet-pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-radius: 9999px;
+  padding: 0.28rem 0.85rem;
+  background: #edf5f1;
+  border: 1px solid #5e896f;
+  color: #2c4636;
+  font-size: 0.74rem;
+  font-weight: 700;
+
+  &:hover {
+    background: #4b745a;
+    color: #faf7f0;
+  }
+}
+
+.lancet-footer {
+  margin-top: 0.8rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed #d5c7a8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: #4f463d;
+
+  strong {
+    color: #243c2e;
+    white-space: nowrap;
+  }
+}
+
+.mint-lotus-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  margin: 2.25rem auto;
+  max-width: 660px;
+}
+
+.gold-line {
+  flex: 1;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #b88b3d, transparent);
+}
+
+@media (max-width: 920px) {
+  .lancet-grid-three,
+  .lancet-grid-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .corner-bracket {
+    width: 72px;
+  }
+
+  .lancet-grid-three,
+  .lancet-grid-two {
+    grid-template-columns: 1fr;
+    max-width: 375px;
+    margin-inline: auto;
+  }
+}
