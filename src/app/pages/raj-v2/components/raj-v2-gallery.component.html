@@ -1,0 +1,88 @@
+<!-- Frame 11: 3D-Tilted Jeweled Antique-Gold Mughal Arch Gallery -->
+<section class="v2-gallery-section" id="gallery">
+  <header class="v2-gallery-header" appRajReveal>
+    <p class="v2-gallery-eyebrow">
+      {{ lang === 'gu' ? 'યાદગાર મધુર ક્ષણો' : 'Moments to treasure' }}
+    </p>
+    <h2 class="v2-gallery-title">
+      {{ lang === 'gu' ? 'શાહી સ્મૃતિ ગેલેરી' : 'ROYAL GALLERY' }}
+    </h2>
+  </header>
+
+  @let trio = trioIndices();
+
+  <div class="v2-arch-stage" appRajReveal>
+    <!-- Left Tilted Jeweled Mughal Frame -->
+    <button
+      type="button"
+      class="v2-jewel-frame v2-jewel-frame--left"
+      (click)="openAt(trio.left)"
+      [attr.aria-label]="lang === 'gu' ? 'ફોટો મોટો કરો' : 'Expand photo'"
+    >
+      <span class="v2-cupola-crest" aria-hidden="true"><span></span></span>
+      <span class="v2-gems-top" aria-hidden="true"><i></i><b></b><i></i></span>
+      <div class="v2-mughal-window">
+        <img
+          [src]="photos[trio.left].src"
+          [alt]="lang === 'gu' ? photos[trio.left].captionGu : photos[trio.left].captionEn"
+        />
+      </div>
+    </button>
+
+    <!-- Center Hero Jeweled Mughal Frame -->
+    <button
+      type="button"
+      class="v2-jewel-frame v2-jewel-frame--center"
+      (click)="openAt(trio.center)"
+      [attr.aria-label]="lang === 'gu' ? 'ફોટો મોટો કરો' : 'Expand photo'"
+    >
+      <span class="v2-cupola-crest" aria-hidden="true"><span></span></span>
+      <span class="v2-gems-top" aria-hidden="true"><b></b><i></i><b></b><i></i><b></b></span>
+      <div class="v2-mughal-window">
+        <img
+          [src]="photos[trio.center].src"
+          [alt]="lang === 'gu' ? photos[trio.center].captionGu : photos[trio.center].captionEn"
+        />
+      </div>
+      <span class="v2-frame-caption">
+        {{ lang === 'gu' ? photos[trio.center].captionGu : photos[trio.center].captionEn }}
+      </span>
+    </button>
+
+    <!-- Right Tilted Jeweled Mughal Frame -->
+    <button
+      type="button"
+      class="v2-jewel-frame v2-jewel-frame--right"
+      (click)="openAt(trio.right)"
+      [attr.aria-label]="lang === 'gu' ? 'ફોટો મોટો કરો' : 'Expand photo'"
+    >
+      <span class="v2-cupola-crest" aria-hidden="true"><span></span></span>
+      <span class="v2-gems-top" aria-hidden="true"><i></i><b></b><i></i></span>
+      <div class="v2-mughal-window">
+        <img
+          [src]="photos[trio.right].src"
+          [alt]="lang === 'gu' ? photos[trio.right].captionGu : photos[trio.right].captionEn"
+        />
+      </div>
+    </button>
+  </div>
+
+  <!-- 9-Photo Royal Strip -->
+  <div class="v2-thumb-strip" role="tablist" [attr.aria-label]="lang === 'gu' ? 'બધા ફોટા' : 'All engagement photos'">
+    @for (photo of photos; track photo.src; let idx = $index) {
+      <button
+        type="button"
+        class="v2-thumb-item"
+        [class.is-active]="idx === activeCenter()"
+        (click)="pickCenter(idx)"
+        [attr.aria-label]="lang === 'gu' ? photo.captionGu : photo.captionEn"
+      >
+        <img [src]="photo.src" [alt]="lang === 'gu' ? photo.captionGu : photo.captionEn" />
+      </button>
+    }
+  </div>
+
+  <p class="v2-gallery-hint">
+    {{ lang === 'gu' ? 'ફુલ સ્ક્રીનમાં જોવા કોઈ પણ ફ્રેમ પર ક્લિક કરો' : 'Tap any jeweled frame to open fullscreen' }}
+  </p>
+</section>

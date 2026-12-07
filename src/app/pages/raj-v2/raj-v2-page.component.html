@@ -1,140 +1,119 @@
-<!-- Wax Seal Cotton Envelope Gate -->
-<div class="wax-gate" [class.is-open]="sealOpened()" [attr.aria-hidden]="sealOpened()">
-  <div class="wax-envelope-card">
-    <p class="wax-crest">શ્રી</p>
-    <p class="wax-mantra">{{ data.gate.mantra }}</p>
+<!-- Frame 1: Full-Viewport Peacock Fresco Mughal Archway & Teak Doors -->
+<app-raj-v2-gate
+  [lang]="lang()"
+  (opened)="onGateOpened()"
+  (langChange)="setLang($event)"
+/>
 
-    <div class="wax-shlok">
-      @for (line of lang() === 'gu' ? data.gate.shlokLinesGu : data.gate.shlokLinesEn; track $index) {
-        <p>{{ line }}</p>
-      }
+<!-- Floating Top Heritage Bar after Entrance Gate Opens -->
+@if (gateOpened()) {
+  <nav class="v2-top-nav" [attr.aria-label]="lang() === 'gu' ? 'મુખ્ય મેનુ' : 'Invitation Navigation'">
+    <div class="v2-nav-inner">
+      <span class="v2-nav-shlok">
+        {{ lang() === 'gu' ? '॥ શ્રી ગણેશાય નમઃ ॥ · વેળા મિલનની આવી છે...' : 'Shree Ganeshay Namah · Raj & Honey' }}
+      </span>
+
+      <div class="v2-nav-links">
+        <a href="/raj-v2#countdown" (click)="scrollTo('countdown', $event)">{{ lang() === 'gu' ? 'મુહૂર્ત' : 'Save Date' }}</a>
+        <a href="/raj-v2#ceremonies" (click)="scrollTo('ceremonies', $event)">{{ lang() === 'gu' ? 'પ્રસંગો' : 'Events' }}</a>
+        <a href="/raj-v2#family" (click)="scrollTo('family', $event)">{{ lang() === 'gu' ? 'પરિવાર' : 'Family' }}</a>
+        <a href="/raj-v2#gallery" (click)="scrollTo('gallery', $event)">{{ lang() === 'gu' ? 'ગેલેરી' : 'Gallery' }}</a>
+        <a href="/raj-v2#venue" (click)="scrollTo('venue', $event)">{{ lang() === 'gu' ? 'સ્થળ' : 'Venue' }}</a>
+      </div>
+
+      <div class="v2-lang-pill" role="group" aria-label="Language switch">
+        <button type="button" [class.active]="lang() === 'gu'" (click)="setLang('gu')">ગુજરાતી</button>
+        <button type="button" [class.active]="lang() === 'en'" (click)="setLang('en')">EN</button>
+      </div>
+    </div>
+  </nav>
+}
+
+<!-- Main Scrollable Royal Gateway Invitation -->
+<main class="v2-main" [class.is-revealed]="gateOpened()">
+  <!-- Frames 2–5: Sunset Palace Hero, Sunburst Melt, Colonnade & Jharokha Shutter -->
+  <app-raj-v2-palace [lang]="lang()" (langChange)="setLang($event)" />
+
+  <!-- Unified Warm Ivory Parchment Stage Framed by Peacock-Blue Geometric Mandalas -->
+  <div class="v2-parchment-stage">
+    <!-- Persistent Sticky Edge Peacock-Blue Mandala Halves & Subtle Rose Petals -->
+    <div class="v2-edge-decor" aria-hidden="true">
+      <svg viewBox="0 0 220 440" class="v2-mandala-half v2-mandala-half--left">
+        <g transform="translate(0,220)">
+          <circle r="210" fill="#061b4a" />
+          <circle r="185" fill="#0d357e" stroke="#4cc9f0" stroke-width="2" />
+          <circle r="152" fill="#1146a0" stroke="#72efdd" stroke-width="1.5" stroke-dasharray="6 4" />
+          <circle r="118" fill="#175ac2" stroke="#e5be53" stroke-width="1.5" />
+          <circle r="84" fill="#1c7ed6" stroke="#90e0ef" stroke-width="1.5" />
+          <circle r="48" fill="#36c6e0" stroke="#fff3cf" stroke-width="1.5" />
+          <circle r="20" fill="#0a2862" />
+          <g fill="none" stroke="#8ce9ff" stroke-width="1.4" opacity="0.72">
+            <path d="M0,-210 Q85,-120 210,0 Q85,120 0,210" />
+            <path d="M0,-170 Q65,-95 170,0 Q65,95 0,170" />
+            <path d="M0,-130 Q50,-70 130,0 Q50,70 0,130" />
+            <path d="M0,-90 Q35,-45 90,0 Q35,45 0,90" />
+            <line x1="0" y1="0" x2="205" y2="-48" />
+            <line x1="0" y1="0" x2="205" y2="48" />
+            <line x1="0" y1="0" x2="155" y2="-135" />
+            <line x1="0" y1="0" x2="155" y2="135" />
+          </g>
+        </g>
+      </svg>
+
+      <svg viewBox="0 0 220 440" class="v2-mandala-half v2-mandala-half--right">
+        <g transform="translate(220,220)">
+          <circle r="210" fill="#061b4a" />
+          <circle r="185" fill="#0d357e" stroke="#4cc9f0" stroke-width="2" />
+          <circle r="152" fill="#1146a0" stroke="#72efdd" stroke-width="1.5" stroke-dasharray="6 4" />
+          <circle r="118" fill="#175ac2" stroke="#e5be53" stroke-width="1.5" />
+          <circle r="84" fill="#1c7ed6" stroke="#90e0ef" stroke-width="1.5" />
+          <circle r="48" fill="#36c6e0" stroke="#fff3cf" stroke-width="1.5" />
+          <circle r="20" fill="#0a2862" />
+          <g fill="none" stroke="#8ce9ff" stroke-width="1.4" opacity="0.72">
+            <path d="M0,-210 Q-85,-120 -210,0 Q-85,120 0,210" />
+            <path d="M0,-170 Q-65,-95 -170,0 Q-65,95 0,170" />
+            <path d="M0,-130 Q-50,-70 -130,0 Q-50,70 0,130" />
+            <path d="M0,-90 Q-35,-45 -90,0 Q-35,45 0,90" />
+            <line x1="0" y1="0" x2="-205" y2="-48" />
+            <line x1="0" y1="0" x2="-205" y2="48" />
+            <line x1="0" y1="0" x2="-155" y2="-135" />
+            <line x1="0" y1="0" x2="-155" y2="135" />
+          </g>
+        </g>
+      </svg>
+
+      <!-- Gentle drifting rose petals matching @invitima_ reel canvas -->
+      <span class="v2-petal v2-petal--1"></span>
+      <span class="v2-petal v2-petal--2"></span>
+      <span class="v2-petal v2-petal--3"></span>
+      <span class="v2-petal v2-petal--4"></span>
+      <span class="v2-petal v2-petal--5"></span>
     </div>
 
-    <h2 class="wax-couple">
-      @if (lang() === 'gu') {
-        <span>{{ data.couple.groomGu }}</span>
-        <span class="wax-sang">{{ data.couple.sangGu }}</span>
-        <span>{{ data.couple.brideGu }}</span>
-      } @else {
-        <span>{{ data.couple.groomEn }}</span>
-        <span class="wax-sang">&amp;</span>
-        <span>{{ data.couple.brideEn }}</span>
-      }
-    </h2>
+    <div class="v2-parchment-content">
+      <!-- Frames 6–7: Family Greeting Crest, 4 Arch Timers & Foil Scratch Card -->
+      <app-raj-v2-countdown
+        [lang]="lang()"
+        [countdown]="countdown()"
+        [onDownloadIcs]="downloadIcs"
+      />
 
-    <button type="button" class="wax-seal-btn" (click)="openSeal()">
-      <span class="seal-ring" aria-hidden="true">❖</span>
-      <span>{{ lang() === 'gu' ? data.gate.ctaGu : data.gate.ctaEn }}</span>
-    </button>
+      <!-- Frames 8 & 10: 5 Crimson Velvet Farman Ceremony Scrolls + Hanging Car -->
+      <app-raj-v2-scrolls [lang]="lang()" />
 
-    <p class="wax-audio">
-      {{ lang() === 'gu' ? data.gate.audioHintGu : data.gate.audioHintEn }}
-    </p>
+      <!-- Frame 9: Saffron & Cobalt Royal Couple Portrait Frames + Mistri Parivar -->
+      <app-raj-v2-family [lang]="lang()" />
 
-    <div class="pt-lang-pill" role="group" aria-label="Language toggle">
-      <button type="button" [class.active]="lang() === 'gu'" (click)="setLang('gu')">ગુજરાતી</button>
-      <button type="button" [class.active]="lang() === 'en'" (click)="setLang('en')">EN</button>
+      <!-- Frame 11: 3D Jeweled Antique-Gold Mughal Royal Gallery -->
+      <app-raj-v2-gallery [lang]="lang()" (selectPhoto)="openLightbox($event)" />
+
+      <!-- Frame 12: Deep Burgundy Velvet Venue Card & Heritage Map -->
+      <app-raj-v2-venue [lang]="lang()" [onDownloadIcs]="downloadIcs" />
     </div>
   </div>
-</div>
-
-<main class="pt-main">
-  <!-- Peacock Indigo Portrait Sanctuary Hero -->
-  <section class="pt-sanctuary-hero">
-    <div class="pt-bandhani-dots" aria-hidden="true"></div>
-
-    <!-- Heritage Language Switch -->
-    <div class="pt-floating-lang pt-lang-pill" role="group" aria-label="Language switch">
-      <button type="button" [class.active]="lang() === 'gu'" (click)="setLang('gu')">ગુજરાતી</button>
-      <button type="button" [class.active]="lang() === 'en'" (click)="setLang('en')">EN</button>
-    </div>
-
-    <div class="pt-hero-inner">
-      <div class="pt-hero-text" appRajReveal>
-        <p class="pt-invocations">
-          {{ lang() === 'gu' ? data.invocationsGu : data.invocationsEn }}
-        </p>
-
-        <h1 class="pt-hero-names">
-          @if (lang() === 'gu') {
-            <span>{{ data.couple.groomGu }}</span>
-            <span class="pt-sang">{{ data.couple.sangGu }}</span>
-            <span>{{ data.couple.brideGu }}</span>
-          } @else {
-            <span>{{ data.couple.groomEn }}</span>
-            <span class="pt-sang">&amp;</span>
-            <span>{{ data.couple.brideEn }}</span>
-          }
-        </h1>
-
-        <div class="pt-parents-glass">
-          <p>{{ lang() === 'gu' ? data.couple.groomParentsGu : data.couple.groomParentsEn }}</p>
-          <p>{{ lang() === 'gu' ? data.couple.brideParentsGu : data.couple.brideParentsEn }}</p>
-        </div>
-
-        <a href="#raj-v2-letter" class="pt-scroll-cue">
-          {{ lang() === 'gu' ? 'શુભ કંકોત્રી વાંચો ↓' : 'Read Invitation ↓' }}
-        </a>
-      </div>
-
-      <div class="pt-arch-portrait" appRajReveal [revealDelayMs]="110">
-        <div class="arch-gold-frame">
-          <img
-            src="/assets/images/eng-234a1622.jpg"
-            alt="Raj and Honey portrait in sunlight"
-            fetchpriority="high"
-          />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Letterpress Cotton Patrika Letter + Countdown -->
-  <section id="raj-v2-letter" class="pt-letter-section">
-    <div class="pt-letter-card" appRajReveal>
-      <p class="letter-shloka">
-        {{ lang() === 'gu' ? data.shlokaGu : data.shlokaEn }}
-      </p>
-
-      <div class="letter-divider" aria-hidden="true"><span>✦</span></div>
-
-      <p class="letter-body">
-        {{ lang() === 'gu' ? data.couple.inviteMessageGu : data.couple.inviteMessageEn }}
-      </p>
-
-      <div class="letter-date-banner">
-        <p class="letter-date-text">
-          {{ lang() === 'gu' ? data.weddingDate.fullGu : data.weddingDate.fullEn }}
-        </p>
-        <div class="pt-countdown" role="timer" aria-live="off">
-          <div class="pt-cd-box">
-            <strong>{{ num(countdown().days) }}</strong>
-            <span>{{ lang() === 'gu' ? 'દિવસ' : 'Days' }}</span>
-          </div>
-          <div class="pt-cd-box">
-            <strong>{{ num(countdown().hours) }}</strong>
-            <span>{{ lang() === 'gu' ? 'કલાક' : 'Hrs' }}</span>
-          </div>
-          <div class="pt-cd-box">
-            <strong>{{ num(countdown().minutes) }}</strong>
-            <span>{{ lang() === 'gu' ? 'મિનિટ' : 'Min' }}</span>
-          </div>
-          <div class="pt-cd-box">
-            <strong>{{ num(countdown().seconds) }}</strong>
-            <span>{{ lang() === 'gu' ? 'સેકન્ડ' : 'Sec' }}</span>
-          </div>
-        </div>
-        <button type="button" class="pt-save-btn" (click)="saveDate()">
-          {{ lang() === 'gu' ? 'તારીખ કેલેન્ડરમાં સાચવો (.ics)' : 'Save Wedding Date (.ics)' }}
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <app-raj-v2-events [lang]="lang()" />
-  <app-raj-v2-family [lang]="lang()" (openPhoto)="openLightbox($event)" />
 </main>
 
+<!-- Fullscreen Engagement Photo Lightbox -->
 <app-raj-lightbox
   [photo]="activePhoto()"
   [currentIndex]="lightboxIndex() ?? 0"
