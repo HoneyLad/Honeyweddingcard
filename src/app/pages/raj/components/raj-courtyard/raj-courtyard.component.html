@@ -1,0 +1,68 @@
+<section class="courtyard-section">
+  <div class="courtyard-scene">
+    <img
+      src="/assets/royal/palace-mandap.jpg"
+      alt="Royal Indian Palace Mandap Courtyard"
+      class="scene-bg"
+      fetchpriority="high"
+    />
+    <div class="scene-scrim"></div>
+
+    <div class="lang-switch" role="group" aria-label="Language switch">
+      <button type="button" class="lang-btn" [class.active]="lang() === 'gu'" (click)="toggleLang.emit('gu')">
+        ગુજરાતી
+      </button>
+      <button type="button" class="lang-btn" [class.active]="lang() === 'en'" (click)="toggleLang.emit('en')">
+        EN
+      </button>
+    </div>
+
+    <div class="courtyard-content">
+      <p class="invocations">
+        {{ lang() === 'gu' ? data.invocationsGu : data.invocationsEn }}
+      </p>
+
+      <h1 class="courtyard-names">
+        @if (lang() === 'gu') {
+          <span>{{ data.couple.groomGu }}</span>
+          <span class="sang-pill">{{ data.couple.sangGu }}</span>
+          <span>{{ data.couple.brideGu }}</span>
+        } @else {
+          <span>{{ data.couple.groomEn }}</span>
+          <span class="amp-royal">&amp;</span>
+          <span>{{ data.couple.brideEn }}</span>
+        }
+      </h1>
+
+      <div class="parents-card">
+        <p class="parent-line">
+          {{ lang() === 'gu' ? data.couple.groomParentsGu : data.couple.groomParentsEn }}
+        </p>
+        <p class="parent-line">
+          {{ lang() === 'gu' ? data.couple.brideParentsGu : data.couple.brideParentsEn }}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-bridge">
+    <span class="bridge-line" aria-hidden="true"></span>
+    <button
+      type="button"
+      class="scroll-bridge-btn"
+      (click)="scrollToScrollSection()"
+      aria-label="Scroll down to open the royal invitation scroll"
+    >
+      <span class="scroll-cue">
+        {{ lang() === 'gu' ? 'કંકોત્રી ખોલવા નીચે સ્ક્રોલ કરો' : 'Scroll down to open invitation' }}
+      </span>
+      <span class="scroll-chevrons" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 7l6 6 6-6" />
+          <path d="M6 13l6 6 6-6" />
+        </svg>
+      </span>
+    </button>
+    <span class="bridge-line bridge-line-right" aria-hidden="true"></span>
+  </div>
+</section>

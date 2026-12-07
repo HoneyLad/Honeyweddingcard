@@ -47,6 +47,30 @@
     color: #541219;
     box-shadow: 0 8px 24px rgba(32, 6, 9, 0.26);
   }
+
+  &.groom-theme {
+    background-color: rgba(11, 49, 39, 0.94);
+    border-color: #d4a243;
+    color: #f6dc9b;
+    box-shadow: 0 8px 24px rgba(5, 22, 17, 0.36);
+  }
+
+  &.raj-v1-theme {
+    top: auto;
+    bottom: 20px;
+    right: 20px;
+    background-color: rgba(250, 247, 241, 0.95);
+    border-color: #6b213a;
+    color: #6b213a;
+    box-shadow: 0 8px 24px rgba(30, 27, 24, 0.16);
+  }
+
+  &.raj-v2-theme {
+    background-color: rgba(19, 34, 56, 0.95);
+    border-color: #dfb972;
+    color: #f3d79e;
+    box-shadow: 0 8px 24px rgba(8, 17, 30, 0.34);
+  }
 }
 
 .sound-bars {

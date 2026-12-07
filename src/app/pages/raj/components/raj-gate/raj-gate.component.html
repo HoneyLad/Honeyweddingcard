@@ -1,0 +1,65 @@
+<div class="gate-overlay" [class.is-open]="isOpen()" [attr.aria-hidden]="isOpen()">
+  <div class="door door-left">
+    <div class="door-trim"></div>
+    <img src="/assets/royal/lotus-crest.png" alt="" class="door-lotus" aria-hidden="true" />
+    <img src="/assets/royal/royal-elephant.png" alt="" class="door-elephant door-elephant-left" aria-hidden="true" />
+  </div>
+
+  <div class="door door-right">
+    <div class="door-trim"></div>
+    <img src="/assets/royal/lotus-crest.png" alt="" class="door-lotus" aria-hidden="true" />
+    <img src="/assets/royal/royal-elephant.png" alt="" class="door-elephant door-elephant-right" aria-hidden="true" />
+  </div>
+
+  <div class="center-panel">
+    <div class="panel-inner">
+      <svg class="ganesha-icon" viewBox="0 0 64 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M32 6C26 6 22 10 22 14C22 16 24 18 27 18H37C40 18 42 16 42 14C42 10 38 6 32 6Z" stroke="currentColor" stroke-width="1.6" />
+        <path d="M27 12H37M32 6V3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M20 22C14 22 10 27 11 33C12 38 16 40 21 38" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        <path d="M44 22C50 22 54 27 53 33C52 38 48 40 43 38" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        <path d="M22 20C22 19 42 19 42 20C44 28 41 37 35 40C35 45 36 52 40 53C42 53.5 43 51 41.5 49.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+        <path d="M22 20C20 28 23 36 29 39C28 45 27 52 24 56" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+        <path d="M27 27H29.5M34.5 27H37M32 23V26" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        <path d="M22 62C26 65 38 65 42 62M26 67H38" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      </svg>
+
+      <p class="mantra">{{ gate.mantra }}</p>
+
+      <div class="gate-shlok">
+        @for (line of lang() === 'gu' ? gate.shlokLinesGu : gate.shlokLinesEn; track $index) {
+          <p>{{ line }}</p>
+        }
+      </div>
+
+      <p class="gate-couple">
+        @if (lang() === 'gu') {
+          <span>{{ couple.groomGu }}</span>
+          <span class="sang">{{ couple.sangGu }}</span>
+          <span>{{ couple.brideGu }}</span>
+        } @else {
+          <span>{{ couple.groomEn }}</span>
+          <span class="sang">&amp;</span>
+          <span>{{ couple.brideEn }}</span>
+        }
+      </p>
+
+      <button type="button" class="open-btn" (click)="onTapOpen()">
+        {{ lang() === 'gu' ? gate.ctaGu : gate.ctaEn }}
+      </button>
+
+      <p class="audio-hint">
+        {{ lang() === 'gu' ? gate.audioHintGu : gate.audioHintEn }}
+      </p>
+
+      <div class="gate-lang-bar" role="group" aria-label="Language switch">
+        <button type="button" class="gate-lang-btn" [class.active]="lang() === 'gu'" (click)="toggleLang.emit('gu')">
+          ગુજરાતી
+        </button>
+        <button type="button" class="gate-lang-btn" [class.active]="lang() === 'en'" (click)="toggleLang.emit('en')">
+          EN
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

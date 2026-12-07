@@ -14,6 +14,24 @@ export const routes: Routes = [
     title: 'Honey & Raj — Shubh Lagna Invitation',
   },
   {
+    path: 'raj',
+    loadComponent: () =>
+      import('./pages/raj/raj-page.component').then((m) => m.RajPageComponent),
+    title: 'Raj & Honey — Shubh Vivah Invitation',
+  },
+  {
+    path: 'raj-v1',
+    loadComponent: () =>
+      import('./pages/raj-v1/raj-v1-page.component').then((m) => m.RajV1PageComponent),
+    title: 'ચિ. રાજ સંગ ચિ. હની · Editorial Wedding Invitation',
+  },
+  {
+    path: 'raj-v2',
+    loadComponent: () =>
+      import('./pages/raj-v2/raj-v2-page.component').then((m) => m.RajV2PageComponent),
+    title: 'ચિ. રાજ સંગ ચિ. હની · શુભ વિવાહ કંકોત્રી',
+  },
+  {
     path: '**',
     redirectTo: '',
   },

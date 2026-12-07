@@ -24,6 +24,8 @@ export class MusicPlayerComponent implements OnInit, AfterViewInit, OnDestroy {
   protected readonly audioService = inject(WeddingAudioService);
   private readonly router = inject(Router);
   protected readonly isRoyalRoute = signal(false);
+  protected readonly isGroomRoute = signal(false);
+  protected readonly groomVariant = signal<'v1' | 'v2' | null>(null);
 
   private routerSub: Subscription | null = null;
   private gestureHandler = () => {
@@ -59,6 +61,12 @@ export class MusicPlayerComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   private updateRouteFlag(url: string): void {
-    this.isRoyalRoute.set(url.startsWith('/royal'));
+    const isGroom = url.startsWith('/raj');
+    this.isGroomRoute.set(isGroom);
+    this.isRoyalRoute.set(url.startsWith('/royal') || isGroom);
+    this.groomVariant.set(
+      url.startsWith('/raj-v1') ? 'v1' : url.startsWith('/raj-v2') ? 'v2' : null
+    );
+    this.audioService.setVideoId(isGroom ? '4vFw1dzXQDs' : 'MWT0Bg1D1P4');
   }
 }

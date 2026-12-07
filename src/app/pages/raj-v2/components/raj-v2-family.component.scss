@@ -1,0 +1,321 @@
+.pt-wrap {
+  max-width: 1080px;
+  margin-inline: auto;
+}
+
+.pt-family-section {
+  background-color: #fbf8f1;
+  padding: clamp(3.25rem, 6.5vw, 5rem) 18px;
+}
+
+.pt-gallery-section {
+  background-color: #f3ede0;
+  padding: clamp(3.25rem, 6.5vw, 5rem) 18px;
+  border-top: 1px solid rgba(19, 34, 56, 0.1);
+}
+
+.pt-section-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.pt-dark-kicker {
+  margin: 0 0 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #9e3329;
+}
+
+.pt-dark-title {
+  margin: 0;
+  font-family: 'Noto Serif Gujarati', 'Cormorant Garamond', serif;
+  font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+  font-weight: 600;
+  color: #132238;
+}
+
+.pt-dual-highlight {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.cotton-card {
+  background-color: #fffdf8;
+  border: 1px solid #d9cbb1;
+  outline: 1px solid rgba(19, 34, 56, 0.14);
+  outline-offset: -7px;
+  border-radius: 6px;
+  padding: 1.4rem 1.35rem;
+  text-align: center;
+
+  &.kumkum-card {
+    border-color: rgba(158, 51, 41, 0.45);
+  }
+}
+
+.cotton-badge {
+  margin: 0 0 0.75rem;
+  font-family: 'Noto Serif Gujarati', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #132238;
+
+  &.kumkum {
+    color: #9e3329;
+  }
+}
+
+.cotton-host-name {
+  margin: 0.25rem 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #1c1f26;
+}
+
+.cotton-address {
+  margin: 0.75rem 0 0;
+  font-size: 0.86rem;
+  color: #4f463d;
+}
+
+.cotton-verse {
+  margin: 0.2rem 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #2f2a24;
+}
+
+.cotton-kids {
+  margin: 0.85rem 0 0;
+  padding-top: 0.7rem;
+  border-top: 1px dashed rgba(158, 51, 41, 0.25);
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: #9e3329;
+}
+
+.family-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.fam-tab-btn {
+  border: 1px solid rgba(19, 34, 56, 0.28);
+  background: #fffdf8;
+  color: #132238;
+  border-radius: 9999px;
+  padding: 0.48rem 1.15rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &.active {
+    background-color: #132238;
+    border-color: #132238;
+    color: #fffdf8;
+  }
+}
+
+.cotton-panel {
+  background-color: #fffdf8;
+  border: 1.5px solid #a67c37;
+  border-radius: 8px;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  text-align: center;
+}
+
+.panel-heading {
+  margin: 0 0 1rem;
+  font-family: 'Noto Serif Gujarati', serif;
+  font-size: 1.18rem;
+  color: #9e3329;
+}
+
+.gp-band {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+  color: #132238;
+}
+
+.pairs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 1.5rem;
+}
+
+.pair-cell {
+  display: flex;
+  flex-direction: column;
+  padding: 0.55rem 0.65rem;
+  background-color: #fbf8f1;
+  border: 1px solid rgba(166, 124, 55, 0.28);
+  border-radius: 5px;
+  font-size: 0.88rem;
+  color: #1c1f26;
+}
+
+.polaroid-rail {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.polaroid-item {
+  border: 1px solid #d9cbb1;
+  background: #fffdf8;
+  padding: 10px 10px 14px;
+  border-radius: 4px;
+  box-shadow: 0 14px 28px rgba(19, 34, 56, 0.09);
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+}
+
+.polaroid-img-wrap {
+  overflow: hidden;
+  aspect-ratio: 4 / 4.4;
+  background: #ece5d8;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+  }
+}
+
+.polaroid-cap {
+  margin: 0.7rem 0 0;
+  font-family: 'Cormorant Garamond', 'Noto Serif Gujarati', serif;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #132238;
+}
+
+.pt-footer {
+  background-color: #132238;
+  color: #fbf8f1;
+  padding: clamp(3rem, 6vw, 4.5rem) 18px 2rem;
+  text-align: center;
+}
+
+.pt-footer-kicker {
+  margin: 0 0 0.45rem;
+  font-size: 0.85rem;
+  color: #dfb972;
+  letter-spacing: 0.1em;
+}
+
+.pt-footer-headline {
+  margin: 0 0 0.65rem;
+  font-family: 'Noto Serif Gujarati', 'Cormorant Garamond', serif;
+  font-size: clamp(1.5rem, 3vw, 2.15rem);
+  color: #ffffff;
+}
+
+.pt-footer-addr {
+  margin: 0 auto 1.35rem;
+  max-width: 560px;
+  color: #d6dde7;
+  font-size: 0.94rem;
+}
+
+.pt-footer-btns {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-bottom: 1.35rem;
+}
+
+.pt-indigo-btn,
+.pt-ghost-btn {
+  border-radius: 9999px;
+  padding: 0.6rem 1.35rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pt-indigo-btn {
+  background-color: #9e3329;
+  color: #fffdf8;
+  border: 1px solid #c9584d;
+}
+
+.pt-ghost-btn {
+  background: transparent;
+  color: #fbf8f1;
+  border: 1px solid rgba(251, 248, 241, 0.35);
+}
+
+.pt-phone-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.25rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(251, 248, 241, 0.16);
+}
+
+.pt-phone-link {
+  color: #f3d79e;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.pt-bottom-bar {
+  padding-top: 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+  color: #b7c3d4;
+}
+
+.pt-switch-link {
+  color: #f3d79e;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 780px) {
+  .pt-dual-highlight,
+  .pairs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .polaroid-rail {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 0.9rem;
+    padding-bottom: 0.65rem;
+  }
+
+  .polaroid-item {
+    flex: 0 0 78%;
+    scroll-snap-align: center;
+  }
+
+  .pt-bottom-bar {
+    justify-content: center;
+    padding-bottom: 3.25rem;
+  }
+}

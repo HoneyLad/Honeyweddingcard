@@ -1,0 +1,171 @@
+<section id="raj-patrika-scroll" class="scroll-section">
+  <div class="damask-backdrop"></div>
+
+  <div class="royal-container">
+    <!-- Lekhan Patra 1: Shloka + Invitation + Nimantrak + Snehadhin -->
+    <div #upperScroll class="patrika-scroll" [class.is-unrolled]="upperUnrolled()">
+      <div class="scroll-roller scroll-roller-top" aria-hidden="true">
+        <span class="roller-knob roller-knob-left"></span>
+        <span class="roller-bar"></span>
+        <span class="roller-knob roller-knob-right"></span>
+      </div>
+
+      <div class="scroll-body">
+        <div class="scroll-body-clip">
+          <div class="scroll-body-pad">
+            <div class="scroll-inner-trim">
+              <p class="scroll-shloka">
+                {{ lang() === 'gu' ? data.shlokaGu : data.shlokaEn }}
+              </p>
+
+              <p class="invite-paragraph">
+                {{ lang() === 'gu' ? data.couple.inviteMessageGu : data.couple.inviteMessageEn }}
+              </p>
+
+              <div class="lotus-line-divider" aria-hidden="true">
+                <span></span>
+                <span class="lotus-dot">❖</span>
+                <span></span>
+              </div>
+
+              <div class="scroll-block">
+                <h2 class="scroll-heading">
+                  {{ lang() === 'gu' ? data.nimantrak.titleGu : data.nimantrak.titleEn }}
+                </h2>
+                <div class="nimantrak-grid">
+                  @for (
+                    name of lang() === 'gu' ? data.nimantrak.namesGu : data.nimantrak.namesEn;
+                    track name
+                  ) {
+                    <p class="gold-name">{{ name }}</p>
+                  }
+                </div>
+                <p class="host-address">
+                  {{ lang() === 'gu' ? data.nimantrak.addressGu : data.nimantrak.addressEn }}
+                </p>
+              </div>
+
+              <div class="lotus-line-divider" aria-hidden="true">
+                <span></span>
+                <span class="lotus-dot">❖</span>
+                <span></span>
+              </div>
+
+              <div class="scroll-block">
+                <h2 class="scroll-heading">
+                  {{ lang() === 'gu' ? data.snehadhin.titleGu : data.snehadhin.titleEn }}
+                </h2>
+                <div class="grandparents-box">
+                  @for (
+                    gp of lang() === 'gu' ? data.snehadhin.grandparentsGu : data.snehadhin.grandparentsEn;
+                    track gp
+                  ) {
+                    <p class="gold-name">{{ gp }}</p>
+                  }
+                </div>
+                <div class="elders-grid">
+                  @for (pair of data.snehadhin.pairs; track $index) {
+                    <div class="elder-row">
+                      <span>{{ lang() === 'gu' ? pair.leftGu : pair.leftEn }}</span>
+                      <span>{{ lang() === 'gu' ? pair.rightGu : pair.rightEn }}</span>
+                    </div>
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-roller scroll-roller-bottom" aria-hidden="true">
+        <span class="roller-knob roller-knob-left"></span>
+        <span class="roller-bar"></span>
+        <span class="roller-knob roller-knob-right"></span>
+      </div>
+    </div>
+
+    <div class="patrika-spacer" aria-hidden="true">
+      <span class="spacer-line"></span>
+      <span class="spacer-emblem">❦</span>
+      <span class="spacer-line spacer-line-right"></span>
+    </div>
+
+    <!-- Lekhan Patra 2: Baal Kalarav + Mosal Paksh + Darshanabhilashi -->
+    <div #lowerScroll class="patrika-scroll" [class.is-unrolled]="lowerUnrolled()">
+      <div class="scroll-roller scroll-roller-top" aria-hidden="true">
+        <span class="roller-knob roller-knob-left"></span>
+        <span class="roller-bar"></span>
+        <span class="roller-knob roller-knob-right"></span>
+      </div>
+
+      <div class="scroll-body">
+        <div class="scroll-body-clip">
+          <div class="scroll-body-pad">
+            <div class="scroll-inner-trim">
+              <div class="scroll-block">
+                <h3 class="scroll-heading">
+                  {{ lang() === 'gu' ? data.baalKalarav.titleGu : data.baalKalarav.titleEn }}
+                </h3>
+                @for (
+                  line of lang() === 'gu' ? data.baalKalarav.linesGu : data.baalKalarav.linesEn;
+                  track $index
+                ) {
+                  <p class="scroll-verse">{{ line }}</p>
+                }
+                <p class="kids-names">
+                  {{ lang() === 'gu' ? data.baalKalarav.kidsGu : data.baalKalarav.kidsEn }}
+                </p>
+              </div>
+
+              <div class="lotus-line-divider" aria-hidden="true">
+                <span></span>
+                <span class="lotus-dot">✿</span>
+                <span></span>
+              </div>
+
+              <div class="scroll-block">
+                <h3 class="scroll-heading">
+                  {{ lang() === 'gu' ? data.mosalPaksh.titleGu : data.mosalPaksh.titleEn }}
+                </h3>
+                <div class="elders-grid">
+                  @for (pair of data.mosalPaksh.pairs; track $index) {
+                    <div class="elder-row">
+                      <span>{{ lang() === 'gu' ? pair.leftGu : pair.leftEn }}</span>
+                      <span>{{ lang() === 'gu' ? pair.rightGu : pair.rightEn }}</span>
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <div class="lotus-line-divider" aria-hidden="true">
+                <span></span>
+                <span class="lotus-dot">♥</span>
+                <span></span>
+              </div>
+
+              <div class="scroll-block">
+                <h3 class="scroll-heading">
+                  {{ lang() === 'gu' ? data.darshanabhilashi.titleGu : data.darshanabhilashi.titleEn }}
+                </h3>
+                <div class="elders-grid">
+                  @for (pair of data.darshanabhilashi.pairs; track $index) {
+                    <div class="elder-row">
+                      <span>{{ lang() === 'gu' ? pair.leftGu : pair.leftEn }}</span>
+                      <span>{{ lang() === 'gu' ? pair.rightGu : pair.rightEn }}</span>
+                    </div>
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-roller scroll-roller-bottom" aria-hidden="true">
+        <span class="roller-knob roller-knob-left"></span>
+        <span class="roller-bar"></span>
+        <span class="roller-knob roller-knob-right"></span>
+      </div>
+    </div>
+  </div>
+</section>
