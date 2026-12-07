@@ -1,0 +1,113 @@
+<!-- Frame 6: Peacock Mandala Crest & Families Blessing Heading -->
+<section class="v2-countdown-section" id="countdown">
+  <div class="v2-crest-block" appRajReveal>
+    <!-- Peacock-Blue Filigree Mandala Medallion -->
+    <svg viewBox="0 0 120 120" class="v2-center-mandala" aria-hidden="true">
+      <circle cx="60" cy="60" r="54" fill="none" stroke="#1450a3" stroke-width="2" />
+      <circle cx="60" cy="60" r="44" fill="#113d82" opacity="0.92" />
+      <g fill="none" stroke="#6ee2e8" stroke-width="1.3">
+        <circle cx="60" cy="60" r="34" stroke-dasharray="4 3" />
+        <circle cx="60" cy="60" r="22" />
+        <polygon points="60,12 72,48 108,60 72,72 60,108 48,72 12,60 48,48" />
+        <polygon points="26,26 60,42 94,26 78,60 94,94 60,78 26,94 42,60" />
+      </g>
+      <circle cx="60" cy="60" r="9" fill="#e5be53" />
+    </svg>
+
+    <p class="v2-script-heading">
+      {{ lang === 'gu' ? 'પરિવારના સ્નેહ અને વડીલોના આશીર્વાદ સાથે' : 'Together with their families' }}
+    </p>
+    <p class="v2-sub-invite">
+      {{ lang === 'gu' ? 'ચિ. રાજ અને ચિ. હનીના શુભ વિવાહ પ્રસંગે આપની સ્નેહભરી ઉપસ્થિતિ પ્રાર્થનીય છે.' : 'Request the honour of your gracious presence at the wedding celebrations of Raj & Honey.' }}
+    </p>
+    <p class="v2-script-subheading">
+      {{ lang === 'gu' ? 'મંગળ ક્ષણોની ગણતરી' : 'Counting the moments' }}
+    </p>
+  </div>
+
+  <!-- Frame 7: 4 Multi-Color Arched Countdown Boxes -->
+  <div class="v2-arches-grid" appRajReveal>
+    <div class="v2-arch-tile v2-arch-tile--gold">
+      <div class="v2-arch-dial">
+        <span>{{ num(countdown.days) }}</span>
+      </div>
+      <div class="v2-arch-foot">{{ lang === 'gu' ? 'દિવસ' : 'DAYS' }}</div>
+    </div>
+
+    <div class="v2-arch-tile v2-arch-tile--blue">
+      <div class="v2-arch-dial">
+        <span>{{ num(countdown.hours) }}</span>
+      </div>
+      <div class="v2-arch-foot">{{ lang === 'gu' ? 'કલાક' : 'HOURS' }}</div>
+    </div>
+
+    <div class="v2-arch-tile v2-arch-tile--magenta">
+      <div class="v2-arch-dial">
+        <span>{{ num(countdown.minutes) }}</span>
+      </div>
+      <div class="v2-arch-foot">{{ lang === 'gu' ? 'મિનિટ' : 'MINUTES' }}</div>
+    </div>
+
+    <div class="v2-arch-tile v2-arch-tile--crimson">
+      <div class="v2-arch-dial">
+        <span>{{ num(countdown.seconds) }}</span>
+      </div>
+      <div class="v2-arch-foot">{{ lang === 'gu' ? 'સેકન્ડ' : 'SECONDS' }}</div>
+    </div>
+  </div>
+
+  <!-- Frame 7: Interactive SAVE THE DATE Gold Foil Scratch Card -->
+  <div class="v2-scratch-wrapper" appRajReveal>
+    <div class="v2-scratch-card" [class.is-scratched]="scratched()">
+      <h3 class="v2-save-title">
+        {{ lang === 'gu' ? 'શુભ મુહૂર્ત નોંધી લેશો' : 'SAVE THE DATE' }}
+      </h3>
+      <p class="v2-save-subtitle">
+        {{
+          scratched()
+            ? (lang === 'gu' ? 'મહા સુદ પૂનમ · શુભ લગ્ન તિથિ' : 'Maha Sud Poonam · Wedding Date Revealed')
+            : (lang === 'gu' ? 'તારીખ જોવા માટે નીચેનું કાર્ડ સ્ક્રેચ કરો' : 'Scratch the card below to reveal it')
+        }}
+      </p>
+
+      <div class="v2-foil-stage">
+        <div class="v2-revealed-plaque">
+          <span class="v2-plaque-lead">
+            {{ lang === 'gu' ? 'અમે લગ્નગ્રંથિથી જોડાઈ રહ્યા છીએ!' : "We're Getting Married!" }}
+          </span>
+          <strong class="v2-plaque-date">
+            {{ lang === 'gu' ? '૨૨ ફેબ્રુઆરી ૨૦૨૭' : '22 February 2027' }}
+          </strong>
+          <span class="v2-plaque-time">
+            {{ lang === 'gu' ? data.weddingDate.fullGu : data.weddingDate.fullEn }}
+          </span>
+        </div>
+
+        @if (!scratched()) {
+          <canvas
+            #scratchCanvas
+            width="320"
+            height="148"
+            class="v2-scratch-canvas"
+            (pointerdown)="onPointerDown($event)"
+            (pointermove)="onPointerMove($event)"
+            (pointerup)="onPointerUp()"
+            (pointercancel)="onPointerUp()"
+          ></canvas>
+        }
+      </div>
+
+      <div class="v2-scratch-actions">
+        @if (!scratched()) {
+          <button type="button" class="v2-reveal-fallback" (click)="revealCard()">
+            {{ lang === 'gu' ? 'સીધી તારીખ જુઓ ✦' : 'Tap to Reveal Date ✦' }}
+          </button>
+        } @else {
+          <button type="button" class="v2-ics-btn" (click)="onDownloadIcs()">
+            📅 {{ lang === 'gu' ? 'કેલેન્ડરમાં ઉમેરો (.ICS)' : 'Add to Calendar (.ICS)' }}
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+</section>

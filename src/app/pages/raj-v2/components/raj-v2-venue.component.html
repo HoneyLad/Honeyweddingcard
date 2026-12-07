@@ -1,0 +1,117 @@
+<!-- Frame 12: Deep Burgundy Velvet Venue Card & Heritage Map -->
+<section class="v2-venue-section" id="venue">
+  <div class="v2-burgundy-card" appRajReveal>
+    <div class="v2-burgundy-inner">
+      <!-- Left: Address, Date, Time, Phones & Gold Pill CTA -->
+      <div class="v2-venue-details">
+        <p class="v2-join-script">
+          {{ lang === 'gu' ? 'સ્નેહભર્યું આમંત્રણ' : 'Join us at' }}
+        </p>
+
+        <h2 class="v2-venue-title">
+          {{
+            lang === 'gu'
+              ? 'શગુન રેસિડેન્સી · જહાંગીરપુરા'
+              : 'SHAGUN RESIDENCY'
+          }}
+        </h2>
+
+        <div class="v2-venue-rows">
+          <div class="v2-vrow">
+            <span class="v2-vicon" aria-hidden="true">📍</span>
+            <div>
+              <small>{{ lang === 'gu' ? 'સરનામું' : 'ADDRESS' }}</small>
+              <p>{{ lang === 'gu' ? data.venue.addressGu : data.venue.addressEn }}</p>
+            </div>
+          </div>
+
+          <div class="v2-vrow">
+            <span class="v2-vicon" aria-hidden="true">📅</span>
+            <div>
+              <small>{{ lang === 'gu' ? 'શુભ લગ્ન તારીખ' : 'DATE' }}</small>
+              <p>{{ lang === 'gu' ? data.weddingDate.fullGu : data.weddingDate.fullEn }}</p>
+            </div>
+          </div>
+
+          <div class="v2-vrow">
+            <span class="v2-vicon" aria-hidden="true">📞</span>
+            <div>
+              <small>{{ lang === 'gu' ? 'સંપર્ક · મિસ્ત્રી પરિવાર' : 'CONTACT · MISTRI PARIVAR' }}</small>
+              <div class="v2-phones">
+                @for (phone of data.venue.phones; track phone.tel) {
+                  <a [href]="'tel:' + phone.tel">{{ lang === 'gu' ? phone.gu : phone.display }}</a>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="v2-venue-actions">
+          <a
+            class="v2-directions-btn"
+            [href]="data.venue.mapsUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {{ lang === 'gu' ? 'રસ્તો જુઓ ↗' : 'GET DIRECTIONS ↗' }}
+          </a>
+          <button type="button" class="v2-save-cal-btn" (click)="onDownloadIcs()">
+            {{ lang === 'gu' ? 'કેલેન્ડર (.ICS)' : 'Save (.ICS)' }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Warm Heritage Location Map Pin Card -->
+      <a
+        class="v2-map-card"
+        [href]="data.venue.mapsUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        [attr.aria-label]="lang === 'gu' ? 'Google Maps માં સરનામું ખોલો' : 'Open Shagun Residency on Google Maps'"
+      >
+        <svg viewBox="0 0 360 280" class="v2-map-svg" aria-hidden="true">
+          <rect width="360" height="280" fill="#efe6d6" />
+          <!-- Tapi river bend accent -->
+          <path d="M-10,235 Q120,210 210,255 T380,220 L380,290 L-10,290 Z" fill="#cde0e4" />
+          <!-- Streets grid -->
+          <g stroke="#d4c4a8" stroke-width="6" fill="none">
+            <path d="M0,78 L360,62" />
+            <path d="M0,152 L360,175" />
+            <path d="M88,0 L76,280" />
+            <path d="M250,0 L272,280" />
+          </g>
+          <!-- Highlighted Ashram Road -->
+          <path d="M18,195 Q165,122 342,96" stroke="#c88d32" stroke-width="5" fill="none" />
+          <!-- Road Labels -->
+          <text x="26" y="70" fill="#735c45" font-size="11" font-family="sans-serif">Jahangirpura Main Rd</text>
+          <text x="195" y="138" fill="#5e3a16" font-size="11" font-weight="600" font-family="sans-serif">Ashram Road</text>
+          <text x="220" y="254" fill="#46727d" font-size="10" font-style="italic" font-family="sans-serif">Tapi River</text>
+          <!-- Drop Pin -->
+          <g transform="translate(178, 128)">
+            <ellipse cx="0" cy="18" rx="18" ry="6" fill="rgba(91,20,27,0.22)" />
+            <path
+              d="M0,16 C-14,-2 -20,-14 -20,-24 A20,20 0 1,1 20,-24 C20,-14 14,-2 0,16 Z"
+              fill="#b91c1c"
+              stroke="#ffffff"
+              stroke-width="2.5"
+            />
+            <circle cx="0" cy="-24" r="7" fill="#fff3cf" />
+          </g>
+        </svg>
+        <div class="v2-map-badge">
+          <strong>{{ lang === 'gu' ? 'શગુન રેસિડેન્સી' : 'Shagun Residency' }}</strong>
+          <span>{{ lang === 'gu' ? 'Google Maps ખોલો ↗' : 'Tap to Open Maps ↗' }}</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="v2-footer">
+  <p class="v2-footer-blessing">
+    {{ lang === 'gu' ? data.venue.easelHeadlineGu : data.venue.easelHeadlineEn }}
+  </p>
+  <p class="v2-footer-brand">
+    ॥ શ્રી ગણેશાય નમઃ ॥ · {{ lang === 'gu' ? 'ચિ. રાજ & ચિ. હની · શુભ વિવાહ ૨૦૨૭' : 'Raj & Honey · February 2027' }}
+  </p>
+</footer>

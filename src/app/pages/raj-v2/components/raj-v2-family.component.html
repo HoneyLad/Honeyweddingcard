@@ -1,208 +1,145 @@
-<!-- Tabbed Mistri & Lad Family Patrika Section -->
-<section id="raj-v2-family" class="pt-family-section">
-  <div class="pt-wrap">
-    <div class="pt-section-header" appRajReveal>
-      <p class="pt-dark-kicker">
-        {{ lang() === 'gu' ? '॥ કુટુંબ અને સ્નેહીજનો ॥' : 'BLESSED BY OUR FAMILIES' }}
-      </p>
-      <h2 class="pt-dark-title">
-        {{ lang() === 'gu' ? 'નિમંત્રક અને પરિવાર પરિચય' : 'Mistri & Lad Families' }}
-      </h2>
-    </div>
-
-    <!-- Always-Visible Key Hosts + Kids Rhyme -->
-    <div class="pt-dual-highlight">
-      <article class="cotton-card" appRajReveal>
-        <p class="cotton-badge">
-          {{ lang() === 'gu' ? data.nimantrak.titleGu : data.nimantrak.titleEn }}
-        </p>
-        @for (
-          host of lang() === 'gu' ? data.nimantrak.namesGu : data.nimantrak.namesEn;
-          track host
-        ) {
-          <p class="cotton-host-name">{{ host }}</p>
-        }
-        <p class="cotton-address">
-          {{ lang() === 'gu' ? data.nimantrak.addressGu : data.nimantrak.addressEn }}
-        </p>
-      </article>
-
-      <article class="cotton-card kumkum-card" appRajReveal [revealDelayMs]="90">
-        <p class="cotton-badge kumkum">
-          {{ lang() === 'gu' ? data.baalKalarav.titleGu : data.baalKalarav.titleEn }}
-        </p>
-        @for (
-          line of lang() === 'gu' ? data.baalKalarav.linesGu : data.baalKalarav.linesEn;
-          track $index
-        ) {
-          <p class="cotton-verse">{{ line }}</p>
-        }
-        <p class="cotton-kids">
-          {{ lang() === 'gu' ? data.baalKalarav.kidsGu : data.baalKalarav.kidsEn }}
-        </p>
-      </article>
-    </div>
-
-    <!-- Interactive Family Tabs -->
-    <div class="family-tabs" role="tablist" aria-label="Family sections" appRajReveal>
-      <button
-        type="button"
-        class="fam-tab-btn"
-        [class.active]="activeTab() === 'mistri'"
-        (click)="setTab('mistri')"
-      >
-        {{ lang() === 'gu' ? 'લિ. સ્નેહાધિન (મિસ્ત્રી)' : 'Mistri Parivar' }}
-      </button>
-      <button
-        type="button"
-        class="fam-tab-btn"
-        [class.active]="activeTab() === 'mosal'"
-        (click)="setTab('mosal')"
-      >
-        {{ lang() === 'gu' ? 'મોસાળ પક્ષ' : 'Mosal Paksh' }}
-      </button>
-      <button
-        type="button"
-        class="fam-tab-btn"
-        [class.active]="activeTab() === 'darshan'"
-        (click)="setTab('darshan')"
-      >
-        {{ lang() === 'gu' ? 'દર્શનાભિલાષી' : 'Darshanabhilashi' }}
-      </button>
-    </div>
-
-    <div class="cotton-panel" appRajReveal>
-      @if (activeTab() === 'mistri') {
-        <h3 class="panel-heading">
-          {{ lang() === 'gu' ? data.snehadhin.titleGu : data.snehadhin.titleEn }}
-        </h3>
-        <div class="gp-band">
-          @for (
-            gp of lang() === 'gu' ? data.snehadhin.grandparentsGu : data.snehadhin.grandparentsEn;
-            track gp
-          ) {
-            <span>{{ gp }}</span>
-          }
-        </div>
-        <div class="pairs-grid">
-          @for (pair of data.snehadhin.pairs; track $index) {
-            <div class="pair-cell">
-              <span>{{ lang() === 'gu' ? pair.leftGu : pair.leftEn }}</span>
-              <span>{{ lang() === 'gu' ? pair.rightGu : pair.rightEn }}</span>
-            </div>
-          }
-        </div>
-      } @else if (activeTab() === 'mosal') {
-        <h3 class="panel-heading">
-          {{ lang() === 'gu' ? data.mosalPaksh.titleGu : data.mosalPaksh.titleEn }}
-        </h3>
-        <div class="pairs-grid">
-          @for (pair of data.mosalPaksh.pairs; track $index) {
-            <div class="pair-cell">
-              <span>{{ lang() === 'gu' ? pair.leftGu : pair.leftEn }}</span>
-              <span>{{ lang() === 'gu' ? pair.rightGu : pair.rightEn }}</span>
-            </div>
-          }
-        </div>
-      } @else {
-        <h3 class="panel-heading">
-          {{ lang() === 'gu' ? data.darshanabhilashi.titleGu : data.darshanabhilashi.titleEn }}
-        </h3>
-        <div class="pairs-grid">
-          @for (pair of data.darshanabhilashi.pairs; track $index) {
-            <div class="pair-cell">
-              <span>{{ lang() === 'gu' ? pair.leftGu : pair.leftEn }}</span>
-              <span>{{ lang() === 'gu' ? pair.rightGu : pair.rightEn }}</span>
-            </div>
-          }
-        </div>
-      }
-    </div>
-  </div>
-</section>
-
-<!-- Swipeable Polaroid Strip (Mobile) / Mosaic (Desktop) -->
-<section id="raj-v2-gallery" class="pt-gallery-section">
-  <div class="pt-wrap">
-    <div class="pt-section-header" appRajReveal>
-      <p class="pt-dark-kicker">
-        {{ lang() === 'gu' ? '॥ સગાઈની યાદગાર પળો ॥' : 'ENGAGEMENT MOMENTS' }}
-      </p>
-      <h2 class="pt-dark-title">
-        {{ lang() === 'gu' ? 'રાજ અને હની — પ્રેમ આલ્બમ' : 'Our Photo Album' }}
-      </h2>
-    </div>
-
-    <div class="polaroid-rail">
-      @for (photo of photos; track photo.src; let i = $index) {
-        <button
-          type="button"
-          class="polaroid-item"
-          appRajReveal
-          [revealDelayMs]="(i % 3) * 65"
-          (click)="openPhoto.emit(i)"
-          [attr.aria-label]="lang() === 'gu' ? photo.captionGu : photo.captionEn"
-        >
-          <div class="polaroid-img-wrap">
-            <img
-              [src]="photo.src"
-              [alt]="lang() === 'gu' ? photo.captionGu : photo.captionEn"
-              loading="lazy"
-            />
-          </div>
-          <p class="polaroid-cap">
-            {{ lang() === 'gu' ? photo.captionGu : photo.captionEn }}
-          </p>
-        </button>
-      }
-    </div>
-  </div>
-</section>
-
-<!-- Midnight Indigo Venue Footer -->
-<footer id="raj-v2-venue" class="pt-footer">
-  <div class="pt-wrap pt-footer-inner" appRajReveal>
-    <p class="pt-footer-kicker">{{ lang() === 'gu' ? data.venue.titleGu : data.venue.titleEn }}</p>
-    <h2 class="pt-footer-headline">
-      {{ lang() === 'gu' ? data.venue.easelHeadlineGu : data.venue.easelHeadlineEn }}
-    </h2>
-    <p class="pt-footer-addr">
-      {{ lang() === 'gu' ? data.venue.addressGu : data.venue.addressEn }}
+<!-- Frame 9: Saffron & Cobalt Royal Couple Frames + Mistri Parivar -->
+<section class="v2-family-section" id="family">
+  <header class="v2-family-header" appRajReveal>
+    <p class="v2-family-eyebrow">
+      {{ lang === 'gu' ? 'વડીલોના અંતરના આશીર્વાદ સાથે' : 'With the blessings of our elders' }}
     </p>
+    <h2 class="v2-family-title">
+      {{ lang === 'gu' ? 'શાહી યુગલ પરિચય' : 'THE ROYAL COUPLE' }}
+    </h2>
+  </header>
 
-    <div class="pt-footer-btns">
-      <a
-        class="pt-indigo-btn"
-        [href]="data.venue.mapsUrl"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        {{ lang() === 'gu' ? 'Google Maps માં સ્થળ જુઓ ↗' : 'Open Venue Map ↗' }}
-      </a>
-      <button type="button" class="pt-ghost-btn" (click)="saveDate()">
-        {{ lang() === 'gu' ? 'તારીખ સાચવો (.ics)' : 'Save Date (.ics)' }}
-      </button>
+  <!-- Dual Rajasthani Lotus Jharokha Couple Portrait Cards -->
+  <div class="v2-couple-jharokhas" appRajReveal>
+    <!-- Groom Card: Vermilion Saffron (#D94E1F) + Turmeric Studded Gold -->
+    <div class="v2-couple-item">
+      <div class="v2-jharokha-portrait v2-jharokha-portrait--groom">
+        <span class="v2-frame-lotus v2-frame-lotus--l" aria-hidden="true">🪷</span>
+        <span class="v2-frame-lotus v2-frame-lotus--r" aria-hidden="true">🪷</span>
+
+        <div class="v2-portrait-scallop">
+          <img
+            src="/assets/images/eng-234a1517.jpg"
+            [alt]="lang === 'gu' ? data.couple.groomGu : data.couple.groomEn"
+            class="v2-portrait-img"
+          />
+        </div>
+      </div>
+
+      <p class="v2-portrait-script">
+        {{ lang === 'gu' ? 'વરરાજા · ચિ. રાજ' : 'The Groom · Raj' }}
+      </p>
+      <p class="v2-portrait-parents">
+        {{ lang === 'gu' ? data.couple.groomParentsGu : data.couple.groomParentsEn }}
+      </p>
     </div>
 
-    <div class="pt-phone-row">
-      @for (phone of data.venue.phones; track phone.tel) {
-        <a [href]="'tel:' + phone.tel" class="pt-phone-link">
-          ☎ {{ lang() === 'gu' ? phone.gu : phone.display }}
-        </a>
-      }
-    </div>
+    <!-- Bride Card: Cobalt Blue (#1450A3) + Turmeric Studded Gold -->
+    <div class="v2-couple-item">
+      <div class="v2-jharokha-portrait v2-jharokha-portrait--bride">
+        <span class="v2-frame-lotus v2-frame-lotus--l" aria-hidden="true">🪷</span>
+        <span class="v2-frame-lotus v2-frame-lotus--r" aria-hidden="true">🪷</span>
 
-    <div class="pt-bottom-bar">
-      <span>
-        {{
-          lang() === 'gu'
-            ? 'ચિ. રાજ સંગ ચિ. હની · ૨૨ ફેબ્રુઆરી ૨૦૨૭ · સુરત'
-            : 'Raj & Honey · 22 February 2027 · Surat'
-        }}
-      </span>
-      <a routerLink="/raj-v1" class="pt-switch-link">
-        {{ lang() === 'gu' ? 'પહેલી ડિઝાઇન (એડિટોરિયલ) જુઓ →' : 'View Design 1 (Editorial) →' }}
-      </a>
+        <div class="v2-portrait-scallop">
+          <img
+            src="/assets/images/eng-234a1622.jpg"
+            [alt]="lang === 'gu' ? data.couple.brideGu : data.couple.brideEn"
+            class="v2-portrait-img"
+          />
+        </div>
+      </div>
+
+      <p class="v2-portrait-script">
+        {{ lang === 'gu' ? 'કન્યા · ચિ. હની' : 'The Bride · Honey' }}
+      </p>
+      <p class="v2-portrait-parents">
+        {{ lang === 'gu' ? data.couple.brideParentsGu : data.couple.brideParentsEn }}
+      </p>
     </div>
   </div>
-</footer>
+
+  <!-- Mistri Parivar Complete Sacred Kankotri Directory -->
+  <div class="v2-parivar-grid">
+    <!-- નિમંત્રક + દર્શનાભિલાષી -->
+    <div class="v2-parivar-card" appRajReveal>
+      <h3 class="v2-parivar-heading">
+        {{ lang === 'gu' ? data.nimantrak.titleGu : data.nimantrak.titleEn }}
+      </h3>
+      <div class="v2-name-stack">
+        @for (person of lang === 'gu' ? data.nimantrak.namesGu : data.nimantrak.namesEn; track person) {
+          <p class="v2-elder-strong">{{ person }}</p>
+        }
+      </div>
+      <p class="v2-parivar-address">
+        {{ lang === 'gu' ? data.nimantrak.addressGu : data.nimantrak.addressEn }}
+      </p>
+
+      <hr class="v2-card-sep" />
+
+      <h4 class="v2-parivar-subheading">
+        {{ lang === 'gu' ? data.darshanabhilashi.titleGu : data.darshanabhilashi.titleEn }}
+      </h4>
+      <div class="v2-pairs-list">
+        @for (pair of data.darshanabhilashi.pairs; track pair.leftEn) {
+          <div class="v2-elder-pair">
+            <span>{{ lang === 'gu' ? pair.leftGu : pair.leftEn }}</span>
+            <span>{{ lang === 'gu' ? pair.rightGu : pair.rightEn }}</span>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- લિ. સ્નેહાધિન (Mistri Elders) -->
+    <div class="v2-parivar-card" appRajReveal>
+      <h3 class="v2-parivar-heading">
+        {{ lang === 'gu' ? data.snehadhin.titleGu : data.snehadhin.titleEn }}
+      </h3>
+      <div class="v2-grandparents-box">
+        @for (gp of lang === 'gu' ? data.snehadhin.grandparentsGu : data.snehadhin.grandparentsEn; track gp) {
+          <span>{{ gp }}</span>
+        }
+      </div>
+      <div class="v2-pairs-list">
+        @for (pair of data.snehadhin.pairs; track pair.leftEn) {
+          <div class="v2-elder-pair">
+            <span>{{ lang === 'gu' ? pair.leftGu : pair.leftEn }}</span>
+            <span>{{ lang === 'gu' ? pair.rightGu : pair.rightEn }}</span>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- મોસાળ પક્ષ (Maternal Family) + બાળ કલરવ (Little Ones) -->
+    <div class="v2-parivar-card v2-parivar-card--wide" appRajReveal>
+      <div class="v2-wide-cols">
+        <div class="v2-wide-col">
+          <h3 class="v2-parivar-heading">
+            {{ lang === 'gu' ? data.mosalPaksh.titleGu : data.mosalPaksh.titleEn }}
+          </h3>
+          <div class="v2-pairs-list">
+            @for (pair of data.mosalPaksh.pairs; track pair.leftEn) {
+              <div class="v2-elder-pair">
+                <span>{{ lang === 'gu' ? pair.leftGu : pair.leftEn }}</span>
+                <span>{{ lang === 'gu' ? pair.rightGu : pair.rightEn }}</span>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="v2-wide-col v2-kalarav-panel">
+          <h3 class="v2-parivar-heading">
+            {{ lang === 'gu' ? data.baalKalarav.titleGu : data.baalKalarav.titleEn }}
+          </h3>
+          <div class="v2-kalarav-verse">
+            @for (line of lang === 'gu' ? data.baalKalarav.linesGu : data.baalKalarav.linesEn; track line) {
+              <p>{{ line }}</p>
+            }
+          </div>
+          <p class="v2-kids-list">
+            {{ lang === 'gu' ? data.baalKalarav.kidsGu : data.baalKalarav.kidsEn }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

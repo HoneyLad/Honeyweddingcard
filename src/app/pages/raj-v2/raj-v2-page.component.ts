@@ -5,21 +5,28 @@ import {
   RAJ_ENGAGEMENT_PHOTOS,
   computeRajCountdown,
   downloadRajCalendarIcs,
-  formatDigitDisplay,
 } from '../raj-shared/raj-invite.utils';
 import { RajLightboxComponent } from '../raj-shared/raj-lightbox.component';
-import { RajRevealDirective } from '../raj-shared/raj-reveal.directive';
-import { RajV2EventsComponent } from './components/raj-v2-events.component';
+import { RajV2CountdownComponent } from './components/raj-v2-countdown.component';
 import { RajV2FamilyComponent } from './components/raj-v2-family.component';
+import { RajV2GalleryComponent } from './components/raj-v2-gallery.component';
+import { RajV2GateComponent } from './components/raj-v2-gate.component';
+import { RajV2PalaceComponent } from './components/raj-v2-palace.component';
+import { RajV2ScrollsComponent } from './components/raj-v2-scrolls.component';
+import { RajV2VenueComponent } from './components/raj-v2-venue.component';
 
 @Component({
   selector: 'app-raj-v2-page',
   standalone: true,
   imports: [
-    RajRevealDirective,
-    RajLightboxComponent,
-    RajV2EventsComponent,
+    RajV2GateComponent,
+    RajV2PalaceComponent,
+    RajV2CountdownComponent,
+    RajV2ScrollsComponent,
     RajV2FamilyComponent,
+    RajV2GalleryComponent,
+    RajV2VenueComponent,
+    RajLightboxComponent,
   ],
   templateUrl: './raj-v2-page.component.html',
   styleUrl: './raj-v2-page.component.scss',
@@ -29,7 +36,7 @@ export class RajV2PageComponent implements OnInit, OnDestroy {
 
   protected readonly data = RAJ_KANKOTRI_DATA;
   protected readonly lang = signal<InviteLang>('gu');
-  protected readonly sealOpened = signal(false);
+  protected readonly gateOpened = signal(false);
   protected readonly countdown = signal(computeRajCountdown());
   protected readonly lightboxIndex = signal<number | null>(null);
   protected readonly photos = RAJ_ENGAGEMENT_PHOTOS;
@@ -39,10 +46,12 @@ export class RajV2PageComponent implements OnInit, OnDestroy {
     return idx === null ? null : this.photos[idx];
   });
 
+  protected readonly downloadIcs = (): void => downloadRajCalendarIcs();
+
   private timerId: ReturnType<typeof setInterval> | null = null;
 
   ngOnInit(): void {
-    if (typeof document !== 'undefined' && !this.sealOpened()) {
+    if (typeof document !== 'undefined' && !this.gateOpened()) {
       document.body.style.overflow = 'hidden';
     }
     this.timerId = setInterval(() => {
@@ -59,8 +68,8 @@ export class RajV2PageComponent implements OnInit, OnDestroy {
     }
   }
 
-  protected openSeal(): void {
-    this.sealOpened.set(true);
+  protected onGateOpened(): void {
+    this.gateOpened.set(true);
     if (typeof document !== 'undefined') {
       document.body.style.overflow = '';
     }
@@ -74,12 +83,11 @@ export class RajV2PageComponent implements OnInit, OnDestroy {
     this.lang.set(next);
   }
 
-  protected num(value: string): string {
-    return formatDigitDisplay(value, this.lang());
-  }
-
-  protected saveDate(): void {
-    downloadRajCalendarIcs();
+  protected scrollTo(sectionId: string, event: Event): void {
+    event.preventDefault();
+    if (typeof document !== 'undefined') {
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   }
 
   protected openLightbox(index: number): void {
