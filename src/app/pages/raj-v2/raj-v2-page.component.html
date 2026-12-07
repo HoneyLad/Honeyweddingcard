@@ -1,0 +1,146 @@
+<!-- Wax Seal Cotton Envelope Gate -->
+<div class="wax-gate" [class.is-open]="sealOpened()" [attr.aria-hidden]="sealOpened()">
+  <div class="wax-envelope-card">
+    <p class="wax-crest">શ્રી</p>
+    <p class="wax-mantra">{{ data.gate.mantra }}</p>
+
+    <div class="wax-shlok">
+      @for (line of lang() === 'gu' ? data.gate.shlokLinesGu : data.gate.shlokLinesEn; track $index) {
+        <p>{{ line }}</p>
+      }
+    </div>
+
+    <h2 class="wax-couple">
+      @if (lang() === 'gu') {
+        <span>{{ data.couple.groomGu }}</span>
+        <span class="wax-sang">{{ data.couple.sangGu }}</span>
+        <span>{{ data.couple.brideGu }}</span>
+      } @else {
+        <span>{{ data.couple.groomEn }}</span>
+        <span class="wax-sang">&amp;</span>
+        <span>{{ data.couple.brideEn }}</span>
+      }
+    </h2>
+
+    <button type="button" class="wax-seal-btn" (click)="openSeal()">
+      <span class="seal-ring" aria-hidden="true">❖</span>
+      <span>{{ lang() === 'gu' ? data.gate.ctaGu : data.gate.ctaEn }}</span>
+    </button>
+
+    <p class="wax-audio">
+      {{ lang() === 'gu' ? data.gate.audioHintGu : data.gate.audioHintEn }}
+    </p>
+
+    <div class="pt-lang-pill" role="group" aria-label="Language toggle">
+      <button type="button" [class.active]="lang() === 'gu'" (click)="setLang('gu')">ગુજરાતી</button>
+      <button type="button" [class.active]="lang() === 'en'" (click)="setLang('en')">EN</button>
+    </div>
+  </div>
+</div>
+
+<main class="pt-main">
+  <!-- Peacock Indigo Portrait Sanctuary Hero -->
+  <section class="pt-sanctuary-hero">
+    <div class="pt-bandhani-dots" aria-hidden="true"></div>
+
+    <!-- Heritage Language Switch -->
+    <div class="pt-floating-lang pt-lang-pill" role="group" aria-label="Language switch">
+      <button type="button" [class.active]="lang() === 'gu'" (click)="setLang('gu')">ગુજરાતી</button>
+      <button type="button" [class.active]="lang() === 'en'" (click)="setLang('en')">EN</button>
+    </div>
+
+    <div class="pt-hero-inner">
+      <div class="pt-hero-text" appRajReveal>
+        <p class="pt-invocations">
+          {{ lang() === 'gu' ? data.invocationsGu : data.invocationsEn }}
+        </p>
+
+        <h1 class="pt-hero-names">
+          @if (lang() === 'gu') {
+            <span>{{ data.couple.groomGu }}</span>
+            <span class="pt-sang">{{ data.couple.sangGu }}</span>
+            <span>{{ data.couple.brideGu }}</span>
+          } @else {
+            <span>{{ data.couple.groomEn }}</span>
+            <span class="pt-sang">&amp;</span>
+            <span>{{ data.couple.brideEn }}</span>
+          }
+        </h1>
+
+        <div class="pt-parents-glass">
+          <p>{{ lang() === 'gu' ? data.couple.groomParentsGu : data.couple.groomParentsEn }}</p>
+          <p>{{ lang() === 'gu' ? data.couple.brideParentsGu : data.couple.brideParentsEn }}</p>
+        </div>
+
+        <a href="#raj-v2-letter" class="pt-scroll-cue">
+          {{ lang() === 'gu' ? 'શુભ કંકોત્રી વાંચો ↓' : 'Read Invitation ↓' }}
+        </a>
+      </div>
+
+      <div class="pt-arch-portrait" appRajReveal [revealDelayMs]="110">
+        <div class="arch-gold-frame">
+          <img
+            src="/assets/images/eng-234a1622.jpg"
+            alt="Raj and Honey portrait in sunlight"
+            fetchpriority="high"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Letterpress Cotton Patrika Letter + Countdown -->
+  <section id="raj-v2-letter" class="pt-letter-section">
+    <div class="pt-letter-card" appRajReveal>
+      <p class="letter-shloka">
+        {{ lang() === 'gu' ? data.shlokaGu : data.shlokaEn }}
+      </p>
+
+      <div class="letter-divider" aria-hidden="true"><span>✦</span></div>
+
+      <p class="letter-body">
+        {{ lang() === 'gu' ? data.couple.inviteMessageGu : data.couple.inviteMessageEn }}
+      </p>
+
+      <div class="letter-date-banner">
+        <p class="letter-date-text">
+          {{ lang() === 'gu' ? data.weddingDate.fullGu : data.weddingDate.fullEn }}
+        </p>
+        <div class="pt-countdown" role="timer" aria-live="off">
+          <div class="pt-cd-box">
+            <strong>{{ num(countdown().days) }}</strong>
+            <span>{{ lang() === 'gu' ? 'દિવસ' : 'Days' }}</span>
+          </div>
+          <div class="pt-cd-box">
+            <strong>{{ num(countdown().hours) }}</strong>
+            <span>{{ lang() === 'gu' ? 'કલાક' : 'Hrs' }}</span>
+          </div>
+          <div class="pt-cd-box">
+            <strong>{{ num(countdown().minutes) }}</strong>
+            <span>{{ lang() === 'gu' ? 'મિનિટ' : 'Min' }}</span>
+          </div>
+          <div class="pt-cd-box">
+            <strong>{{ num(countdown().seconds) }}</strong>
+            <span>{{ lang() === 'gu' ? 'સેકન્ડ' : 'Sec' }}</span>
+          </div>
+        </div>
+        <button type="button" class="pt-save-btn" (click)="saveDate()">
+          {{ lang() === 'gu' ? 'તારીખ કેલેન્ડરમાં સાચવો (.ics)' : 'Save Wedding Date (.ics)' }}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <app-raj-v2-events [lang]="lang()" />
+  <app-raj-v2-family [lang]="lang()" (openPhoto)="openLightbox($event)" />
+</main>
+
+<app-raj-lightbox
+  [photo]="activePhoto()"
+  [currentIndex]="lightboxIndex() ?? 0"
+  [total]="photos.length"
+  [lang]="lang()"
+  theme="v2"
+  (closed)="closeLightbox()"
+  (step)="stepLightbox($event)"
+/>

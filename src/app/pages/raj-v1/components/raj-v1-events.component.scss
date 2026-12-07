@@ -1,0 +1,233 @@
+.ed-events-section {
+  background-color: #f0ece3;
+  padding: clamp(3.5rem, 7vw, 6rem) 20px;
+  border-top: 1px solid rgba(30, 27, 24, 0.1);
+}
+
+.ed-wrap {
+  max-width: 1140px;
+  margin-inline: auto;
+}
+
+.ed-section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(30, 27, 24, 0.14);
+}
+
+.ed-index {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  color: #6b213a;
+  line-height: 1;
+}
+
+.ed-kicker {
+  margin: 0 0 0.25rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #84663c;
+}
+
+.ed-title {
+  margin: 0;
+  font-family: 'Cormorant Garamond', 'Noto Serif Gujarati', serif;
+  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+  font-weight: 500;
+  color: #1e1b18;
+}
+
+.day-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.75rem 0 2rem;
+}
+
+.day-tab {
+  border: 1px solid rgba(30, 27, 24, 0.2);
+  background: transparent;
+  color: #3b332d;
+  border-radius: 9999px;
+  padding: 0.48rem 1.1rem;
+  font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease;
+
+  &:hover {
+    border-color: #6b213a;
+    color: #6b213a;
+  }
+
+  &.active {
+    background-color: #6b213a;
+    border-color: #6b213a;
+    color: #faf7f1;
+  }
+}
+
+.ed-events-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.4vw, 1.65rem);
+}
+
+.ed-event-card {
+  background-color: #faf7f1;
+  border: 1px solid rgba(30, 27, 24, 0.12);
+  border-radius: 6px;
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  animation: edCardFade 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: rgba(107, 33, 58, 0.42);
+  }
+}
+
+@keyframes edCardFade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ed-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(30, 27, 24, 0.1);
+  font-size: 0.76rem;
+}
+
+.ed-event-day {
+  color: #544b43;
+  font-weight: 500;
+}
+
+.ed-event-time {
+  color: #6b213a;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ed-card-thumb {
+  width: 100%;
+  aspect-ratio: 4 / 4.2;
+  background: #fffdf9;
+  border: 1px solid rgba(154, 123, 79, 0.22);
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+}
+
+.ed-card-body {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.ed-event-name {
+  margin: 0;
+  font-family: 'Noto Serif Gujarati', 'Cormorant Garamond', serif;
+  font-size: 1.32rem;
+  font-weight: 600;
+  color: #1e1b18;
+}
+
+.ed-event-sub {
+  margin: 0.18rem 0 0.85rem;
+  font-family: 'Cormorant Garamond', 'Noto Sans Gujarati', serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #84663c;
+}
+
+.ed-address-box {
+  width: 100%;
+  padding-top: 0.8rem;
+  border-top: 1px dashed rgba(30, 27, 24, 0.16);
+  margin-top: auto;
+  text-align: center;
+}
+
+.ed-venue-text {
+  margin: 0 0 0.28rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.48;
+  color: #27221e;
+  text-wrap: balance;
+}
+
+.ed-host-text {
+  margin: 0 0 0.9rem;
+  font-size: 0.78rem;
+  color: #645a52;
+}
+
+.ed-map-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid #6b213a;
+  color: #6b213a;
+  border-radius: 9999px;
+  padding: 0.36rem 1.05rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+
+  &:hover {
+    background-color: #6b213a;
+    color: #faf7f1;
+  }
+}
+
+@media (max-width: 960px) {
+  .ed-events-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .ed-events-grid {
+    grid-template-columns: 1fr;
+  }
+}
