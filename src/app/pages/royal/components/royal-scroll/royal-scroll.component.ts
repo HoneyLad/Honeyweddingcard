@@ -41,15 +41,15 @@ export class RoyalScrollComponent implements AfterViewInit, OnDestroy {
       return;
     }
 
-    this.watchPatrika(this.upperScroll.nativeElement, 0.74, 420, true, () => {
+    this.watchPatrika(this.upperScroll.nativeElement, 0.74, 450, true, () => {
       this.upperUnrolled.set(true);
 
       // Start watching Lekhan Patra 2 after Patrika 1 has mostly unrolled and pushed it down
       const lowerTimer = setTimeout(() => {
-        this.watchPatrika(this.lowerScroll.nativeElement, 0.78, 420, false, () => {
+        this.watchPatrika(this.lowerScroll.nativeElement, 0.78, 450, false, () => {
           this.lowerUnrolled.set(true);
         });
-      }, 1500);
+      }, 1250);
       this.timers.push(lowerTimer);
     });
   }

@@ -56,8 +56,14 @@
             <p class="story-quote">
               {{ lang() === 'gu' ? frames.centerQuoteGu : frames.centerQuoteEn }}
             </p>
-            <button type="button" class="view-album-link" (click)="openPhoto.emit(2)">
-              {{ lang() === 'gu' ? 'બધા ફોટા જુઓ →' : 'View full album →' }}
+            <button
+              type="button"
+              class="view-album-link"
+              (click)="openPhoto.emit(2)"
+              [attr.aria-label]="lang() === 'gu' ? 'બધા ફોટા જુઓ' : 'View all photos'"
+            >
+              <span>{{ lang() === 'gu' ? 'બધા ફોટા જુઓ' : 'View All Photos' }}</span>
+              <span class="album-arrow" aria-hidden="true">→</span>
             </button>
           </div>
         </article>
