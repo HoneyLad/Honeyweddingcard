@@ -152,8 +152,7 @@ export class RajV2CountdownComponent implements AfterViewInit, OnChanges {
     ctx.font = '600 15px "Noto Sans Gujarati", "Cinzel", serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    const prompt =
-      this.lang === 'gu' ? 'તારીખ જોવા અહીં સ્ક્રેચ કરો ✦' : 'SCRATCH HERE TO REVEAL ✦';
+    const prompt = this.lang === 'gu' ? 'અહીં સ્ક્રેચ કરો' : 'SCRATCH HERE TO REVEAL';
     ctx.fillText(prompt, w / 2, h / 2);
   }
 }

@@ -1,16 +1,24 @@
-<!-- Frame 1: Full-Viewport Peacock Fresco Mughal Archway & Teak Doors -->
+<!-- Frame 1: Full-Bleed Peacock Fresco Archway & 3D Teak Doors -->
 <app-raj-v2-gate
   [lang]="lang()"
   (opened)="onGateOpened()"
   (langChange)="setLang($event)"
 />
 
-<!-- Floating Top Heritage Bar after Entrance Gate Opens -->
-@if (gateOpened()) {
+<!-- Floating top-left language pill on Palace Hero (no heavy opaque header covering the sky!) -->
+@if (gateOpened() && !scrolledPastHero()) {
+  <div class="v2-floating-lang" role="group" aria-label="Language switch">
+    <button type="button" [class.active]="lang() === 'gu'" (click)="setLang('gu')">ગુજ</button>
+    <button type="button" [class.active]="lang() === 'en'" (click)="setLang('en')">EN</button>
+  </div>
+}
+
+<!-- Slim parchment anchor header reveals smoothly after scrolling down past Sunset Palace -->
+@if (gateOpened() && scrolledPastHero()) {
   <nav class="v2-top-nav" [attr.aria-label]="lang() === 'gu' ? 'મુખ્ય મેનુ' : 'Invitation Navigation'">
     <div class="v2-nav-inner">
       <span class="v2-nav-shlok">
-        {{ lang() === 'gu' ? '॥ શ્રી ગણેશાય નમઃ ॥ · વેળા મિલનની આવી છે...' : 'Shree Ganeshay Namah · Raj & Honey' }}
+        {{ lang() === 'gu' ? 'ચિ. રાજ & ચિ. હની · શુભ વિવાહ' : 'Raj & Honey · Royal Gateway' }}
       </span>
 
       <div class="v2-nav-links">
@@ -29,91 +37,40 @@
   </nav>
 }
 
-<!-- Main Scrollable Royal Gateway Invitation -->
+<!-- Main Scrollable Royal Gateway Canvas -->
 <main class="v2-main" [class.is-revealed]="gateOpened()">
-  <!-- Frames 2–5: Sunset Palace Hero, Sunburst Melt, Colonnade & Jharokha Shutter -->
   <app-raj-v2-palace [lang]="lang()" (langChange)="setLang($event)" />
 
-  <!-- Unified Warm Ivory Parchment Stage Framed by Peacock-Blue Geometric Mandalas -->
+  <!-- Continuous #EAE2D8 Paper Field Flanked by Real Hand-Inked Cobalt Lotus Mandalas -->
   <div class="v2-parchment-stage">
-    <!-- Persistent Sticky Edge Peacock-Blue Mandala Halves & Subtle Rose Petals -->
-    <div class="v2-edge-decor" aria-hidden="true">
-      <svg viewBox="0 0 220 440" class="v2-mandala-half v2-mandala-half--left">
-        <g transform="translate(0,220)">
-          <circle r="210" fill="#061b4a" />
-          <circle r="185" fill="#0d357e" stroke="#4cc9f0" stroke-width="2" />
-          <circle r="152" fill="#1146a0" stroke="#72efdd" stroke-width="1.5" stroke-dasharray="6 4" />
-          <circle r="118" fill="#175ac2" stroke="#e5be53" stroke-width="1.5" />
-          <circle r="84" fill="#1c7ed6" stroke="#90e0ef" stroke-width="1.5" />
-          <circle r="48" fill="#36c6e0" stroke="#fff3cf" stroke-width="1.5" />
-          <circle r="20" fill="#0a2862" />
-          <g fill="none" stroke="#8ce9ff" stroke-width="1.4" opacity="0.72">
-            <path d="M0,-210 Q85,-120 210,0 Q85,120 0,210" />
-            <path d="M0,-170 Q65,-95 170,0 Q65,95 0,170" />
-            <path d="M0,-130 Q50,-70 130,0 Q50,70 0,130" />
-            <path d="M0,-90 Q35,-45 90,0 Q35,45 0,90" />
-            <line x1="0" y1="0" x2="205" y2="-48" />
-            <line x1="0" y1="0" x2="205" y2="48" />
-            <line x1="0" y1="0" x2="155" y2="-135" />
-            <line x1="0" y1="0" x2="155" y2="135" />
-          </g>
-        </g>
-      </svg>
-
-      <svg viewBox="0 0 220 440" class="v2-mandala-half v2-mandala-half--right">
-        <g transform="translate(220,220)">
-          <circle r="210" fill="#061b4a" />
-          <circle r="185" fill="#0d357e" stroke="#4cc9f0" stroke-width="2" />
-          <circle r="152" fill="#1146a0" stroke="#72efdd" stroke-width="1.5" stroke-dasharray="6 4" />
-          <circle r="118" fill="#175ac2" stroke="#e5be53" stroke-width="1.5" />
-          <circle r="84" fill="#1c7ed6" stroke="#90e0ef" stroke-width="1.5" />
-          <circle r="48" fill="#36c6e0" stroke="#fff3cf" stroke-width="1.5" />
-          <circle r="20" fill="#0a2862" />
-          <g fill="none" stroke="#8ce9ff" stroke-width="1.4" opacity="0.72">
-            <path d="M0,-210 Q-85,-120 -210,0 Q-85,120 0,210" />
-            <path d="M0,-170 Q-65,-95 -170,0 Q-65,95 0,170" />
-            <path d="M0,-130 Q-50,-70 -130,0 Q-50,70 0,130" />
-            <path d="M0,-90 Q-35,-45 -90,0 Q-35,45 0,90" />
-            <line x1="0" y1="0" x2="-205" y2="-48" />
-            <line x1="0" y1="0" x2="-205" y2="48" />
-            <line x1="0" y1="0" x2="-155" y2="-135" />
-            <line x1="0" y1="0" x2="-155" y2="135" />
-          </g>
-        </g>
-      </svg>
-
-      <!-- Gentle drifting rose petals matching @invitima_ reel canvas -->
-      <span class="v2-petal v2-petal--1"></span>
-      <span class="v2-petal v2-petal--2"></span>
-      <span class="v2-petal v2-petal--3"></span>
-      <span class="v2-petal v2-petal--4"></span>
-      <span class="v2-petal v2-petal--5"></span>
+    <!-- Staggered Real Painted Mandalas blended via multiply onto cotton paper edges -->
+    <div class="v2-edge-mandalas" aria-hidden="true">
+      <img src="/assets/raj-v2/blue-mandala-wing.png" alt="" class="v2-wing v2-wing--l1" />
+      <img src="/assets/raj-v2/blue-mandala-wing.png" alt="" class="v2-wing v2-wing--r1" />
+      <img src="/assets/raj-v2/blue-mandala-wing.png" alt="" class="v2-wing v2-wing--l2" />
+      <img src="/assets/raj-v2/blue-mandala-wing.png" alt="" class="v2-wing v2-wing--r2" />
+      <img src="/assets/raj-v2/blue-mandala-wing.png" alt="" class="v2-wing v2-wing--l3" />
+      <img src="/assets/raj-v2/blue-mandala-wing.png" alt="" class="v2-wing v2-wing--r3" />
     </div>
 
     <div class="v2-parchment-content">
-      <!-- Frames 6–7: Family Greeting Crest, 4 Arch Timers & Foil Scratch Card -->
       <app-raj-v2-countdown
         [lang]="lang()"
         [countdown]="countdown()"
         [onDownloadIcs]="downloadIcs"
       />
 
-      <!-- Frames 8 & 10: 5 Crimson Velvet Farman Ceremony Scrolls + Hanging Car -->
       <app-raj-v2-scrolls [lang]="lang()" />
 
-      <!-- Frame 9: Saffron & Cobalt Royal Couple Portrait Frames + Mistri Parivar -->
       <app-raj-v2-family [lang]="lang()" />
 
-      <!-- Frame 11: 3D Jeweled Antique-Gold Mughal Royal Gallery -->
       <app-raj-v2-gallery [lang]="lang()" (selectPhoto)="openLightbox($event)" />
 
-      <!-- Frame 12: Deep Burgundy Velvet Venue Card & Heritage Map -->
       <app-raj-v2-venue [lang]="lang()" [onDownloadIcs]="downloadIcs" />
     </div>
   </div>
 </main>
 
-<!-- Fullscreen Engagement Photo Lightbox -->
 <app-raj-lightbox
   [photo]="activePhoto()"
   [currentIndex]="lightboxIndex() ?? 0"
