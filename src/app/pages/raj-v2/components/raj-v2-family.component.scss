@@ -1,38 +1,38 @@
 .v2-family-section {
   position: relative;
-  padding: clamp(24px, 4vw, 48px) 18px clamp(52px, 7vw, 88px);
-  max-width: 960px;
+  padding: clamp(22px, 4vw, 44px) 18px clamp(52px, 7vw, 84px);
+  max-width: 920px;
   margin: 0 auto;
 }
 
 .v2-family-header {
   text-align: center;
-  margin-bottom: clamp(28px, 4vw, 44px);
+  margin-bottom: clamp(28px, 4vw, 42px);
 }
 
 .v2-family-eyebrow {
-  margin: 0 0 4px;
+  margin: 0 0 3px;
   font-family: 'Great Vibes', 'Noto Serif Gujarati', Georgia, serif;
-  font-size: clamp(1.35rem, 2.6vw, 2.05rem);
-  color: #7c2418;
+  font-size: clamp(1.35rem, 2.5vw, 2rem);
+  color: #6b251a;
 }
 
 .v2-family-title {
   margin: 0;
-  font-family: 'Noto Serif Gujarati', 'Cinzel', Georgia, serif;
-  font-size: clamp(1.55rem, 3.2vw, 2.35rem);
+  font-family: 'Cinzel', 'Noto Serif Gujarati', Georgia, serif;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
   font-weight: 700;
-  color: #5b141b;
-  letter-spacing: 0.06em;
+  color: #531117;
+  letter-spacing: 0.08em;
 }
 
-/* Dual Lotus Jharokha Couple Portrait Cards */
+/* Tilted Saffron & Cobalt Lotus Jharokha Couple Portrait Cards (Frame 9) */
 .v2-couple-jharokhas {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(22px, 4vw, 48px);
-  max-width: 720px;
-  margin: 0 auto clamp(42px, 6vw, 64px);
+  gap: clamp(22px, 4.5vw, 52px);
+  max-width: 680px;
+  margin: 0 auto clamp(42px, 6vw, 62px);
 }
 
 .v2-couple-item {
@@ -41,36 +41,29 @@
 
 .v2-jharokha-portrait {
   position: relative;
-  padding: 20px 14px 14px;
-  border-radius: 8px;
-  border: 2px solid #9e6d12;
-  box-shadow: 0 22px 42px rgba(48, 8, 12, 0.2);
+  padding: 20px 15px 15px;
+  border-radius: 5px;
+  border: 1.5px solid #966a0e;
+  outline: 2px dotted rgba(255, 229, 146, 0.85);
+  outline-offset: -7px;
+  box-shadow: 0 20px 40px rgba(42, 10, 12, 0.22);
 
   &--groom {
-    background: linear-gradient(180deg, #d94e1f 0 42%, #dfaf1a 42% 100%);
-    transform: rotate(-1.4deg);
+    background: linear-gradient(180deg, #d84b1d 0 42%, #ddb01d 42% 100%);
+    transform: rotate(-2.2deg);
   }
 
   &--bride {
-    background: linear-gradient(180deg, #1450a3 0 42%, #dfaf1a 42% 100%);
-    transform: rotate(1.4deg);
-  }
-
-  /* Subtle gold stud pattern around border */
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 6px;
-    border: 2px dotted rgba(255, 240, 180, 0.85);
-    border-radius: 4px;
-    pointer-events: none;
+    background: linear-gradient(180deg, #124da0 0 42%, #ddb01d 42% 100%);
+    transform: rotate(2.2deg);
   }
 }
 
-.v2-frame-lotus {
+.v2-card-lotus {
   position: absolute;
   top: 8px;
-  font-size: 1.3rem;
+  width: 28px;
+  height: 21px;
   z-index: 2;
 
   &--l {
@@ -85,132 +78,145 @@
   position: relative;
   z-index: 1;
   aspect-ratio: 3 / 4;
-  border-radius: 130px 130px 4px 4px / 76px 76px 4px 4px;
+  clip-path: url(#v2CuspedCoupleArch);
   overflow: hidden;
-  border: 3px solid #6b3f08;
   background: #2b160c;
-  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.55);
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.5);
 }
 
 .v2-portrait-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
   display: block;
+
+  /* Focus Raj warmly in left Groom frame & Honey radiantly in right Bride frame with clean cusp headroom */
+  &--groom {
+    object-position: 24% 12%;
+    transform: scale(1.32);
+    transform-origin: 24% 10%;
+  }
+
+  &--bride {
+    object-position: 58% 20%;
+    transform: scale(1.25);
+    transform-origin: 58% 18%;
+  }
 }
 
 .v2-portrait-script {
-  margin: 16px 0 4px;
+  margin: 16px 0 3px;
   font-family: 'Great Vibes', 'Noto Serif Gujarati', Georgia, serif;
-  font-size: clamp(1.35rem, 2.3vw, 1.8rem);
-  color: #5b141b;
+  font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+  color: #531117;
 }
 
 .v2-portrait-parents {
   margin: 0 auto;
-  max-width: 280px;
+  max-width: 270px;
   font-family: 'Noto Sans Gujarati', sans-serif;
-  font-size: 0.82rem;
-  line-height: 1.55;
-  color: #5b372a;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #5c3a2c;
 }
 
-/* Mistri Parivar Complete Directory */
-.v2-parivar-grid {
+/* Archival Mistri Parivar Ledger (Blends organically on paper) */
+.v2-parivar-ledger {
+  background: rgba(246, 240, 231, 0.78);
+  border: 1px solid rgba(164, 126, 70, 0.45);
+  outline: 1px solid rgba(164, 126, 70, 0.25);
+  outline-offset: -6px;
+  padding: clamp(22px, 3.5vw, 34px) clamp(16px, 3vw, 28px);
+}
+
+.v2-ledger-cols {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  gap: 24px 32px;
 }
 
-.v2-parivar-card {
-  background: rgba(253, 247, 238, 0.88);
-  border: 1px solid rgba(201, 154, 46, 0.65);
-  border-radius: 10px;
-  padding: 22px 18px;
-  box-shadow: 0 12px 28px rgba(61, 11, 16, 0.08);
+.v2-ledger-block {
   text-align: center;
-
-  &--wide {
-    grid-column: 1 / -1;
-  }
 }
 
 .v2-parivar-heading {
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   font-family: 'Noto Serif Gujarati', 'Cinzel', Georgia, serif;
-  font-size: clamp(1rem, 1.5vw, 1.18rem);
+  font-size: clamp(0.96rem, 1.35vw, 1.12rem);
   font-weight: 700;
-  color: #5b141b;
+  color: #531117;
 }
 
 .v2-parivar-subheading {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   font-family: 'Noto Serif Gujarati', 'Cinzel', Georgia, serif;
-  font-size: 0.96rem;
+  font-size: 0.9rem;
   font-weight: 700;
-  color: #7c2418;
+  color: #6b251a;
 }
 
 .v2-name-stack {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
 }
 
 .v2-elder-strong {
   margin: 0;
   font-family: 'Noto Serif Gujarati', Georgia, serif;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  color: #3d1414;
+  color: #361210;
 }
 
 .v2-parivar-address {
-  margin: 10px auto 0;
-  max-width: 290px;
+  margin: 8px auto 0;
+  max-width: 270px;
   font-family: 'Noto Sans Gujarati', sans-serif;
-  font-size: 0.82rem;
-  color: #623f32;
+  font-size: 0.78rem;
+  color: #5c3a2c;
 }
 
-.v2-card-sep {
-  border: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(201, 154, 46, 0.7), transparent);
-  margin: 16px 0;
+.v2-hairline-sep {
+  display: block;
+  margin: 14px auto;
+  color: #b58420;
+  font-size: 0.68rem;
+
+  &--wide {
+    margin: 22px auto;
+  }
 }
 
-.v2-grandparents-box {
+.v2-grandparents-note {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 8px 12px;
-  margin-bottom: 12px;
-  background: rgba(201, 154, 46, 0.14);
-  border-radius: 6px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed rgba(164, 126, 70, 0.35);
   font-family: 'Noto Serif Gujarati', sans-serif;
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  color: #5b141b;
+  color: #531117;
 }
 
 .v2-pairs-list {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 5px;
 }
 
 .v2-elder-pair {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 2px 10px;
+  gap: 2px 8px;
   font-family: 'Noto Sans Gujarati', sans-serif;
-  font-size: 0.81rem;
-  color: #46251d;
-  padding-bottom: 5px;
-  border-bottom: 1px dashed rgba(201, 154, 46, 0.3);
+  font-size: 0.78rem;
+  color: #422219;
+  padding-bottom: 4px;
+  border-bottom: 1px dotted rgba(164, 126, 70, 0.25);
 
   &:last-child {
     border-bottom: 0;
@@ -218,41 +224,32 @@
   }
 }
 
-.v2-wide-cols {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  align-items: start;
-}
-
-.v2-kalarav-panel {
-  background: linear-gradient(160deg, #fffaf0, #f4e4ce);
-  padding: 16px;
-  border-radius: 8px;
-  border: 1px dashed #c99a2e;
+.v2-kalarav-block {
+  border-left: 1px solid rgba(164, 126, 70, 0.3);
+  padding-left: 20px;
 }
 
 .v2-kalarav-verse p {
-  margin: 0 0 4px;
+  margin: 0 0 3px;
   font-family: 'Noto Serif Gujarati', Georgia, serif;
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   font-style: italic;
-  color: #6b2b1f;
+  color: #65251a;
 }
 
 .v2-kids-list {
-  margin: 12px 0 0;
+  margin: 10px 0 0;
   font-family: 'Noto Sans Gujarati', sans-serif;
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   font-weight: 600;
   line-height: 1.7;
-  color: #4f0e15;
+  color: #480e13;
 }
 
 @media (max-width: 767px) {
   .v2-couple-jharokhas {
     grid-template-columns: 1fr;
-    max-width: 320px;
+    max-width: 300px;
     gap: 28px;
   }
 
@@ -261,8 +258,15 @@
     transform: none;
   }
 
-  .v2-parivar-grid,
-  .v2-wide-cols {
+  .v2-ledger-cols {
     grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .v2-kalarav-block {
+    border-left: 0;
+    border-top: 1px dashed rgba(164, 126, 70, 0.3);
+    padding-left: 0;
+    padding-top: 16px;
   }
 }

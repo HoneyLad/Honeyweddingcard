@@ -4,22 +4,15 @@
     [class.is-unlocking]="isUnlocking()"
     [attr.aria-label]="lang === 'gu' ? 'શાહી પ્રવેશદ્વાર' : 'The Royal Gateway Entrance'"
   >
-    <!-- Top floating utility bar inside the gateway -->
-    <header class="v2-gate-topbar">
-      <div class="v2-gate-shlok">
-        {{
-          lang === 'gu'
-            ? '॥ શ્રી ગણેશાય નમઃ ॥ · ' + data.gate.shlokLinesGu[0]
-            : 'Shree Ganeshay Namah · ' + data.gate.shlokLinesEn[0]
-        }}
-      </div>
+    <!-- Minimalist top-left translucent language switch (leaves peacock archway full-bleed) -->
+    <div class="v2-gate-controls">
       <div class="v2-gate-lang" role="group" aria-label="Language switch">
         <button
           type="button"
           [class.active]="lang === 'gu'"
           (click)="langChange.emit('gu')"
         >
-          ગુજરાતી
+          ગુજ
         </button>
         <button
           type="button"
@@ -29,9 +22,9 @@
           EN
         </button>
       </div>
-    </header>
+    </div>
 
-    <!-- Synchronized 16:9 artwork + 3D teak door portal stage -->
+    <!-- Full-bleed synchronized 16:9 Jaipur Peacock Archway & 3D Teak Doors -->
     <div class="v2-gate-stage-wrap">
       <div class="v2-gate-scene-frame">
         <img
@@ -40,7 +33,7 @@
           class="v2-gate-backdrop-img"
         />
 
-        <!-- Interactive 3D teak doors aligned inside the central dark arch cavity -->
+        <!-- Interactive 3D dark carved teak doors inside central archway cavity -->
         <div
           class="v2-doors-portal"
           role="button"
@@ -50,44 +43,39 @@
           (keydown.enter)="triggerOpen()"
           (keydown.space)="$event.preventDefault(); triggerOpen()"
         >
-          <!-- Golden ambient light peeking through behind swinging doors -->
           <div class="v2-portal-radiance" aria-hidden="true"></div>
 
-          <!-- Left Carved Teak Door Panel -->
           <div class="v2-teak-door v2-teak-door--left" aria-hidden="true">
             <div class="v2-door-panel-frame">
-              <span class="v2-coffer v2-coffer--top"></span>
-              <span class="v2-coffer v2-coffer--mid"></span>
-              <span class="v2-coffer v2-coffer--bot"></span>
-              <span class="v2-brass-studs"></span>
+              <span class="v2-coffer"></span>
+              <span class="v2-coffer"></span>
+              <span class="v2-coffer"></span>
             </div>
           </div>
 
-          <!-- Right Carved Teak Door Panel -->
           <div class="v2-teak-door v2-teak-door--right" aria-hidden="true">
             <div class="v2-door-panel-frame">
-              <span class="v2-coffer v2-coffer--top"></span>
-              <span class="v2-coffer v2-coffer--mid"></span>
-              <span class="v2-coffer v2-coffer--bot"></span>
-              <span class="v2-brass-studs"></span>
+              <span class="v2-coffer"></span>
+              <span class="v2-coffer"></span>
+              <span class="v2-coffer"></span>
             </div>
           </div>
 
-          <!-- Center Circular Brass Latch / Knockers -->
+          <!-- Restraint antique circular brass medallion knocker + slim label -->
           <div class="v2-brass-latch">
             <div class="v2-latch-ring">
-              <span class="v2-latch-emblem" aria-hidden="true">✦</span>
+              <span class="v2-latch-dot" aria-hidden="true"></span>
             </div>
             <span class="v2-tap-pill">
-              {{ lang === 'gu' ? 'ખોલવા અહીં ટચ કરો' : 'TAP TO OPEN' }}
+              {{ lang === 'gu' ? 'ખોલવા ટચ કરો' : 'TAP TO OPEN' }}
             </span>
           </div>
         </div>
 
-        <!-- Step Plaque on lower sandstone stairs -->
+        <!-- Subtle bottom vignette typography directly over sandstone step (matches Frame 1 Rahul & Priya) -->
         <div class="v2-gate-plaque">
-          <p class="v2-gate-eyebrow">
-            {{ lang === 'gu' ? 'શુભ વિવાહ નિમંત્રણ' : 'THE WEDDING OF' }}
+          <p class="v2-gate-shlok-mini">
+            {{ lang === 'gu' ? 'વેળા મિલનની આવી છે...' : 'THE WEDDING OF' }}
           </p>
           <h1 class="v2-gate-names">
             @if (lang === 'gu') {

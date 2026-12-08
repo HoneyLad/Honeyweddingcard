@@ -1,22 +1,21 @@
-<!-- Frame 2: Sunset Palace Skyline Hero -->
+<!-- Frame 2: Dramatic Golden Dusk Palace Hero (clean negative cloud clearing typography) -->
 <section class="v2-palace-hero" id="palace-hero">
   <img
     src="/assets/raj-v2/sunset-palace-hero.jpg"
-    alt="Rajasthani Heritage Palace at Golden Sunset"
+    alt="Rajasthani Palace at Twilight Sunset"
     class="v2-palace-bg"
   />
 
-  <div class="v2-palace-overlay" aria-hidden="true"></div>
+  <div class="v2-palace-sky-scrim" aria-hidden="true"></div>
 
-  <!-- Sky Lockup centered in upper negative space -->
   <div class="v2-sky-lockup" appRajReveal>
     <p class="v2-sky-tagline">
-      {{ lang === 'gu' ? 'શુભ વિવાહ નિમંત્રણ' : 'Shubh Vivah' }}
+      {{ lang === 'gu' ? 'શુભ વિવાહ' : 'Shubh Vivah' }}
     </p>
     <h2 class="v2-sky-couple">
       @if (lang === 'gu') {
         <span class="v2-sky-name">ચિ. રાજ</span>
-        <span class="v2-sky-amp">સંગ</span>
+        <span class="v2-sky-amp">&amp;</span>
         <span class="v2-sky-name">ચિ. હની</span>
       } @else {
         <span class="v2-sky-name">RAJ</span>
@@ -24,52 +23,24 @@
         <span class="v2-sky-name">HONEY</span>
       }
     </h2>
-    <p class="v2-sky-date">
-      {{ lang === 'gu' ? 'રવિ-સોમવાર, ૨૧–૨૨ ફેબ્રુઆરી ૨૦૨૭ · સુરત' : '22 February 2027 · Surat' }}
-    </p>
+  </div>
+
+  <!-- Frames 3 & 4 Seamless Atmospheric Golden Sunburst Melt -->
+  <div class="v2-sunburst-horizon" aria-hidden="true">
+    <div class="v2-solar-bloom"></div>
   </div>
 </section>
 
-<!-- Frames 3 & 4: Radiant Golden Sunburst Transition into Ivory Parchment -->
-<section class="v2-sunburst-band" aria-hidden="true">
-  <div class="v2-sunburst-rays"></div>
-  <div class="v2-sunburst-core"></div>
-  <div class="v2-sunburst-echo">
-    <span>{{ lang === 'gu' ? 'શુભ વિવાહ' : 'Shubh Vivah' }}</span>
-    <strong>{{ lang === 'gu' ? 'ચિ. રાજ & ચિ. હની' : 'Raj & Honey' }}</strong>
-  </div>
-</section>
-
-<!-- Frame 5: Palace Sandstone Arcade + Saffron-Gold Jharokha Shutter Window -->
+<!-- Frame 5: Hand-Illustrated Haveli Courtyard Colonnade + Landscape Brass Jali Jharokha -->
 <section class="v2-colonnade-section" id="jharokha">
-  <!-- Carved Rajasthani Sandstone Arcade strip across top of parchment -->
-  <div class="v2-colonnade-strip" aria-hidden="true">
-    <svg viewBox="0 0 1200 130" preserveAspectRatio="xMidYMid slice" class="v2-colonnade-svg">
-      <defs>
-        <linearGradient id="sandStoneV2" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#a87544" />
-          <stop offset="55%" stop-color="#c99561" />
-          <stop offset="100%" stop-color="#87582e" />
-        </linearGradient>
-      </defs>
-      <!-- Arcade bays left & right leaving grand open central portal -->
-      <rect x="0" y="0" width="1200" height="16" fill="#5e0c15" />
-      <rect x="0" y="16" width="1200" height="8" fill="#c99a2e" />
-      <!-- Left Bays -->
-      <path d="M0,24 H455 V128 H375 V74 Q375,44 335,44 Q295,44 295,74 V128 H225 V74 Q225,44 185,44 Q145,44 145,74 V128 H75 V74 Q75,44 35,44 Q0,44 0,74 Z" fill="url(#sandStoneV2)" />
-      <!-- Central Scalloped Arch Bridge -->
-      <path d="M455,24 H745 V70 Q670,38 600,72 Q530,38 455,70 Z" fill="#6f3f1d" />
-      <!-- Right Bays -->
-      <path d="M745,24 H1200 V74 Q1165,44 1125,44 Q1085,44 1085,74 V128 H1015 V74 Q1015,44 975,44 Q935,44 935,74 V128 H865 V74 Q865,44 825,44 Q785,44 785,74 V128 H745 Z" fill="url(#sandStoneV2)" />
-      <!-- Interior Warm Lantern Windows inside arcade arches -->
-      <rect x="163" y="64" width="44" height="58" rx="18" fill="#32180c" stroke="#d9a548" stroke-width="2" />
-      <rect x="313" y="64" width="44" height="58" rx="18" fill="#32180c" stroke="#d9a548" stroke-width="2" />
-      <rect x="843" y="64" width="44" height="58" rx="18" fill="#32180c" stroke="#d9a548" stroke-width="2" />
-      <rect x="993" y="64" width="44" height="58" rx="18" fill="#32180c" stroke="#d9a548" stroke-width="2" />
-    </svg>
+  <div class="v2-colonnade-banner" aria-hidden="true">
+    <img
+      src="/assets/raj-v2/courtyard-colonnade.jpg"
+      alt=""
+      class="v2-colonnade-img"
+    />
   </div>
 
-  <!-- Interactive Vermilion & Turmeric Gold Rajasthani Jharokha Shutter Window -->
   <div class="v2-jharokha-container" appRajReveal>
     <div
       class="v2-jharokha-card"
@@ -81,31 +52,40 @@
       (keydown.enter)="toggleJharokha()"
       (keydown.space)="$event.preventDefault(); toggleJharokha()"
     >
-      <!-- Top Vermilion Lotus Arch Header (#D94E1F) -->
+      <!-- Terracotta Vermilion Lotus Cornice (#C94218) -->
       <div class="v2-jharokha-topband" aria-hidden="true">
-        <span class="v2-lotus-corner v2-lotus-corner--l">🪷</span>
+        <svg viewBox="0 0 40 30" class="v2-svg-lotus">
+          <path d="M20,3 C24,11 26,18 20,25 C14,18 16,11 20,3 Z" fill="#f36486" stroke="#611221" stroke-width="0.8" />
+          <path d="M20,24 C11,22 6,16 5,9 C11,10 17,15 20,24 Z" fill="#e84b70" stroke="#611221" stroke-width="0.8" />
+          <path d="M20,24 C29,22 34,16 35,9 C29,10 23,15 20,24 Z" fill="#e84b70" stroke="#611221" stroke-width="0.8" />
+          <path d="M20,25 C12,26 4,22 2,17 C9,18 15,21 20,25 Z" fill="#d33258" stroke="#611221" stroke-width="0.7" />
+          <path d="M20,25 C28,26 36,22 38,17 C31,18 25,21 20,25 Z" fill="#d33258" stroke="#611221" stroke-width="0.7" />
+        </svg>
+
         <span class="v2-jharokha-crest">{{ lang === 'gu' ? '॥ શ્રી ગણેશાય નમઃ ॥' : 'SHUBH KANKOTRI' }}</span>
-        <span class="v2-lotus-corner v2-lotus-corner--r">🪷</span>
+
+        <svg viewBox="0 0 40 30" class="v2-svg-lotus">
+          <path d="M20,3 C24,11 26,18 20,25 C14,18 16,11 20,3 Z" fill="#f36486" stroke="#611221" stroke-width="0.8" />
+          <path d="M20,24 C11,22 6,16 5,9 C11,10 17,15 20,24 Z" fill="#e84b70" stroke="#611221" stroke-width="0.8" />
+          <path d="M20,24 C29,22 34,16 35,9 C29,10 23,15 20,24 Z" fill="#e84b70" stroke="#611221" stroke-width="0.8" />
+          <path d="M20,25 C12,26 4,22 2,17 C9,18 15,21 20,25 Z" fill="#d33258" stroke="#611221" stroke-width="0.7" />
+          <path d="M20,25 C28,26 36,22 38,17 C31,18 25,21 20,25 Z" fill="#d33258" stroke="#611221" stroke-width="0.7" />
+        </svg>
       </div>
 
-      <!-- Lower Mustard-Gold Scalloped Frame holding Mantra & Hinged Lattice Shutters -->
-      <div class="v2-jharokha-inner">
+      <!-- Mustard-Ochre Frame Holding Cusped Brass Lattice Shutters -->
+      <div class="v2-jharokha-body">
         <div class="v2-jharokha-scallop">
-          <!-- Revealed Sacred Content Behind Brass Jali Shutters -->
           <div class="v2-jharokha-content">
-            <p class="v2-mantra-gu">
-              {{ lang === 'gu' ? data.invocationsGu : data.invocationsEn }}
-            </p>
-            <p class="v2-mantra-verse">
-              {{ lang === 'gu' ? data.shlokaGu : data.shlokaEn }}
-            </p>
-            <div class="v2-mantra-divider" aria-hidden="true">❖</div>
-            <p class="v2-mantra-note">
-              {{ lang === 'gu' ? data.couple.inviteMessageGu : data.couple.inviteMessageEn }}
-            </p>
+            <p class="v2-mantra-gu">{{ lang === 'gu' ? data.invocationsGu : data.invocationsEn }}</p>
+            <p class="v2-mantra-verse">{{ lang === 'gu' ? data.shlokaGu : data.shlokaEn }}</p>
+            <span class="v2-orn-sep" aria-hidden="true">— ◆ —</span>
+            <p class="v2-mantra-note">{{ lang === 'gu' ? data.couple.inviteMessageGu : data.couple.inviteMessageEn }}</p>
+            <span class="v2-jharokha-close-link">
+              {{ lang === 'gu' ? 'બારી બંધ કરો' : 'Close Window' }}
+            </span>
           </div>
 
-          <!-- Left & Right Brass Jali Shutters -->
           <div class="v2-shutter v2-shutter--left" aria-hidden="true">
             <span class="v2-jali-mesh"></span>
             <span class="v2-shutter-ring"></span>
@@ -115,15 +95,13 @@
             <span class="v2-shutter-ring"></span>
           </div>
         </div>
-
-        <span class="v2-jharokha-toggle-btn">
-          @if (jharokhaOpen()) {
-            {{ lang === 'gu' ? 'બારી બંધ કરો' : 'Close Jharokha' }}
-          } @else {
-            {{ lang === 'gu' ? 'ઝરૂખો ખોલવા અહીં ટચ કરો ✦' : 'Tap to Open Jharokha ✦' }}
-          }
-        </span>
       </div>
     </div>
+
+    @if (!jharokhaOpen()) {
+      <p class="v2-jharokha-caption">
+        {{ lang === 'gu' ? 'નિમંત્રણ વાંચવા ઝરૂખા પર ટચ કરો' : 'Tap the Jharokha shutters to reveal the blessing' }}
+      </p>
+    }
   </div>
 </section>

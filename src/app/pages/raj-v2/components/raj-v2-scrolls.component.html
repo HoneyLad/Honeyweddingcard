@@ -1,4 +1,4 @@
-<!-- Frames 8 & 10: Suspended Crimson Velvet Farman Ceremony Scrolls -->
+<!-- Frames 8 & 10: Authentic Crimson Velvet Farman Scrolls & Painted Bridal Car -->
 <section class="v2-scrolls-section" id="ceremonies">
   <header class="v2-section-header" appRajReveal>
     <p class="v2-eyebrow-script">
@@ -7,13 +7,6 @@
     <h2 class="v2-serif-title">
       {{ lang === 'gu' ? 'માંગલિક શુભ પ્રસંગો' : 'WEDDING CEREMONIES' }}
     </h2>
-    <p class="v2-section-lead">
-      {{
-        lang === 'gu'
-          ? '૨૦ થી ૨૨ ફેબ્રુઆરી ૨૦૨૭ · આપની સ્નેહભરી ઉપસ્થિતિની અપેક્ષા સાથે'
-          : '20 – 22 February 2027 · Honour us with your presence across all celebrations'
-      }}
-    </p>
   </header>
 
   <div class="v2-farman-list">
@@ -23,119 +16,94 @@
         [class.is-reverse]="idx % 2 === 1"
         appRajReveal
       >
-        <!-- Suspended Deep Crimson Velvet Farman Scroll -->
-        <div class="v2-velvet-scroll-wrap">
-          <!-- Top Turned Antique Gold Finial Rod -->
-          <div class="v2-gold-rod" aria-hidden="true">
-            <span class="v2-rod-knob v2-rod-knob--l"></span>
-            <span class="v2-rod-bar"></span>
-            <span class="v2-rod-knob v2-rod-knob--r"></span>
-          </div>
+        <!-- True Illustrated Crimson Velvet Farman Plate with Crisp Overlaid Typography -->
+        <div class="v2-velvet-plate-wrap">
+          <img
+            src="/assets/raj-v2/velvet-farman-frame.png"
+            alt=""
+            aria-hidden="true"
+            class="v2-farman-plate-img"
+          />
 
-          <!-- Hanging Crimson Silk Tassels (Left & Right) -->
-          <span class="v2-tassel v2-tassel--l" aria-hidden="true"></span>
-          <span class="v2-tassel v2-tassel--r" aria-hidden="true"></span>
+          <div class="v2-velvet-overlay">
+            <span class="v2-event-index">
+              {{ lang === 'gu' ? 'શુભ પ્રસંગ' : 'EVENT' }} · {{ idx + 1 }}
+            </span>
 
-          <!-- Velvet Body (#5E0C15) -->
-          <div class="v2-velvet-body">
-            <div class="v2-velvet-border">
-              <span class="v2-event-index">
-                {{ lang === 'gu' ? 'શુભ પ્રસંગ' : 'EVENT' }} · {{ idx + 1 }}
-              </span>
-              <div class="v2-scroll-lotus" aria-hidden="true">🪷</div>
+            <!-- Minimal Hand-Drawn Pink Lotus Accent (Zero Emoji) -->
+            <svg viewBox="0 0 40 28" class="v2-mini-lotus" aria-hidden="true">
+              <path d="M20,3 C24,10 25,17 20,23 C15,17 16,10 20,3 Z" fill="#f36486" />
+              <path d="M20,22 C11,20 7,15 6,8 C12,10 17,15 20,22 Z" fill="#e0466c" />
+              <path d="M20,22 C29,20 33,15 34,8 C28,10 23,15 20,22 Z" fill="#e0466c" />
+            </svg>
 
-              <h3 class="v2-ceremony-title">
-                {{ lang === 'gu' ? ceremony.titleGu : ceremony.titleEn }}
-              </h3>
+            <h3 class="v2-ceremony-title">
+              {{ lang === 'gu' ? ceremony.titleGu : ceremony.titleEn }}
+            </h3>
 
-              <div class="v2-velvet-rule" aria-hidden="true">
-                <span></span><em>◆</em><span></span>
-              </div>
+            <span class="v2-gold-diamond-rule" aria-hidden="true"></span>
 
-              <div class="v2-ceremony-meta">
-                <p class="v2-meta-line">
-                  <span class="v2-meta-ico" aria-hidden="true">📅</span>
-                  <strong>{{ lang === 'gu' ? ceremony.dateGu : ceremony.dateEn }}</strong>
-                </p>
-                <p class="v2-meta-line">
-                  <span class="v2-meta-ico" aria-hidden="true">🕒</span>
-                  <span>{{ lang === 'gu' ? ceremony.timeGu : ceremony.timeEn }}</span>
-                </p>
-              </div>
-
-              <!-- Centered Residence / Venue per user preference -->
-              <p class="v2-ceremony-venue">
-                <span aria-hidden="true">📍</span>
-                {{ lang === 'gu' ? ceremony.venueGu : ceremony.venueEn }}
+            <div class="v2-ceremony-meta">
+              <p class="v2-meta-line">
+                <svg viewBox="0 0 24 24" class="v2-gold-ico" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.6" />
+                  <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="1.6" />
+                  <line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="1.6" />
+                  <line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="1.6" />
+                </svg>
+                <strong>{{ lang === 'gu' ? ceremony.dateGu : ceremony.dateEn }}</strong>
               </p>
 
-              @if (ceremony.hostsGu.length > 0) {
-                <p class="v2-ceremony-hosts">
-                  {{ lang === 'gu' ? 'આયોજક: ' : 'Hosted by: ' }}
-                  {{ (lang === 'gu' ? ceremony.hostsGu : ceremony.hostsEn).join(', ') }}
-                </p>
-              }
-
-              <a
-                class="v2-scroll-map-btn"
-                [href]="ceremony.mapsUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {{ lang === 'gu' ? 'નકશામાં જુઓ ↗' : 'View Map ↗' }}
-              </a>
+              <p class="v2-meta-line">
+                <svg viewBox="0 0 24 24" class="v2-gold-ico" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6" />
+                  <polyline points="12 7 12 12 15.5 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+                <span>{{ lang === 'gu' ? ceremony.timeGu : ceremony.timeEn }}</span>
+              </p>
             </div>
-          </div>
 
-          <!-- Bottom Turned Antique Gold Finial Rod -->
-          <div class="v2-gold-rod v2-gold-rod--bottom" aria-hidden="true">
-            <span class="v2-rod-knob v2-rod-knob--l"></span>
-            <span class="v2-rod-bar"></span>
-            <span class="v2-rod-knob v2-rod-knob--r"></span>
-            <span class="v2-bottom-drop"></span>
+            <p class="v2-ceremony-venue">
+              <svg viewBox="0 0 24 24" class="v2-gold-ico" aria-hidden="true">
+                <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z" fill="none" stroke="currentColor" stroke-width="1.6" />
+                <circle cx="12" cy="11" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6" />
+              </svg>
+              <span>{{ lang === 'gu' ? ceremony.venueGu : ceremony.venueEn }}</span>
+            </p>
+
+            @if (ceremony.hostsGu.length > 0) {
+              <p class="v2-ceremony-hosts">
+                {{ lang === 'gu' ? 'આયોજક: ' : 'Hosts: ' }}
+                {{ (lang === 'gu' ? ceremony.hostsGu : ceremony.hostsEn).join(', ') }}
+              </p>
+            }
+
+            <a
+              class="v2-scroll-map-btn"
+              [href]="ceremony.mapsUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {{ lang === 'gu' ? 'સ્થળ નકશો ↗' : 'View Location ↗' }}
+            </a>
           </div>
         </div>
 
-        <!-- Companion Hanging Vintage Yellow Car Cord & Cursive Date Stage -->
+        <!-- Companion Painted Vintage Bridal Car Hanging from Gold Silk Thread -->
         <div class="v2-companion-stage">
           <div class="v2-hanging-car-rig" aria-hidden="true">
-            <div class="v2-gold-string"></div>
-            <!-- Top-down Vintage Yellow Baraat Wedding Car Vector -->
-            <svg viewBox="0 0 64 118" class="v2-baraat-car-svg">
-              <defs>
-                <linearGradient id="carGoldV2" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#f7cf46" />
-                  <stop offset="60%" stop-color="#d69c18" />
-                  <stop offset="100%" stop-color="#a87008" />
-                </linearGradient>
-              </defs>
-              <!-- Chassis & Fenders -->
-              <rect x="8" y="14" width="48" height="90" rx="14" fill="url(#carGoldV2)" stroke="#5b141b" stroke-width="2" />
-              <rect x="14" y="26" width="36" height="62" rx="10" fill="#fce89a" stroke="#7c4f0a" stroke-width="1.5" />
-              <!-- Windshields & Cabin -->
-              <rect x="17" y="34" width="30" height="14" rx="5" fill="#2c3e50" />
-              <rect x="17" y="68" width="30" height="12" rx="4" fill="#2c3e50" />
-              <rect x="16" y="48" width="32" height="20" rx="3" fill="#fff7da" stroke="#a87008" stroke-width="1" />
-              <!-- Floral Wedding Garland Hood Ornament -->
-              <path d="M16,20 Q32,32 48,20" fill="none" stroke="#c82348" stroke-width="3" stroke-linecap="round" />
-              <circle cx="32" cy="24" r="3.5" fill="#d94e1f" />
-              <!-- Wheels & Headlamps -->
-              <circle cx="15" cy="14" r="3" fill="#fff8d6" />
-              <circle cx="49" cy="14" r="3" fill="#fff8d6" />
-              <rect x="4" y="22" width="5" height="16" rx="2" fill="#23120b" />
-              <rect x="55" y="22" width="5" height="16" rx="2" fill="#23120b" />
-              <rect x="4" y="78" width="5" height="16" rx="2" fill="#23120b" />
-              <rect x="55" y="78" width="5" height="16" rx="2" fill="#23120b" />
-            </svg>
+            <span class="v2-gold-string"></span>
+            <img
+              src="/assets/raj-v2/vintage-wedding-car.png"
+              alt=""
+              class="v2-car-illustration"
+            />
           </div>
 
           <p class="v2-companion-date">{{ shortDate(ceremony) }}</p>
 
-          <!-- Carved Gold Balustrade Accent Rail (from Frame 8 bottom-right) -->
-          <div class="v2-gold-balustrade" aria-hidden="true">
-            <span class="v2-bal-cap"></span>
-            <span class="v2-bal-grid"></span>
-          </div>
+          <!-- Delicate Gold Filigree Divider Line -->
+          <span class="v2-companion-flourish" aria-hidden="true">◆</span>
         </div>
       </article>
     }

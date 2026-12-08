@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { InviteLang, RAJ_KANKOTRI_DATA } from '../../data/raj-kankotri.data';
 import { WeddingAudioService } from '../../services/wedding-audio.service';
 import {
@@ -37,6 +37,7 @@ export class RajV2PageComponent implements OnInit, OnDestroy {
   protected readonly data = RAJ_KANKOTRI_DATA;
   protected readonly lang = signal<InviteLang>('gu');
   protected readonly gateOpened = signal(false);
+  protected readonly scrolledPastHero = signal(false);
   protected readonly countdown = signal(computeRajCountdown());
   protected readonly lightboxIndex = signal<number | null>(null);
   protected readonly photos = RAJ_ENGAGEMENT_PHOTOS;
@@ -49,6 +50,13 @@ export class RajV2PageComponent implements OnInit, OnDestroy {
   protected readonly downloadIcs = (): void => downloadRajCalendarIcs();
 
   private timerId: ReturnType<typeof setInterval> | null = null;
+
+  @HostListener('window:scroll')
+  protected onWindowScroll(): void {
+    if (typeof window !== 'undefined') {
+      this.scrolledPastHero.set(window.scrollY > 420);
+    }
+  }
 
   ngOnInit(): void {
     if (typeof document !== 'undefined' && !this.gateOpened()) {

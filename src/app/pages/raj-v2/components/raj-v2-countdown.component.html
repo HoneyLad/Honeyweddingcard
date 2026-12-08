@@ -1,31 +1,29 @@
-<!-- Frame 6: Peacock Mandala Crest & Families Blessing Heading -->
+<!-- Frame 6: Hand-Inked Indigo Mandala Crest & Families Heading -->
 <section class="v2-countdown-section" id="countdown">
   <div class="v2-crest-block" appRajReveal>
-    <!-- Peacock-Blue Filigree Mandala Medallion -->
-    <svg viewBox="0 0 120 120" class="v2-center-mandala" aria-hidden="true">
-      <circle cx="60" cy="60" r="54" fill="none" stroke="#1450a3" stroke-width="2" />
-      <circle cx="60" cy="60" r="44" fill="#113d82" opacity="0.92" />
-      <g fill="none" stroke="#6ee2e8" stroke-width="1.3">
-        <circle cx="60" cy="60" r="34" stroke-dasharray="4 3" />
-        <circle cx="60" cy="60" r="22" />
-        <polygon points="60,12 72,48 108,60 72,72 60,108 48,72 12,60 48,48" />
-        <polygon points="26,26 60,42 94,26 78,60 94,94 60,78 26,94 42,60" />
-      </g>
-      <circle cx="60" cy="60" r="9" fill="#e5be53" />
-    </svg>
+    <img
+      src="/assets/raj-v2/blue-mandala-wing.png"
+      alt=""
+      aria-hidden="true"
+      class="v2-center-mandala-img"
+    />
 
     <p class="v2-script-heading">
       {{ lang === 'gu' ? 'પરિવારના સ્નેહ અને વડીલોના આશીર્વાદ સાથે' : 'Together with their families' }}
     </p>
     <p class="v2-sub-invite">
-      {{ lang === 'gu' ? 'ચિ. રાજ અને ચિ. હનીના શુભ વિવાહ પ્રસંગે આપની સ્નેહભરી ઉપસ્થિતિ પ્રાર્થનીય છે.' : 'Request the honour of your gracious presence at the wedding celebrations of Raj & Honey.' }}
+      {{
+        lang === 'gu'
+          ? 'ચિ. રાજ અને ચિ. હનીના શુભ વિવાહ પ્રસંગે આપની સ્નેહભરી ઉપસ્થિતિ પ્રાર્થનીય છે.'
+          : 'Request the honour of your presence as Raj & Honey celebrate their sacred wedding bond.'
+      }}
     </p>
     <p class="v2-script-subheading">
       {{ lang === 'gu' ? 'મંગળ ક્ષણોની ગણતરી' : 'Counting the moments' }}
     </p>
   </div>
 
-  <!-- Frame 7: 4 Multi-Color Arched Countdown Boxes -->
+  <!-- Frame 7: 4 Tall Portrait Pearl-Studded Mughal Arches -->
   <div class="v2-arches-grid" appRajReveal>
     <div class="v2-arch-tile v2-arch-tile--gold">
       <div class="v2-arch-dial">
@@ -56,16 +54,22 @@
     </div>
   </div>
 
-  <!-- Frame 7: Interactive SAVE THE DATE Gold Foil Scratch Card -->
+  <!-- Frame 7: Tilted Editorial Parchment Foil Scratch Card -->
   <div class="v2-scratch-wrapper" appRajReveal>
     <div class="v2-scratch-card" [class.is-scratched]="scratched()">
+      <!-- Scattered metallic foil confetti dots like reel Frame 7 -->
+      <span class="v2-speck v2-speck--1" aria-hidden="true"></span>
+      <span class="v2-speck v2-speck--2" aria-hidden="true"></span>
+      <span class="v2-speck v2-speck--3" aria-hidden="true"></span>
+      <span class="v2-speck v2-speck--4" aria-hidden="true"></span>
+
       <h3 class="v2-save-title">
         {{ lang === 'gu' ? 'શુભ મુહૂર્ત નોંધી લેશો' : 'SAVE THE DATE' }}
       </h3>
       <p class="v2-save-subtitle">
         {{
           scratched()
-            ? (lang === 'gu' ? 'મહા સુદ પૂનમ · શુભ લગ્ન તિથિ' : 'Maha Sud Poonam · Wedding Date Revealed')
+            ? (lang === 'gu' ? 'શુભ લગ્ન તિથિ · સંવત ૨૦૮૩' : 'Vikram Samvat 2083 · Wedding Date')
             : (lang === 'gu' ? 'તારીખ જોવા માટે નીચેનું કાર્ડ સ્ક્રેચ કરો' : 'Scratch the card below to reveal it')
         }}
       </p>
@@ -86,8 +90,8 @@
         @if (!scratched()) {
           <canvas
             #scratchCanvas
-            width="320"
-            height="148"
+            width="280"
+            height="136"
             class="v2-scratch-canvas"
             (pointerdown)="onPointerDown($event)"
             (pointermove)="onPointerMove($event)"
@@ -100,11 +104,11 @@
       <div class="v2-scratch-actions">
         @if (!scratched()) {
           <button type="button" class="v2-reveal-fallback" (click)="revealCard()">
-            {{ lang === 'gu' ? 'સીધી તારીખ જુઓ ✦' : 'Tap to Reveal Date ✦' }}
+            {{ lang === 'gu' ? 'અથવા સીધી તારીખ જુઓ' : 'Or Tap to Reveal' }}
           </button>
         } @else {
           <button type="button" class="v2-ics-btn" (click)="onDownloadIcs()">
-            📅 {{ lang === 'gu' ? 'કેલેન્ડરમાં ઉમેરો (.ICS)' : 'Add to Calendar (.ICS)' }}
+            {{ lang === 'gu' ? 'કેલેન્ડરમાં ઉમેરો (.ICS)' : 'Add to Calendar (.ICS)' }}
           </button>
         }
       </div>

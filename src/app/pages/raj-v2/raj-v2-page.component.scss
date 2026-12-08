@@ -1,7 +1,38 @@
 :host {
   display: block;
-  background-color: #efe7dc;
+  background-color: #eae2d8;
   color: #4f0e15;
+}
+
+.v2-floating-lang {
+  position: fixed;
+  top: 14px;
+  left: 16px;
+  z-index: 46;
+  display: inline-flex;
+  background: rgba(246, 238, 226, 0.78);
+  border: 1px solid rgba(164, 126, 70, 0.55);
+  border-radius: 999px;
+  padding: 2px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 14px rgba(32, 12, 6, 0.14);
+
+  button {
+    border: 0;
+    background: transparent;
+    color: #531117;
+    font-family: 'Noto Sans Gujarati', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+
+    &.active {
+      background: #531117;
+      color: #f9ebc6;
+    }
+  }
 }
 
 .v2-top-nav {
@@ -10,16 +41,17 @@
   left: 0;
   right: 0;
   z-index: 45;
-  background: rgba(61, 6, 13, 0.9);
+  background: rgba(242, 234, 224, 0.92);
   backdrop-filter: blur(10px);
-  border-bottom: 1.5px solid rgba(229, 190, 83, 0.52);
-  box-shadow: 0 8px 24px rgba(32, 4, 8, 0.25);
+  border-bottom: 1px solid rgba(181, 132, 32, 0.42);
+  box-shadow: 0 4px 16px rgba(48, 12, 16, 0.08);
+  animation: v2NavFade 0.25s ease;
 }
 
 .v2-nav-inner {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 9px 78px 9px 18px;
+  padding: 8px 76px 8px 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -27,9 +59,10 @@
 }
 
 .v2-nav-shlok {
-  font-family: 'Noto Serif Gujarati', Georgia, serif;
+  font-family: 'Noto Serif Gujarati', 'Cinzel', Georgia, serif;
   font-size: 0.8rem;
-  color: #fae3a2;
+  font-weight: 600;
+  color: #531117;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -42,22 +75,20 @@
 
   a {
     font-family: 'Noto Sans Gujarati', 'Cinzel', sans-serif;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 600;
-    color: #fff2cc;
-    letter-spacing: 0.04em;
-    transition: color 0.2s ease;
+    color: #65251a;
 
     &:hover {
-      color: #f3ce66;
+      color: #b58420;
     }
   }
 }
 
 .v2-lang-pill {
   display: inline-flex;
-  background: rgba(255, 240, 190, 0.1);
-  border: 1px solid rgba(229, 190, 83, 0.55);
+  background: rgba(83, 17, 23, 0.08);
+  border: 1px solid rgba(181, 132, 32, 0.55);
   border-radius: 999px;
   padding: 2px;
   flex-shrink: 0;
@@ -65,63 +96,85 @@
   button {
     border: 0;
     background: transparent;
-    color: #fae3a2;
+    color: #531117;
     font-family: 'Noto Sans Gujarati', sans-serif;
     font-size: 0.72rem;
     font-weight: 600;
-    padding: 3px 10px;
+    padding: 3px 9px;
     border-radius: 999px;
     cursor: pointer;
 
     &.active {
-      background: linear-gradient(135deg, #f3ce66, #c99623);
-      color: #36070d;
+      background: #531117;
+      color: #f9ebc6;
     }
   }
 }
 
-/* Main Stage & Parchment Continuum */
 .v2-main {
   position: relative;
-  background: #efe7dc;
+  background: #eae2d8;
 
   ::ng-deep section[id] {
-    scroll-margin-top: 78px;
+    scroll-margin-top: 66px;
   }
 }
 
 .v2-parchment-stage {
   position: relative;
-  background: radial-gradient(circle at 50% 0%, #f5efe6 0%, #ede3d6 55%, #e7dac9 100%);
+  background: #eae2d8;
   overflow-x: clip;
 }
 
-.v2-edge-decor {
-  position: sticky;
-  top: 72px;
-  height: 0;
-  width: 100%;
+/* Staggered Hand-Inked Cobalt Mandalas along left & right canvas margins */
+.v2-edge-mandalas {
+  position: absolute;
+  inset: 0;
   pointer-events: none;
+  overflow: hidden;
   z-index: 0;
 }
 
-.v2-mandala-half {
+.v2-wing {
   position: absolute;
-  top: 22vh;
-  width: clamp(120px, 16vw, 250px);
+  width: clamp(240px, 34vw, 520px);
   height: auto;
-  opacity: 0.92;
-  filter: drop-shadow(0 14px 28px rgba(6, 27, 74, 0.22));
+  opacity: 0.94;
 
-  &--left {
+  &--l1 {
     left: 0;
-    transform: translateY(-20%);
+    top: 3%;
+    transform: translateX(-52%);
   }
 
-  &--right {
+  &--r1 {
     right: 0;
-    width: clamp(95px, 13vw, 200px);
-    transform: translateY(-48%);
+    top: 9%;
+    transform: translateX(52%);
+  }
+
+  &--l2 {
+    left: 0;
+    top: 36%;
+    transform: translateX(-52%);
+  }
+
+  &--r2 {
+    right: 0;
+    top: 44%;
+    transform: translateX(52%);
+  }
+
+  &--l3 {
+    left: 0;
+    top: 72%;
+    transform: translateX(-52%);
+  }
+
+  &--r3 {
+    right: 0;
+    top: 80%;
+    transform: translateX(52%);
   }
 }
 
@@ -130,68 +183,28 @@
   z-index: 2;
 }
 
-/* Ambient Drifting Rose Petals */
-.v2-petal {
-  position: absolute;
-  width: 10px;
-  height: 7px;
-  border-radius: 70% 30% 65% 35%;
-  background: radial-gradient(circle at 35% 35%, #d96b78, #9c2231);
-  opacity: 0.36;
-  animation: v2Drift 14s ease-in-out infinite;
-
-  &--1 {
-    left: 22%;
-    top: 8vh;
+@keyframes v2NavFade {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
   }
-  &--2 {
-    right: 24%;
-    top: 16vh;
-    animation-delay: -3.5s;
-  }
-  &--3 {
-    left: 65%;
-    top: 32vh;
-    animation-delay: -7s;
-  }
-  &--4 {
-    left: 34%;
-    top: 52vh;
-    animation-delay: -5s;
-  }
-  &--5 {
-    right: 36%;
-    top: 66vh;
-    animation-delay: -9.5s;
-  }
-}
-
-@keyframes v2Drift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
-  }
-  50% {
-    transform: translate3d(18px, 28px, 0) rotate(42deg);
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
 @media (max-width: 767px) {
   .v2-nav-inner {
-    padding: 9px 14px;
+    padding: 8px 14px;
   }
 
   .v2-nav-links {
     display: none;
   }
 
-  .v2-mandala-half {
-    width: 82px;
-    opacity: 0.45;
-    top: 26vh;
-
-    &--right {
-      width: 66px;
-    }
+  .v2-wing {
+    width: 170px;
+    opacity: 0.55;
   }
 }
