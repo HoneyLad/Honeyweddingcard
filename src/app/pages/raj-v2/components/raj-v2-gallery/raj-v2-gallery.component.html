@@ -1,52 +1,113 @@
-<section class="coverflow-section">
-  <div class="coverflow-inner" appRajReveal>
-    <p class="cf-kicker">{{ lang() === 'gu' ? 'અમારી સફર' : '3D MEMORY GALLERY' }}</p>
-    <h2 class="cf-title">{{ lang() === 'gu' ? 'પ્રેમની યાદગાર ક્ષણો' : 'Moments & Memories' }}</h2>
+<section id="v2-gallery" class="gallery-section">
+  <div class="gallery-wash" aria-hidden="true"></div>
 
-    <div class="coverflow-stage" appRajReveal [revealDelayMs]="120">
-      <!-- Left 3D Preview -->
-      <button type="button" class="cf-card cf-side cf-left" (click)="step(-1)" aria-label="Previous photo">
-        <img [src]="photos[prevIndex()].src" [alt]="photos[prevIndex()].caption" decoding="async" />
+  <div class="gallery-container">
+    <header class="gallery-head" appRajReveal>
+      <div class="head-ganesha">
+        <app-raj-v2-ornament kind="ganesha" [size]="40" />
+      </div>
+      <div class="head-mantra-row">
+        <span class="head-rule" aria-hidden="true"></span>
+        <span>{{ lang() === 'gu' ? '॥ શ્રી ગણેશાય નમઃ ॥' : 'MOMENTS TOGETHER' }}</span>
+        <span class="head-rule right" aria-hidden="true"></span>
+      </div>
+      <h2 class="gallery-title">
+        {{ lang() === 'gu' ? 'પ્રેમની યાદગાર ક્ષણો' : 'Cherished Memories' }}
+      </h2>
+      <p class="gallery-subtitle">
+        {{
+          lang() === 'gu'
+            ? 'આપણા જીવનના આ ખાસ પળોના સાક્ષી બનતા ફોટોગ્રાફ્સ...'
+            : 'Captured smiles and quiet promises before our wedding day...'
+        }}
+      </p>
+    </header>
+
+    <div
+      class="coverflow-wrap"
+      (touchstart)="onTouchStart($event)"
+      (touchend)="onTouchEnd($event)"
+      appRajReveal
+      [revealDelayMs]="90"
+    >
+      <button
+        type="button"
+        class="side-arrow-btn left"
+        (click)="step(-1)"
+        aria-label="Previous photo"
+      >
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
       </button>
 
-      <!-- Center Active 3D Photo -->
-      <button type="button" class="cf-card cf-center" (click)="openPhoto.emit(activeIndex())" aria-label="Zoom active photo">
-        @if (centerLoading()) {
-          <span class="cf-loading-ring" aria-hidden="true"></span>
-        }
-        <img
-          [src]="photos[activeIndex()].src"
-          [alt]="photos[activeIndex()].caption"
-          [class.is-ready]="!centerLoading()"
-          decoding="async"
-          (load)="onCenterLoad(photos[activeIndex()].src)"
-          (error)="centerLoading.set(false)"
-        />
-        <span class="cf-zoom-hint">{{ lang() === 'gu' ? 'ઝૂમ કરો' : 'View Photo' }}</span>
-      </button>
+      <div class="coverflow-stage">
+        <button type="button" class="cf-card cf-side cf-left" (click)="step(-1)" aria-label="Previous photo">
+          <img [src]="photos[prevIndex()].src" [alt]="photos[prevIndex()].caption" decoding="sync" />
+        </button>
 
-      <!-- Right 3D Preview -->
-      <button type="button" class="cf-card cf-side cf-right" (click)="step(1)" aria-label="Next photo">
-        <img [src]="photos[nextIndex()].src" [alt]="photos[nextIndex()].caption" decoding="async" />
+        <button type="button" class="cf-card cf-center" (click)="openPhoto.emit(activeIndex())" aria-label="Zoom active photo">
+          @if (centerLoading()) {
+            <span class="cf-loading-ring" aria-hidden="true"></span>
+          }
+          <img
+            [src]="photos[activeIndex()].src"
+            [alt]="photos[activeIndex()].caption"
+            [class.is-ready]="!centerLoading()"
+            decoding="sync"
+            (load)="onCenterLoad(photos[activeIndex()].src)"
+            (error)="centerLoading.set(false)"
+          />
+          <span class="cf-zoom-hint">{{ lang() === 'gu' ? 'ઝૂમ કરો' : 'View Photo' }}</span>
+        </button>
+
+        <button type="button" class="cf-card cf-side cf-right" (click)="step(1)" aria-label="Next photo">
+          <img [src]="photos[nextIndex()].src" [alt]="photos[nextIndex()].caption" decoding="sync" />
+        </button>
+      </div>
+
+      <button
+        type="button"
+        class="side-arrow-btn right"
+        (click)="step(1)"
+        aria-label="Next photo"
+      >
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
       </button>
     </div>
 
-    <p class="cf-caption" appRajReveal [revealDelayMs]="200">
-      {{ photos[activeIndex()].caption }}
-    </p>
+    <p class="cf-caption">{{ photos[activeIndex()].caption }}</p>
 
-    <div class="cf-controls" appRajReveal [revealDelayMs]="280">
-      <button type="button" class="cf-nav-btn" (click)="step(-1)" aria-label="Previous">&#8249;</button>
-      <div class="cf-dots" role="tablist" aria-label="Select photo">
+    <div class="cf-controls">
+      <button type="button" class="mobile-arrow-btn" (click)="step(-1)" aria-label="Previous photo">
+        &#8249;
+      </button>
+      <div class="cf-dots" role="tablist" aria-label="Select gallery photo">
         @for (p of photos; track p.src; let i = $index) {
-          <button type="button" class="cf-dot" [class.active]="i === activeIndex()" (click)="select(i)" [attr.aria-label]="'Photo ' + (i + 1)"></button>
+          <button
+            type="button"
+            class="cf-dot"
+            [class.active]="i === activeIndex()"
+            (click)="select(i)"
+            [attr.aria-label]="'Photo ' + (i + 1)"
+          ></button>
         }
       </div>
-      <button type="button" class="cf-nav-btn" (click)="step(1)" aria-label="Next">&#8250;</button>
+      <button type="button" class="mobile-arrow-btn" (click)="step(1)" aria-label="Next photo">
+        &#8250;
+      </button>
     </div>
 
-    <button type="button" class="cf-album-btn" (click)="openPhoto.emit(activeIndex())" appRajReveal [revealDelayMs]="360">
-      {{ lang() === 'gu' ? 'બધા ફોટા જુઓ' : 'View Full Album' }}
-    </button>
+    <div class="album-cta-row">
+      <span class="cta-flank" aria-hidden="true"></span>
+      <button type="button" class="album-btn" (click)="openPhoto.emit(activeIndex())">
+        <app-raj-v2-ornament kind="camera" [size]="16" />
+        <span>{{ lang() === 'gu' ? 'વધુ ફોટો જુઓ' : 'View Full Album' }}</span>
+        <span aria-hidden="true">&#8250;</span>
+      </button>
+      <span class="cta-flank right" aria-hidden="true"></span>
+    </div>
   </div>
 </section>

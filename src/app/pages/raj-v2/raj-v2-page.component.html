@@ -1,26 +1,52 @@
-<app-raj-v2-gate
-  [isOpen]="gateOpened()"
-  [lang]="lang()"
-  (openGate)="handleOpenGate()"
-  (toggleLang)="handleLangChange($event)"
-/>
+<div class="raj-v2-shell">
+  <app-raj-v2-navbar
+    [lang]="lang()"
+    [activeSection]="activeSection()"
+    (toggleLang)="handleLangChange($event)"
+    (selectSection)="scrollToSection($event)"
+    (openSaveDate)="showSaveDate.set(true)"
+  />
 
-<main class="darbar-experience" [class.is-locked]="!gateOpened()">
-  <app-raj-v2-courtyard [lang]="lang()" (toggleLang)="handleLangChange($event)" />
-  <app-raj-v2-scroll [lang]="lang()" />
-  <app-raj-v2-date [lang]="lang()" />
-  <app-raj-v2-events [lang]="lang()" />
-  <app-raj-v2-gallery [lang]="lang()" (openPhoto)="openLightbox($event)" />
-  <app-raj-v2-easel [lang]="lang()" (openAlbum)="openLightbox(0)" />
-</main>
+  <main class="mandap-experience">
+    <app-raj-v2-hero
+      [lang]="lang()"
+      (jumpToSection)="scrollToSection($event)"
+      (jumpToDay)="handleHeroDayJump($event)"
+      (openSaveDate)="showSaveDate.set(true)"
+    />
+    <app-raj-v2-patrika [lang]="lang()" />
+    <app-raj-v2-events
+      [lang]="lang()"
+      [(selectedDay)]="selectedDay"
+      (openSaveDate)="showSaveDate.set(true)"
+    />
+    <app-raj-v2-gallery [lang]="lang()" (openPhoto)="openLightbox($event)" />
+    <app-raj-v2-contact
+      [lang]="lang()"
+      (openAlbum)="openLightbox(0)"
+      (openSaveDate)="showSaveDate.set(true)"
+    />
+  </main>
 
-<app-raj-v2-lightbox
-  [photos]="photos"
-  [photo]="activePhoto()"
-  [currentIndex]="lightboxIndex() ?? 0"
-  [total]="photos.length"
-  [lang]="lang()"
-  theme="v1"
-  (closed)="closeLightbox()"
-  (step)="stepLightbox($event)"
-/>
+  <app-raj-v2-lightbox
+    [photos]="photos"
+    [photo]="activePhoto()"
+    [currentIndex]="lightboxIndex() ?? 0"
+    [total]="photos.length"
+    [lang]="lang()"
+    theme="v2"
+    (closed)="closeLightbox()"
+    (step)="stepLightbox($event)"
+  />
+
+  @if (showSaveDate()) {
+    <app-raj-v2-calendar-modal
+      [lang]="lang()"
+      [coupleLine]="lang() === 'gu' ? 'ચિ. રાજ સંગ ચિ. હની (મિસ્ત્રી પરિવાર)' : 'Raj & Honey (Mistry Parivar)'"
+      [venueLine]="lang() === 'gu' ? venue.addressGu : venue.addressEn"
+      [googleCalendarUrl]="googleCalendarUrl"
+      (closeModal)="showSaveDate.set(false)"
+      (downloadIcs)="downloadCalendar()"
+    />
+  }
+</div>

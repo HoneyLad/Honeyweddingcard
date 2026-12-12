@@ -1,0 +1,301 @@
+.patrika-section {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(3rem, 6vw, 4.75rem) clamp(12px, 3vw, 24px);
+  background-color: #faf3e5;
+  background-image: url('/assets/raj-v2-mandap/patrika-mandap-drape.jpg');
+  background-size: cover;
+  background-position: center;
+  text-align: center;
+}
+
+.patrika-wash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(251, 245, 234, 0.72) 0%, rgba(251, 245, 234, 0.28) 100%);
+  pointer-events: none;
+}
+
+.patrika-container {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.section-head {
+  margin-bottom: 1.5rem;
+}
+
+.head-ganesha {
+  color: #7f131b;
+  margin-bottom: 0.25rem;
+}
+
+.head-mantra-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Noto Serif Gujarati', 'Cinzel', serif;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #845418;
+  margin-bottom: 0.3rem;
+}
+
+.head-rule {
+  width: 34px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c89b3c);
+
+  &.right {
+    background: linear-gradient(90deg, #c89b3c, transparent);
+  }
+}
+
+.section-heading {
+  margin: 0;
+  font-family: 'Noto Serif Gujarati', 'Cormorant Garamond', serif;
+  font-size: clamp(1.8rem, 4vw, 2.7rem);
+  font-weight: 700;
+  color: #6f1018;
+}
+
+.chapter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 1.75rem;
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 42px;
+    padding: 0.5rem 1.15rem;
+    border-radius: 9999px;
+    border: 1.2px solid rgba(200, 155, 60, 0.72);
+    background: rgba(255, 250, 241, 0.94);
+    color: #5d2b25;
+    font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.22s ease, color 0.22s ease, transform 0.2s ease, box-shadow 0.22s ease;
+
+    &:hover {
+      transform: translateY(-1px);
+      border-color: #7f131b;
+    }
+
+    &.is-active {
+      background: linear-gradient(135deg, #86141d 0%, #5b0c12 100%);
+      color: #fffaf1;
+      border-color: #dfbd70;
+      box-shadow: 0 10px 22px rgba(91, 12, 18, 0.24);
+    }
+  }
+}
+
+.patrika-card {
+  position: relative;
+  max-width: 740px;
+  margin-inline: auto;
+  padding: clamp(2rem, 4vw, 2.85rem) clamp(1.1rem, 3.6vw, 2.6rem) clamp(1.5rem, 3vw, 2.1rem);
+  border-radius: 26px;
+  background: linear-gradient(180deg, rgba(255, 251, 243, 0.98) 0%, rgba(250, 240, 222, 0.98) 100%);
+  border: 1.5px solid #c89b3c;
+  box-shadow:
+    inset 0 0 0 6px rgba(255, 251, 243, 0.9),
+    inset 0 0 0 7px rgba(200, 155, 60, 0.38),
+    0 24px 55px rgba(80, 34, 22, 0.12);
+}
+
+.folio-arch-crown {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(240px, 68%);
+  background: #fffbf3;
+  border-radius: 9999px;
+}
+
+.folio-pane {
+  animation: folioFade 0.35s ease;
+}
+
+@keyframes folioFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.shloka-verse {
+  margin: 0 0 1rem;
+  font-family: 'Noto Serif Gujarati', 'Cormorant Garamond', serif;
+  font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+  font-weight: 700;
+  color: #7f131b;
+  line-height: 1.65;
+}
+
+.invite-message {
+  margin: 1.1rem auto;
+  max-width: 600px;
+  font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(0.92rem, 1.55vw, 1.02rem);
+  color: #41211d;
+  line-height: 1.85;
+}
+
+.nimantrak-block {
+  margin: 1rem 0 1.2rem;
+}
+
+.sub-kicker {
+  margin: 0 0 0.65rem;
+  font-family: 'Noto Serif Gujarati', 'Cinzel', serif;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #7f131b;
+}
+
+.host-name {
+  margin: 0.2rem 0;
+  font-family: 'Noto Serif Gujarati', 'Cormorant Garamond', serif;
+  font-size: clamp(1rem, 1.7vw, 1.12rem);
+  font-weight: 700;
+  color: #3a1916;
+}
+
+.address-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0.62rem 1.2rem;
+  border-radius: 9999px;
+  background: rgba(238, 223, 198, 0.7);
+  border: 1px solid rgba(184, 134, 46, 0.48);
+  color: #4f251e;
+  font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.grandparents-box {
+  display: inline-block;
+  padding: 0.65rem 1.25rem;
+  margin-bottom: 1.15rem;
+  border-radius: 14px;
+  background: rgba(246, 234, 212, 0.72);
+  border: 1px solid rgba(200, 155, 60, 0.55);
+
+  p {
+    margin: 0.15rem 0;
+    font-family: 'Noto Serif Gujarati', serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #5b0c12;
+  }
+}
+
+.pairs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 1.25rem;
+  text-align: left;
+
+  &.compact {
+    margin-bottom: 0.5rem;
+  }
+}
+
+.pair-item {
+  padding: 0.62rem 0.85rem;
+  border-radius: 12px;
+  background: rgba(255, 253, 249, 0.82);
+  border: 1px solid rgba(200, 155, 60, 0.34);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  span {
+    font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.83rem;
+    color: #3f1e1a;
+    font-weight: 500;
+    line-height: 1.45;
+  }
+}
+
+.kids-verse p {
+  margin: 0.2rem 0;
+  font-family: 'Noto Sans Gujarati', sans-serif;
+  font-size: 0.9rem;
+  color: #4c2620;
+  line-height: 1.65;
+}
+
+.kids-list {
+  margin: 0.75rem 0 1.2rem;
+  font-family: 'Noto Serif Gujarati', 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #7f131b;
+  line-height: 1.65;
+}
+
+.folio-next-wrap {
+  margin-top: 1.35rem;
+}
+
+.folio-next-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0.52rem 1.35rem;
+  border-radius: 9999px;
+  border: 1.2px solid #dfbd70;
+  background: linear-gradient(135deg, #86141d 0%, #5b0c12 100%);
+  color: #fffaf1;
+  font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(91, 12, 18, 0.24);
+  }
+}
+
+@media (max-width: 720px) {
+  .patrika-wash {
+    background: rgba(251, 245, 234, 0.78);
+  }
+
+  .pairs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chapter-tabs {
+    gap: 6px;
+
+    button {
+      padding: 0.44rem 0.82rem;
+      font-size: 0.76rem;
+    }
+  }
+
+  .address-pill {
+    border-radius: 14px;
+    font-size: 0.78rem;
+  }
+}

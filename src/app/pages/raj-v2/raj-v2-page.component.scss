@@ -1,5 +1,28 @@
-.darbar-experience {
+.raj-v2-shell {
+  --v2-gold-deep: #b88428;
+  display: block;
+  min-height: 100dvh;
+  background-color: #fbf5ea;
+  color: #3f1c18;
+  overflow-x: clip;
+}
+
+.mandap-experience {
   display: block;
   width: 100%;
   overflow-x: clip;
+
+  ::ng-deep section[id^='v2-'],
+  ::ng-deep footer[id^='v2-'] {
+    scroll-margin-top: 74px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .mandap-experience {
+    ::ng-deep section[id^='v2-'],
+    ::ng-deep footer[id^='v2-'] {
+      scroll-margin-top: 62px;
+    }
+  }
 }

@@ -1,0 +1,69 @@
+<header class="v2-topbar" role="banner">
+  <div class="topbar-inner">
+    <button
+      type="button"
+      class="brand-mark"
+      (click)="selectSection.emit('home')"
+      [attr.aria-label]="lang() === 'gu' ? 'શુભ લગ્ન હોમ' : 'Shubh Lagna Home'"
+    >
+      <span class="brand-lotus">
+        <app-raj-v2-ornament kind="lotus" [size]="28" />
+      </span>
+      <span class="brand-sep" aria-hidden="true"></span>
+      <span class="brand-title">{{ lang() === 'gu' ? 'શુભ લગ્ન' : 'Shubh Lagna' }}</span>
+    </button>
+
+    <nav class="desktop-nav" aria-label="Section navigation">
+      @for (item of navItems; track item.id) {
+        <button
+          type="button"
+          class="nav-pill"
+          [class.is-active]="activeSection() === item.id"
+          (click)="selectSection.emit(item.id)"
+        >
+          <app-raj-v2-ornament [kind]="item.icon" [size]="15" />
+          <span>{{ lang() === 'gu' ? item.labelGu : item.labelEn }}</span>
+        </button>
+      }
+    </nav>
+
+    <div class="topbar-actions">
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button
+          type="button"
+          [class.active]="lang() === 'gu'"
+          (click)="toggleLang.emit('gu')"
+        >
+          ગુજરાતી
+        </button>
+        <button
+          type="button"
+          [class.active]="lang() === 'en'"
+          (click)="toggleLang.emit('en')"
+        >
+          EN
+        </button>
+      </div>
+
+      <button type="button" class="save-date-btn" (click)="openSaveDate.emit()">
+        <app-raj-v2-ornament kind="calendar" [size]="15" />
+        <span>{{ lang() === 'gu' ? 'તારીખ સાચવો' : 'Save Date' }}</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Fixed Thumb-Friendly Mobile Navigation Dock (< 960px) -->
+<nav class="mobile-bottom-dock" aria-label="Mobile section navigation">
+  @for (item of navItems; track item.id) {
+    <button
+      type="button"
+      class="dock-item"
+      [class.is-active]="activeSection() === item.id"
+      (click)="selectSection.emit(item.id)"
+    >
+      <app-raj-v2-ornament [kind]="item.icon" [size]="17" />
+      <span>{{ lang() === 'gu' ? item.shortGu : item.labelEn }}</span>
+    </button>
+  }
+</nav>
