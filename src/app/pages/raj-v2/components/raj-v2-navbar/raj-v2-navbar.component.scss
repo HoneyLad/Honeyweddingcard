@@ -2,21 +2,21 @@
   position: sticky;
   top: 0;
   z-index: 940;
-  background: rgba(251, 245, 234, 0.92);
-  backdrop-filter: blur(12px);
+  background: rgba(251, 245, 234, 0.94);
+  backdrop-filter: blur(14px);
   border-bottom: 1px solid rgba(200, 155, 60, 0.28);
   box-shadow: 0 4px 20px rgba(72, 26, 20, 0.05);
 }
 
 .topbar-inner {
-  max-width: 1240px;
+  max-width: 1200px;
   height: 64px;
   margin-inline: auto;
-  padding-inline: clamp(12px, 2.6vw, 28px);
+  padding-inline: clamp(14px, 3vw, 32px);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 14px;
 }
 
 .brand-mark {
@@ -42,7 +42,7 @@
 
 .brand-title {
   font-family: 'Noto Serif Gujarati', 'Cinzel', serif;
-  font-size: 1.05rem;
+  font-size: 1.08rem;
   font-weight: 700;
   color: #6f1018;
   letter-spacing: 0.02em;
@@ -52,63 +52,67 @@
 .desktop-nav {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
 }
 
 .nav-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 0.44rem 0.85rem;
+  gap: 7px;
+  padding: 0.46rem 1.05rem;
   border-radius: 9999px;
   border: 1px solid transparent;
   background: transparent;
   color: #542824;
   font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.82rem;
+  font-size: 0.86rem;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
-  transition:
-    background-color 0.25s ease,
-    color 0.25s ease,
-    box-shadow 0.25s ease;
+  transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
 
   &:hover {
     color: #7f131b;
-    background: rgba(200, 155, 60, 0.12);
+    background: rgba(200, 155, 60, 0.14);
   }
 
   &.is-active {
     background: linear-gradient(135deg, #86141d 0%, #5c0c12 100%);
     color: #fffaf1;
-    border-color: rgba(200, 155, 60, 0.45);
+    border-color: rgba(223, 189, 112, 0.55);
     box-shadow: 0 6px 16px rgba(92, 12, 18, 0.22);
   }
+}
+
+.nav-diamond {
+  width: 6px;
+  height: 6px;
+  background: #e9c779;
+  transform: rotate(45deg);
+  flex-shrink: 0;
 }
 
 .topbar-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
   flex-shrink: 0;
 }
 
 .lang-switch {
   display: inline-flex;
-  padding: 2px;
+  padding: 3px;
   border-radius: 9999px;
-  border: 1px solid rgba(184, 134, 46, 0.55);
-  background: #fff9ee;
+  border: 1px solid rgba(184, 134, 46, 0.58);
+  background: #fffaf1;
 
   button {
     border: none;
     background: transparent;
     color: #6b382f;
-    padding: 0.28rem 0.62rem;
+    padding: 0.3rem 0.72rem;
     border-radius: 9999px;
     font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
-    font-size: 0.72rem;
+    font-size: 0.74rem;
     font-weight: 700;
     cursor: pointer;
     transition: background-color 0.2s ease, color 0.2s ease;
@@ -117,30 +121,6 @@
       background: #7f131b;
       color: #fffaf1;
     }
-  }
-}
-
-.save-date-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0.42rem 0.92rem;
-  border-radius: 9999px;
-  border: 1px solid #c5973b;
-  background: #fffaf1;
-  color: #6f1018;
-  font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.78rem;
-  font-weight: 700;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
-
-  &:hover {
-    transform: translateY(-1px);
-    background: #7f131b;
-    color: #fffaf1;
-    border-color: #7f131b;
   }
 }
 
@@ -158,17 +138,12 @@
   }
 
   .brand-title {
-    font-size: 0.96rem;
-  }
-
-  .save-date-btn {
-    padding: 0.34rem 0.72rem;
-    font-size: 0.72rem;
+    font-size: 0.98rem;
   }
 
   .lang-switch button {
-    padding: 0.24rem 0.52rem;
-    font-size: 0.68rem;
+    padding: 0.26rem 0.58rem;
+    font-size: 0.7rem;
   }
 
   .mobile-bottom-dock {
@@ -181,9 +156,9 @@
     margin-inline: auto;
     padding: 5px 6px;
     border-radius: 20px;
-    background: rgba(255, 250, 241, 0.94);
+    background: rgba(255, 250, 241, 0.95);
     backdrop-filter: blur(14px);
-    border: 1px solid rgba(200, 155, 60, 0.45);
+    border: 1px solid rgba(200, 155, 60, 0.48);
     box-shadow: 0 12px 32px rgba(64, 18, 18, 0.16);
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -191,7 +166,7 @@
   }
 
   .dock-item {
-    min-height: 46px;
+    min-height: 48px;
     padding: 4px 2px;
     border: none;
     border-radius: 14px;
@@ -201,7 +176,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2px;
+    gap: 3px;
     font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
     font-size: 0.62rem;
     font-weight: 600;
@@ -222,14 +197,6 @@
   }
 
   .brand-title {
-    font-size: 0.88rem;
-  }
-
-  .save-date-btn span {
-    display: none;
-  }
-
-  .save-date-btn {
-    padding: 0.36rem 0.56rem;
+    font-size: 0.92rem;
   }
 }

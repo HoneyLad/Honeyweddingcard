@@ -1,5 +1,5 @@
 <footer id="v2-contact" class="contact-footer">
-  <div class="venue-card" appRajReveal>
+  <div class="venue-card v2-royal-card" appRajReveal>
     <div class="venue-lotus">
       <app-raj-v2-ornament kind="lotus" [size]="30" />
     </div>
@@ -18,20 +18,14 @@
     <p class="venue-address">{{ lang() === 'gu' ? venue.addressGu : venue.addressEn }}</p>
 
     <div class="venue-actions">
-      <button type="button" class="action-pill primary" (click)="openAlbum.emit()">
-        <app-raj-v2-ornament kind="camera" [size]="15" />
+      <button type="button" class="v2-crimson-btn" (click)="openAlbum.emit()">
         <span>{{ lang() === 'gu' ? 'ફોટો આલ્બમ' : 'Photo Album' }}</span>
       </button>
 
-      <a class="action-pill" [href]="venue.mapsUrl" target="_blank" rel="noopener noreferrer">
+      <a class="map-outline-pill" [href]="venue.mapsUrl" target="_blank" rel="noopener noreferrer">
         <app-raj-v2-ornament kind="pin" [size]="15" />
         <span>{{ lang() === 'gu' ? 'ગૂગલ મેપ્સ' : 'Google Maps' }}</span>
       </a>
-
-      <button type="button" class="action-pill" (click)="openSaveDate.emit()">
-        <app-raj-v2-ornament kind="calendar" [size]="15" />
-        <span>{{ lang() === 'gu' ? 'તારીખ સાચવો' : 'Save Date' }}</span>
-      </button>
     </div>
 
     <app-raj-v2-ornament kind="divider" />

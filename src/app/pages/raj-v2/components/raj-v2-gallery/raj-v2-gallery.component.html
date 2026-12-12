@@ -3,18 +3,18 @@
 
   <div class="gallery-container">
     <header class="gallery-head" appRajReveal>
-      <div class="head-ganesha">
+      <div class="v2-head-ganesha">
         <app-raj-v2-ornament kind="ganesha" [size]="40" />
       </div>
-      <div class="head-mantra-row">
-        <span class="head-rule" aria-hidden="true"></span>
+      <div class="v2-head-mantra">
+        <span class="v2-head-rule" aria-hidden="true"></span>
         <span>{{ lang() === 'gu' ? '॥ શ્રી ગણેશાય નમઃ ॥' : 'MOMENTS TOGETHER' }}</span>
-        <span class="head-rule right" aria-hidden="true"></span>
+        <span class="v2-head-rule right" aria-hidden="true"></span>
       </div>
-      <h2 class="gallery-title">
+      <h2 class="v2-section-title">
         {{ lang() === 'gu' ? 'પ્રેમની યાદગાર ક્ષણો' : 'Cherished Memories' }}
       </h2>
-      <p class="gallery-subtitle">
+      <p class="v2-section-sub">
         {{
           lang() === 'gu'
             ? 'આપણા જીવનના આ ખાસ પળોના સાક્ષી બનતા ફોટોગ્રાફ્સ...'
@@ -32,7 +32,7 @@
     >
       <button
         type="button"
-        class="side-arrow-btn left"
+        class="side-arrow-btn"
         (click)="step(-1)"
         aria-label="Previous photo"
       >
@@ -68,7 +68,7 @@
 
       <button
         type="button"
-        class="side-arrow-btn right"
+        class="side-arrow-btn"
         (click)="step(1)"
         aria-label="Next photo"
       >
@@ -101,13 +101,12 @@
     </div>
 
     <div class="album-cta-row">
-      <span class="cta-flank" aria-hidden="true"></span>
-      <button type="button" class="album-btn" (click)="openPhoto.emit(activeIndex())">
-        <app-raj-v2-ornament kind="camera" [size]="16" />
+      <span class="v2-head-rule" aria-hidden="true"></span>
+      <button type="button" class="v2-crimson-btn" (click)="openPhoto.emit(activeIndex())">
         <span>{{ lang() === 'gu' ? 'વધુ ફોટો જુઓ' : 'View Full Album' }}</span>
         <span aria-hidden="true">&#8250;</span>
       </button>
-      <span class="cta-flank right" aria-hidden="true"></span>
+      <span class="v2-head-rule right" aria-hidden="true"></span>
     </div>
   </div>
 </section>

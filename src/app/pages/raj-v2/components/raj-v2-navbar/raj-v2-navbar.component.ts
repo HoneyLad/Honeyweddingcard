@@ -25,7 +25,6 @@ export class RajV2NavbarComponent {
 
   readonly toggleLang = output<InviteLang>();
   readonly selectSection = output<RajV2SectionId>();
-  readonly openSaveDate = output<void>();
 
   protected readonly navItems: readonly RajV2NavItem[] = [
     { id: 'home', icon: 'home', labelGu: 'Home', shortGu: 'હોમ', labelEn: 'Home' },
@@ -34,10 +33,10 @@ export class RajV2NavbarComponent {
       icon: 'scroll',
       labelGu: 'શુભ વિવાહ નિમંત્રણ',
       shortGu: 'નિમંત્રણ',
-      labelEn: 'Invite',
+      labelEn: 'Invitation',
     },
-    { id: 'prasango', icon: 'calendar', labelGu: 'શુભ પ્રસંગો', shortGu: 'પ્રસંગો', labelEn: 'Events' },
+    { id: 'prasango', icon: 'calendar', labelGu: 'શુભ પ્રસંગો', shortGu: 'પ્રસંગો', labelEn: 'Ceremonies' },
     { id: 'gallery', icon: 'camera', labelGu: 'ફોટો ગેલેરી', shortGu: 'ગેલેરી', labelEn: 'Gallery' },
-    { id: 'contact', icon: 'phone', labelGu: 'સંપર્ક કરો', shortGu: 'સંપર્ક', labelEn: 'Venue' },
+    { id: 'contact', icon: 'phone', labelGu: 'સંપર્ક કરો', shortGu: 'સંપર્ક', labelEn: 'Contact' },
   ];
 }

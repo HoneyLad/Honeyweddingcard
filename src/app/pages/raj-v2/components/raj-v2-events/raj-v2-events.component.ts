@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, computed, input, model, output, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, input, model, signal } from '@angular/core';
 import { InviteLang, RAJ_KANKOTRI_DATA, RajCeremony } from '../../../../data/raj-kankotri.data';
 import { computeRajCountdown, formatDigitDisplay } from '../../../raj-shared/raj-invite.utils';
 import { RajRevealDirective } from '../../../raj-shared/raj-reveal.directive';
@@ -38,10 +38,8 @@ const CEREMONY_NOTES_EN: Record<string, string> = {
 export class RajV2EventsComponent implements OnInit, OnDestroy {
   readonly lang = input.required<InviteLang>();
   readonly selectedDay = model<0 | 1 | 2 | 3>(0);
-  readonly openSaveDate = output<void>();
 
   protected readonly allCeremonies = RAJ_KANKOTRI_DATA.ceremonies;
-  protected readonly weddingDate = RAJ_KANKOTRI_DATA.weddingDate;
   protected readonly nowTick = signal(Date.now());
 
   protected readonly countdown = computed(() => {

@@ -13,6 +13,7 @@
       <span class="brand-title">{{ lang() === 'gu' ? 'શુભ લગ્ન' : 'Shubh Lagna' }}</span>
     </button>
 
+    <!-- Desktop Text-First Navigation + Gold Diamond Indicator -->
     <nav class="desktop-nav" aria-label="Section navigation">
       @for (item of navItems; track item.id) {
         <button
@@ -21,7 +22,9 @@
           [class.is-active]="activeSection() === item.id"
           (click)="selectSection.emit(item.id)"
         >
-          <app-raj-v2-ornament [kind]="item.icon" [size]="15" />
+          @if (activeSection() === item.id) {
+            <span class="nav-diamond" aria-hidden="true"></span>
+          }
           <span>{{ lang() === 'gu' ? item.labelGu : item.labelEn }}</span>
         </button>
       }
@@ -44,16 +47,11 @@
           EN
         </button>
       </div>
-
-      <button type="button" class="save-date-btn" (click)="openSaveDate.emit()">
-        <app-raj-v2-ornament kind="calendar" [size]="15" />
-        <span>{{ lang() === 'gu' ? 'તારીખ સાચવો' : 'Save Date' }}</span>
-      </button>
     </div>
   </div>
 </header>
 
-<!-- Fixed Thumb-Friendly Mobile Navigation Dock (< 960px) -->
+<!-- Fixed Thumb-Friendly Mobile Bottom Navigation Dock (<= 1024px) -->
 <nav class="mobile-bottom-dock" aria-label="Mobile section navigation">
   @for (item of navItems; track item.id) {
     <button
@@ -62,7 +60,7 @@
       [class.is-active]="activeSection() === item.id"
       (click)="selectSection.emit(item.id)"
     >
-      <app-raj-v2-ornament [kind]="item.icon" [size]="17" />
+      <app-raj-v2-ornament [kind]="item.icon" [size]="20" />
       <span>{{ lang() === 'gu' ? item.shortGu : item.labelEn }}</span>
     </button>
   }

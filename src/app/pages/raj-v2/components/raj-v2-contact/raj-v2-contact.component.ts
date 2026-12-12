@@ -13,7 +13,6 @@ import { RajV2OrnamentsComponent } from '../raj-v2-ornaments/raj-v2-ornaments.co
 export class RajV2ContactComponent {
   readonly lang = input.required<InviteLang>();
   readonly openAlbum = output<void>();
-  readonly openSaveDate = output<void>();
 
   protected readonly venue = RAJ_KANKOTRI_DATA.venue;
   protected readonly couple = RAJ_KANKOTRI_DATA.couple;
