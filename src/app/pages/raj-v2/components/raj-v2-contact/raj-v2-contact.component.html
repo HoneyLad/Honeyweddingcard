@@ -1,0 +1,52 @@
+<footer id="v2-contact" class="contact-footer">
+  <div class="venue-card" appRajReveal>
+    <div class="venue-lotus">
+      <app-raj-v2-ornament kind="lotus" [size]="30" />
+    </div>
+
+    <p class="venue-kicker">{{ lang() === 'gu' ? venue.titleGu : venue.titleEn }}</p>
+    <h2 class="venue-headline">
+      {{ lang() === 'gu' ? venue.easelHeadlineGu : venue.easelHeadlineEn }}
+    </h2>
+
+    <p class="venue-couple">
+      <span>{{ lang() === 'gu' ? couple.groomGu : couple.groomEn }}</span>
+      <span class="couple-sang">{{ lang() === 'gu' ? couple.sangGu : '&' }}</span>
+      <span>{{ lang() === 'gu' ? couple.brideGu : couple.brideEn }}</span>
+    </p>
+
+    <p class="venue-address">{{ lang() === 'gu' ? venue.addressGu : venue.addressEn }}</p>
+
+    <div class="venue-actions">
+      <button type="button" class="action-pill primary" (click)="openAlbum.emit()">
+        <app-raj-v2-ornament kind="camera" [size]="15" />
+        <span>{{ lang() === 'gu' ? 'ફોટો આલ્બમ' : 'Photo Album' }}</span>
+      </button>
+
+      <a class="action-pill" [href]="venue.mapsUrl" target="_blank" rel="noopener noreferrer">
+        <app-raj-v2-ornament kind="pin" [size]="15" />
+        <span>{{ lang() === 'gu' ? 'ગૂગલ મેપ્સ' : 'Google Maps' }}</span>
+      </a>
+
+      <button type="button" class="action-pill" (click)="openSaveDate.emit()">
+        <app-raj-v2-ornament kind="calendar" [size]="15" />
+        <span>{{ lang() === 'gu' ? 'તારીખ સાચવો' : 'Save Date' }}</span>
+      </button>
+    </div>
+
+    <app-raj-v2-ornament kind="divider" />
+
+    <div class="phone-pills">
+      @for (phone of venue.phones; track phone.tel) {
+        <a class="phone-chip" [href]="'tel:' + phone.tel">
+          <app-raj-v2-ornament kind="phone" [size]="14" />
+          <span>{{ lang() === 'gu' ? phone.gu : phone.display }}</span>
+        </a>
+      }
+    </div>
+  </div>
+
+  <div class="bottom-strip">
+    {{ lang() === 'gu' ? 'રાજ અને હની · ૨૨ ફેબ્રુઆરી ૨૦૨૭ · સુરત' : 'Raj & Honey · 22 February 2027 · Surat' }}
+  </div>
+</footer>

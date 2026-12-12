@@ -1,51 +1,115 @@
-<section class="events-3d-section">
-  <div class="events-wrap">
-    <div class="events-head" appRajReveal>
-      <p class="events-kicker">{{ lang() === 'gu' ? 'સંવત ૨૦૮૩ની...' : 'WEDDING ITINERARY' }}</p>
-      <h2 class="events-title">{{ lang() === 'gu' ? '“સોનેરી અવસરોની રૂપેરી ઝલક”' : 'Royal Celebrations' }}</h2>
+<section id="v2-prasango" class="events-section">
+  <div class="events-wash" aria-hidden="true"></div>
+
+  <div class="events-container">
+    <header class="events-head" appRajReveal>
+      <div class="head-ganesha">
+        <app-raj-v2-ornament kind="ganesha" [size]="40" />
+      </div>
+      <div class="head-mantra-row">
+        <span class="head-rule" aria-hidden="true"></span>
+        <span>{{ lang() === 'gu' ? '॥ શ્રી ગણેશાય નમઃ ॥' : 'SHUBH PRASANG' }}</span>
+        <span class="head-rule right" aria-hidden="true"></span>
+      </div>
+      <h2 class="events-title">{{ lang() === 'gu' ? 'શુભ પ્રસંગો' : 'Royal Celebrations' }}</h2>
+      <p class="events-subtitle">
+        {{
+          lang() === 'gu'
+            ? 'આપના શુભ પ્રસંગોની પાવન ઉજવણીના પળો...'
+            : 'Sacred moments crafted with tradition, music, and family warmth...'
+        }}
+      </p>
+    </header>
+
+    <!-- Live Countdown Ribbon -->
+    <div class="countdown-ribbon" appRajReveal [revealDelayMs]="70">
+      <div class="cd-box">
+        <strong>{{ countdown().days }}</strong>
+        <span>{{ lang() === 'gu' ? 'દિવસ' : 'Days' }}</span>
+      </div>
+      <span class="cd-sep" aria-hidden="true">:</span>
+      <div class="cd-box">
+        <strong>{{ countdown().hours }}</strong>
+        <span>{{ lang() === 'gu' ? 'કલાક' : 'Hours' }}</span>
+      </div>
+      <span class="cd-sep" aria-hidden="true">:</span>
+      <div class="cd-box">
+        <strong>{{ countdown().minutes }}</strong>
+        <span>{{ lang() === 'gu' ? 'મિનિટ' : 'Mins' }}</span>
+      </div>
+      <span class="cd-sep" aria-hidden="true">:</span>
+      <div class="cd-box">
+        <strong>{{ countdown().seconds }}</strong>
+        <span>{{ lang() === 'gu' ? 'સેકન્ડ' : 'Secs' }}</span>
+      </div>
     </div>
 
-    <!-- Step-by-Step Day Filter Tabs -->
-    <div class="day-filter-bar" role="tablist" aria-label="Filter ceremonies by day" appRajReveal [revealDelayMs]="120">
-      <button type="button" [class.active]="selectedDay() === 0" (click)="setDay(0)">
-        {{ lang() === 'gu' ? 'બધા પ્રસંગો' : 'All Events' }}
+    <!-- Day Filters -->
+    <div class="day-filters" role="tablist" aria-label="Filter ceremonies by day" appRajReveal [revealDelayMs]="110">
+      <button type="button" [class.active]="selectedDay() === 0" (click)="selectedDay.set(0)">
+        {{ lang() === 'gu' ? 'બધા પ્રસંગો' : 'All Ceremonies' }}
       </button>
-      <button type="button" [class.active]="selectedDay() === 1" (click)="setDay(1)">
+      <button type="button" [class.active]="selectedDay() === 1" (click)="selectedDay.set(1)">
         {{ lang() === 'gu' ? '૨૦ ફેબ્રુ · મંડપ' : '20 Feb' }}
       </button>
-      <button type="button" [class.active]="selectedDay() === 2" (click)="setDay(2)">
+      <button type="button" [class.active]="selectedDay() === 2" (click)="selectedDay.set(2)">
         {{ lang() === 'gu' ? '૨૧ ફેબ્રુ · ગરબા' : '21 Feb' }}
       </button>
-      <button type="button" [class.active]="selectedDay() === 3" (click)="setDay(3)">
+      <button type="button" [class.active]="selectedDay() === 3" (click)="selectedDay.set(3)">
         {{ lang() === 'gu' ? '૨૨ ફેબ્રુ · વરયાત્રા' : '22 Feb · Baraat' }}
       </button>
     </div>
 
-    <div class="cards-3d-grid">
-      @for (event of visibleEvents(); track event.id; let i = $index) {
-        <article class="event-3d-card" appRajReveal [revealDelayMs]="i * 90">
-          <div class="event-art-box">
-            <img [src]="event.imageSrc" [alt]="lang() === 'gu' ? event.titleGu : event.titleEn" loading="lazy" />
+    <!-- Cusped Arch Ceremony Cards -->
+    <div class="ceremonies-flex">
+      @for (c of filteredCeremonies(); track c.id; let idx = $index) {
+        <article class="ceremony-arch-card" appRajReveal [revealDelayMs]="idx * 70">
+          <div class="arch-photo-shell">
+            <img
+              [src]="imageFor(c)"
+              [alt]="lang() === 'gu' ? c.titleGu : c.titleEn"
+              loading="lazy"
+            />
           </div>
 
-          <div class="event-body">
-            <span class="event-time-pill">{{ lang() === 'gu' ? event.timeGu : event.timeEn }}</span>
-            <h3>{{ lang() === 'gu' ? event.titleGu : event.titleEn }}</h3>
-            <p class="event-sub">{{ lang() === 'gu' ? event.titleEn : event.titleGu }}</p>
-            <p class="event-date">{{ lang() === 'gu' ? event.dateGu : event.dateEn }}</p>
-            <p class="event-venue">{{ lang() === 'gu' ? event.venueGu : event.venueEn }}</p>
+          <div class="ribbon-title-wrap">
+            <h3 class="ceremony-ribbon-title">
+              {{ lang() === 'gu' ? c.titleGu : c.titleEn }}
+            </h3>
+          </div>
 
-            <div class="event-footer">
-              <span class="event-host">
-                {{ lang() === 'gu' ? event.hostsGu[0] : event.hostsEn[0] }}
-              </span>
-              <a [href]="event.mapsUrl" target="_blank" rel="noopener noreferrer" class="map-btn" [attr.aria-label]="'Open map for ' + event.titleEn">
-                {{ lang() === 'gu' ? 'નકશો જુઓ' : 'View Map' }}
-              </a>
-            </div>
+          <div class="ceremony-meta-rows">
+            <p class="meta-row">
+              <app-raj-v2-ornament kind="calendar" [size]="15" />
+              <span>{{ lang() === 'gu' ? c.dateGu : c.dateEn }}</span>
+            </p>
+            <p class="meta-row">
+              <app-raj-v2-ornament kind="clock" [size]="15" />
+              <span>{{ lang() === 'gu' ? c.timeGu : c.timeEn }}</span>
+            </p>
+          </div>
+
+          <app-raj-v2-ornament kind="divider" />
+
+          <p class="ceremony-note">{{ noteFor(c) }}</p>
+
+          <div class="ceremony-card-foot">
+            <span class="host-tag">
+              {{ lang() === 'gu' ? c.hostsGu[0] : c.hostsEn[0] }}
+            </span>
+            <a class="card-map-link" [href]="c.mapsUrl" target="_blank" rel="noopener noreferrer">
+              <app-raj-v2-ornament kind="pin" [size]="14" />
+              <span>{{ lang() === 'gu' ? 'નકશો જુઓ' : 'View Map' }}</span>
+            </a>
           </div>
         </article>
       }
+    </div>
+
+    <div class="events-bottom-cta" appRajReveal [revealDelayMs]="180">
+      <button type="button" class="witness-btn" (click)="openSaveDate.emit()">
+        {{ lang() === 'gu' ? 'આવો અને આ શુભ પ્રસંગના સાક્ષી બનો' : 'Save the Wedding Date & Bless Us' }}
+      </button>
     </div>
   </div>
 </section>

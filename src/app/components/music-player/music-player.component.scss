@@ -63,6 +63,16 @@
     color: #f7df9c;
     box-shadow: 0 8px 24px rgba(10, 7, 5, 0.38);
   }
+
+  &.raj-v2-theme {
+    top: auto;
+    bottom: 20px;
+    right: 18px;
+    background-color: rgba(255, 250, 241, 0.96);
+    border-color: #c89b3c;
+    color: #7f131b;
+    box-shadow: 0 10px 26px rgba(92, 22, 27, 0.16);
+  }
 }
 
 .sound-bars {
@@ -118,5 +128,16 @@
       width: 40px;
       height: 40px;
     }
+  }
+}
+
+@media (max-width: 1024px) {
+  .music-fab.royal-theme.raj-v2-theme,
+  .music-fab.raj-v2-theme {
+    top: auto;
+    bottom: 84px;
+    right: 14px;
+    width: 40px;
+    height: 40px;
   }
 }

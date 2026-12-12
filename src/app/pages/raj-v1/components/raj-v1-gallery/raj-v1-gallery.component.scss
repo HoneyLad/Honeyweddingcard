@@ -61,6 +61,36 @@
   width: clamp(230px, 44vw, 340px);
   aspect-ratio: 4 / 4.4;
   box-shadow: 0 26px 60px rgba(0, 0, 0, 0.7);
+
+  img {
+    opacity: 0;
+    transition: none;
+
+    &.is-ready {
+      opacity: 1;
+      transition: opacity 0.14s ease;
+    }
+  }
+}
+
+.cf-loading-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  border-radius: 50%;
+  border: 2px solid rgba(216, 166, 72, 0.25);
+  border-top-color: #d8a648;
+  animation: cfSpin 0.75s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes cfSpin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .cf-side {

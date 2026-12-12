@@ -14,7 +14,8 @@
   <app-raj-v1-easel [lang]="lang()" (openAlbum)="openLightbox(0)" />
 </main>
 
-<app-raj-lightbox
+<app-raj-v1-lightbox
+  [photos]="photos"
   [photo]="activePhoto()"
   [currentIndex]="lightboxIndex() ?? 0"
   [total]="photos.length"

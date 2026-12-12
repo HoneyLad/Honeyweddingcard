@@ -48,7 +48,7 @@ import { isImageDecoded, markImageDecoded, warmGalleryImages } from '../../raj-v
               [alt]="lang() === 'gu' ? item.captionGu : item.captionEn"
               class="lb-img"
               [class.is-ready]="!isLoading()"
-              decoding="async"
+              decoding="sync"
               fetchpriority="high"
               (load)="onImageLoaded(item.src)"
               (error)="onImageError(item.src)"
@@ -107,7 +107,7 @@ import { isImageDecoded, markImageDecoded, warmGalleryImages } from '../../raj-v
       }
 
       .lb-backdrop.theme-v2 {
-        background: rgba(12, 23, 39, 0.92);
+        background: rgba(44, 14, 17, 0.86);
       }
 
       @keyframes lbFade {
