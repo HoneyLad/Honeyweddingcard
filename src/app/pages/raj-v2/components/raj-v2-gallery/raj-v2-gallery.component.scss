@@ -1,0 +1,200 @@
+.coverflow-section {
+  background: radial-gradient(circle at 50% 0%, #2a1c14 0%, #150e0a 90%);
+  padding: clamp(3rem, 6vw, 4.75rem) 16px;
+  text-align: center;
+  color: #f9e6be;
+  overflow: hidden;
+}
+
+.coverflow-inner {
+  max-width: 980px;
+  margin-inline: auto;
+}
+
+.cf-kicker {
+  margin: 0 0 0.35rem;
+  font-family: 'Noto Sans Gujarati', 'Cinzel', serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #e4b65c;
+}
+
+.cf-title {
+  margin: 0 0 2rem;
+  font-family: 'Noto Serif Gujarati', 'Cinzel', serif;
+  font-size: clamp(1.75rem, 3.8vw, 2.55rem);
+  color: #fff6df;
+}
+
+.coverflow-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  perspective: 1100px;
+  padding-block: 0.5rem;
+}
+
+.cf-card {
+  position: relative;
+  border: 2px solid #d8a648;
+  border-radius: 16px;
+  padding: 6px;
+  background-color: #241812;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    display: block;
+    border-radius: 10px;
+  }
+}
+
+.cf-center {
+  z-index: 3;
+  width: clamp(230px, 44vw, 340px);
+  aspect-ratio: 4 / 4.4;
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.7);
+
+  img {
+    opacity: 0;
+    transition: none;
+
+    &.is-ready {
+      opacity: 1;
+      transition: opacity 0.14s ease;
+    }
+  }
+}
+
+.cf-loading-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  border-radius: 50%;
+  border: 2px solid rgba(216, 166, 72, 0.25);
+  border-top-color: #d8a648;
+  animation: cfSpin 0.75s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes cfSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cf-side {
+  z-index: 1;
+  width: clamp(150px, 27vw, 240px);
+  aspect-ratio: 4 / 4.2;
+  opacity: 0.92;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+.cf-left {
+  margin-right: -30px;
+  transform: rotateY(10deg) scale(0.92);
+}
+
+.cf-right {
+  margin-left: -30px;
+  transform: rotateY(-10deg) scale(0.92);
+}
+
+.cf-zoom-hint {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.24rem 0.85rem;
+  border-radius: 9999px;
+  background-color: rgba(20, 13, 9, 0.72);
+  border: 1px solid rgba(216, 166, 72, 0.65);
+  backdrop-filter: blur(4px);
+  color: #f6e1ad;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.cf-caption {
+  margin: 1.25rem 0 0.85rem;
+  font-family: 'Cormorant Garamond', 'Noto Serif Gujarati', serif;
+  font-style: italic;
+  font-size: 1.12rem;
+  color: #f6dcb0;
+}
+
+.cf-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.cf-nav-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #d8a648;
+  background-color: #241812;
+  color: #fde3a4;
+  cursor: pointer;
+}
+
+.cf-dots {
+  display: inline-flex;
+  gap: 0.4rem;
+}
+
+.cf-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border-radius: 50%;
+  border: none;
+  background-color: rgba(246, 220, 176, 0.32);
+  cursor: pointer;
+
+  &.active {
+    width: 22px;
+    border-radius: 9999px;
+    background-color: #d8a648;
+  }
+}
+
+.cf-album-btn {
+  display: block;
+  margin: 1.25rem auto 0;
+  padding: 0.58rem 1.45rem;
+  border-radius: 9999px;
+  border: 1.5px solid #d8a648;
+  background: linear-gradient(135deg, #7a1c24 0%, #4d0f15 100%);
+  color: #fcf7eb;
+  font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 560px) {
+  .cf-left {
+    margin-right: -46px;
+  }
+  .cf-right {
+    margin-left: -46px;
+  }
+}

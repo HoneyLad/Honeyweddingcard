@@ -1,0 +1,106 @@
+.date-3d-section {
+  background: radial-gradient(circle at 50% 0%, #2b1d15 0%, #160f0b 85%);
+  padding: clamp(3rem, 6vw, 4.75rem) 16px;
+  text-align: center;
+  color: #f9e6be;
+}
+
+.date-stage-inner {
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+.date-kicker {
+  margin: 0 0 1.25rem;
+  font-family: 'Noto Serif Gujarati', 'Cinzel', serif;
+  font-size: clamp(1.45rem, 3vw, 2.15rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #e4b65c;
+}
+
+.monolith-row {
+  display: flex;
+  justify-content: center;
+  gap: clamp(0.65rem, 2vw, 1.35rem);
+  perspective: 900px;
+}
+
+.monolith-card {
+  min-width: clamp(86px, 18vw, 136px);
+  padding: 1rem 0.9rem;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #7a1c24 0%, #4a0e14 100%);
+  border: 1.5px solid #d8a648;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 226, 160, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  transform: rotateX(8deg);
+  transition: transform 0.35s ease;
+
+  &:hover {
+    transform: rotateX(0deg) translateY(-4px);
+  }
+}
+
+.monolith-wide {
+  min-width: clamp(128px, 28vw, 198px);
+}
+
+.mono-label {
+  font-family: 'Cinzel', 'Noto Sans Gujarati', serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: #f4d48a;
+}
+
+.mono-val {
+  font-family: 'Cinzel', 'Noto Serif Gujarati', serif;
+  font-size: clamp(1.45rem, 3.2vw, 2.25rem);
+  font-weight: 700;
+  color: #fff6df;
+}
+
+.mono-month {
+  font-size: clamp(1.2rem, 2.6vw, 1.8rem);
+}
+
+.samvat-line {
+  margin: 1.5rem 0 1.25rem;
+  font-family: 'Noto Serif Gujarati', 'Cormorant Garamond', serif;
+  font-size: clamp(0.96rem, 1.7vw, 1.16rem);
+  color: #f3dfb8;
+}
+
+.countdown-3d-grid {
+  display: inline-grid;
+  grid-template-columns: repeat(4, minmax(62px, 86px));
+  gap: 0.65rem;
+}
+
+.cd-tile {
+  padding: 0.7rem 0.45rem;
+  border-radius: 12px;
+  background-color: rgba(252, 248, 238, 0.08);
+  border: 1px solid rgba(216, 166, 72, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cd-val {
+  font-family: 'Cinzel', 'Noto Sans Gujarati', serif;
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+  font-weight: 700;
+  color: #fde3a4;
+  font-variant-numeric: tabular-nums;
+}
+
+.cd-lbl {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #d6bd8e;
+}

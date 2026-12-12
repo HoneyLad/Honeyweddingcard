@@ -1,0 +1,106 @@
+<section id="raj-v2-patrika" class="patrika-book-section">
+  <div class="book-shell" appRajReveal>
+    <img src="/assets/royal/lotus-crest.png" alt="" class="book-lotus-crown" aria-hidden="true" />
+
+    <p class="book-kicker">
+      {{ lang() === 'gu' ? 'શાહી કંકોત્રી · અધ્યાય' : 'THE ROYAL PATRIKA' }}
+    </p>
+    <h2 class="book-title">
+      {{ lang() === 'gu' ? 'શુભ વિવાહ નિમંત્રણ' : 'Sacred Wedding Invitation' }}
+    </h2>
+
+    <!-- Connected 3-Step Royal Chapter Stepper -->
+    <div class="chapter-stepper" role="tablist" aria-label="Patrika chapters" appRajReveal [revealDelayMs]="100">
+      <button type="button" role="tab" [attr.aria-selected]="activeChapter() === 1" [class.active]="activeChapter() === 1" (click)="selectChapter(1)">
+        <span>{{ lang() === 'gu' ? 'શુભ નિમંત્રણ' : 'Invitation' }}</span>
+      </button>
+      <button type="button" role="tab" [attr.aria-selected]="activeChapter() === 2" [class.active]="activeChapter() === 2" (click)="selectChapter(2)">
+        <span>{{ lang() === 'gu' ? 'લિ. સ્નેહાધિન' : 'Family Elders' }}</span>
+      </button>
+      <button type="button" role="tab" [attr.aria-selected]="activeChapter() === 3" [class.active]="activeChapter() === 3" (click)="selectChapter(3)">
+        <span>{{ lang() === 'gu' ? 'બાળ કલરવ & મોસાળ' : 'Kids & Mosal' }}</span>
+      </button>
+    </div>
+
+    <!-- Ornate Jharokha Velvet Cover + Ivory Parchment Folio -->
+    <div class="folio-3d-stage" appRajReveal [revealDelayMs]="220">
+      <div class="velvet-book-cover">
+        <div class="parchment-page">
+          @if (activeChapter() === 1) {
+            <article class="folio-enter">
+              <p class="folio-shloka">{{ lang() === 'gu' ? data.shlokaGu : data.shlokaEn }}</p>
+              <p class="folio-invite">{{ lang() === 'gu' ? data.couple.inviteMessageGu : data.couple.inviteMessageEn }}</p>
+
+              <div class="folio-divider" aria-hidden="true"><span></span><i class="folio-diamond"></i><span></span></div>
+
+              <h3 class="folio-subheading">{{ lang() === 'gu' ? data.nimantrak.titleGu : data.nimantrak.titleEn }}</h3>
+              <div class="folio-hosts">
+                @for (name of lang() === 'gu' ? data.nimantrak.namesGu : data.nimantrak.namesEn; track name) {
+                  <p>{{ name }}</p>
+                }
+              </div>
+              <p class="folio-address">{{ lang() === 'gu' ? data.nimantrak.addressGu : data.nimantrak.addressEn }}</p>
+            </article>
+          }
+
+          @if (activeChapter() === 2) {
+            <article class="folio-enter">
+              <h3 class="folio-subheading">{{ lang() === 'gu' ? data.snehadhin.titleGu : data.snehadhin.titleEn }}</h3>
+              <div class="folio-grandparents">
+                @for (gp of lang() === 'gu' ? data.snehadhin.grandparentsGu : data.snehadhin.grandparentsEn; track gp) {
+                  <p>{{ gp }}</p>
+                }
+              </div>
+              <div class="folio-pairs">
+                @for (pair of data.snehadhin.pairs; track $index) {
+                  <div class="pair-row">
+                    <span>{{ lang() === 'gu' ? pair.leftGu : pair.leftEn }}</span>
+                    <span>{{ lang() === 'gu' ? pair.rightGu : pair.rightEn }}</span>
+                  </div>
+                }
+              </div>
+            </article>
+          }
+
+          @if (activeChapter() === 3) {
+            <article class="folio-enter">
+              <h3 class="folio-subheading">{{ lang() === 'gu' ? data.baalKalarav.titleGu : data.baalKalarav.titleEn }}</h3>
+              @for (line of lang() === 'gu' ? data.baalKalarav.linesGu : data.baalKalarav.linesEn; track $index) {
+                <p class="folio-verse">{{ line }}</p>
+              }
+              <p class="folio-kids">{{ lang() === 'gu' ? data.baalKalarav.kidsGu : data.baalKalarav.kidsEn }}</p>
+
+              <div class="folio-divider" aria-hidden="true"><span></span><i class="folio-diamond"></i><span></span></div>
+
+              <h3 class="folio-subheading">{{ lang() === 'gu' ? data.mosalPaksh.titleGu : data.mosalPaksh.titleEn }}</h3>
+              <div class="folio-pairs">
+                @for (pair of data.mosalPaksh.pairs; track $index) {
+                  <div class="pair-row">
+                    <span>{{ lang() === 'gu' ? pair.leftGu : pair.leftEn }}</span>
+                    <span>{{ lang() === 'gu' ? pair.rightGu : pair.rightEn }}</span>
+                  </div>
+                }
+              </div>
+
+              <div class="folio-divider" aria-hidden="true"><span></span><i class="folio-diamond"></i><span></span></div>
+
+              <h3 class="folio-subheading">{{ lang() === 'gu' ? data.darshanabhilashi.titleGu : data.darshanabhilashi.titleEn }}</h3>
+              <div class="folio-pairs">
+                @for (pair of data.darshanabhilashi.pairs; track $index) {
+                  <div class="pair-row">
+                    <span>{{ lang() === 'gu' ? pair.leftGu : pair.leftEn }}</span>
+                    <span>{{ lang() === 'gu' ? pair.rightGu : pair.rightEn }}</span>
+                  </div>
+                }
+              </div>
+            </article>
+          }
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="next-chapter-btn" (click)="nextChapter()" appRajReveal [revealDelayMs]="300">
+      {{ lang() === 'gu' ? 'આગળનો અધ્યાય જુઓ' : 'Next Chapter' }}
+    </button>
+  </div>
+</section>

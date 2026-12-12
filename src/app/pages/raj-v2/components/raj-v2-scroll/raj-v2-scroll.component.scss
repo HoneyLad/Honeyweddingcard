@@ -1,0 +1,261 @@
+.patrika-book-section {
+  background: radial-gradient(circle at 50% 0%, #fbf5e8 0%, #f1e5ce 100%);
+  padding: clamp(2.75rem, 6vw, 4.5rem) 16px;
+  text-align: center;
+}
+
+.book-shell {
+  max-width: 840px;
+  margin-inline: auto;
+}
+
+.book-lotus-crown {
+  width: min(46vw, 195px);
+  height: auto;
+  margin: 0 auto 0.55rem;
+}
+
+.book-kicker {
+  margin: 0 0 0.3rem;
+  font-family: 'Noto Sans Gujarati', 'Cinzel', serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #8c5f14;
+}
+
+.book-title {
+  margin: 0 0 1.35rem;
+  font-family: 'Noto Serif Gujarati', 'Cinzel', serif;
+  font-size: clamp(1.75rem, 3.8vw, 2.5rem);
+  font-weight: 600;
+  color: #2c1610;
+}
+
+.chapter-stepper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-bottom: 1.65rem;
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    border: 1.5px solid #d4a243;
+    background-color: #fffdf8;
+    color: #2c1610;
+    border-radius: 9999px;
+    padding: 0.48rem 1.15rem;
+    font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.86rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(44, 22, 16, 0.08);
+    transition: all 0.25s ease;
+
+    &.active {
+      background: linear-gradient(135deg, #7a1c24 0%, #4d0f15 100%);
+      color: #fcf7eb;
+      border-color: #d8a648;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(77, 15, 21, 0.28);
+    }
+  }
+}
+
+.folio-3d-stage {
+  perspective: 1200px;
+}
+
+.velvet-book-cover {
+  padding: clamp(10px, 2.2vw, 16px);
+  border-radius: 130px 130px 20px 20px;
+  background: linear-gradient(160deg, #68171e 0%, #3d0c11 50%, #24140e 100%);
+  border: 2px solid #d8a648;
+  box-shadow: 0 26px 56px rgba(36, 20, 14, 0.34);
+}
+
+.parchment-page {
+  position: relative;
+  border-radius: 120px 120px 14px 14px;
+  background: linear-gradient(180deg, #fffdf7 0%, #f8efe0 100%);
+  border: 1.5px solid rgba(216, 166, 72, 0.72);
+  box-shadow: inset 0 0 0 5px #fffdf7, inset 0 0 0 6px rgba(216, 166, 72, 0.35);
+  padding: clamp(2.1rem, 4.5vw, 3rem) clamp(1rem, 3vw, 2.25rem) clamp(1.5rem, 3.5vw, 2.25rem);
+  color: #2b1610;
+}
+
+.folio-enter {
+  animation: folioTurnIn 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes folioTurnIn {
+  from {
+    opacity: 0;
+    transform: rotateX(10deg) translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: rotateX(0deg) translateY(0) scale(1);
+  }
+}
+
+.folio-shloka {
+  margin: 0 0 0.95rem;
+  font-family: 'Noto Serif Gujarati', serif;
+  font-size: clamp(0.95rem, 1.7vw, 1.12rem);
+  font-weight: 600;
+  color: #7a1c24;
+}
+
+.folio-invite,
+.folio-verse {
+  margin: 0 auto 0.5rem;
+  max-width: 610px;
+  font-family: 'Noto Sans Gujarati', 'Cormorant Garamond', serif;
+  font-size: clamp(0.9rem, 1.5vw, 1.02rem);
+  line-height: 1.72;
+  color: #362018;
+}
+
+.folio-subheading {
+  margin: 0 0 0.75rem;
+  font-family: 'Noto Serif Gujarati', 'Cinzel', serif;
+  font-size: clamp(1.06rem, 2vw, 1.3rem);
+  font-weight: 600;
+  color: #7a1c24;
+}
+
+.folio-hosts p,
+.folio-grandparents p {
+  margin: 0.25rem 0;
+  font-family: 'Noto Sans Gujarati', serif;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #2b1610;
+}
+
+.folio-address {
+  margin: 0.65rem 0 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #6b4720;
+}
+
+.folio-kids {
+  margin: 0.8rem 0 0;
+  font-family: 'Noto Serif Gujarati', serif;
+  font-weight: 600;
+  color: #7a1c24;
+}
+
+.folio-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  max-width: 260px;
+  margin: 1.25rem auto;
+
+  span {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(181, 130, 37, 0.65), transparent);
+  }
+
+  .folio-diamond {
+    display: block;
+    width: 6px;
+    height: 6px;
+    border: 1px solid #b58225;
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+}
+
+.folio-pairs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  max-width: 620px;
+  margin-inline: auto;
+}
+
+.pair-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem 1.4rem;
+  padding-block: 0.22rem;
+  border-bottom: 1px solid rgba(181, 130, 37, 0.2);
+  font-family: 'Noto Sans Gujarati', serif;
+  font-size: clamp(0.84rem, 1.35vw, 0.96rem);
+  color: #2b1610;
+}
+
+.next-chapter-btn {
+  margin-top: 1.35rem;
+  border: 1.5px solid #d8a648;
+  background: linear-gradient(135deg, #7a1c24 0%, #4d0f15 100%);
+  color: #fcf7eb;
+  border-radius: 9999px;
+  padding: 0.56rem 1.45rem;
+  font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(77, 15, 21, 0.24);
+}
+
+@media (max-width: 640px) {
+  .patrika-book-section {
+    padding: 2rem 12px;
+  }
+
+  .chapter-stepper {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 0.35rem;
+    margin-bottom: 1.15rem;
+
+    button {
+      padding: 0.42rem 0.65rem;
+      font-size: 0.72rem;
+      justify-content: center;
+      white-space: nowrap;
+      flex: 0 1 auto;
+    }
+  }
+
+  .velvet-book-cover {
+    border-radius: 74px 74px 16px 16px;
+    padding: 8px;
+  }
+  .parchment-page {
+    border-radius: 68px 68px 12px 12px;
+    padding: 2rem 1.05rem 1.35rem;
+  }
+  .corner-ornament {
+    &.tl,
+    &.tr {
+      display: none;
+    }
+  }
+  .pair-row {
+    grid-template-columns: 1fr;
+    gap: 0.18rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .chapter-stepper {
+    gap: 0.25rem;
+
+    button {
+      padding: 0.38rem 0.48rem;
+      font-size: 0.66rem;
+    }
+  }
+}

@@ -1,0 +1,51 @@
+<section class="events-3d-section">
+  <div class="events-wrap">
+    <div class="events-head" appRajReveal>
+      <p class="events-kicker">{{ lang() === 'gu' ? 'સંવત ૨૦૮૩ની...' : 'WEDDING ITINERARY' }}</p>
+      <h2 class="events-title">{{ lang() === 'gu' ? '“સોનેરી અવસરોની રૂપેરી ઝલક”' : 'Royal Celebrations' }}</h2>
+    </div>
+
+    <!-- Step-by-Step Day Filter Tabs -->
+    <div class="day-filter-bar" role="tablist" aria-label="Filter ceremonies by day" appRajReveal [revealDelayMs]="120">
+      <button type="button" [class.active]="selectedDay() === 0" (click)="setDay(0)">
+        {{ lang() === 'gu' ? 'બધા પ્રસંગો' : 'All Events' }}
+      </button>
+      <button type="button" [class.active]="selectedDay() === 1" (click)="setDay(1)">
+        {{ lang() === 'gu' ? '૨૦ ફેબ્રુ · મંડપ' : '20 Feb' }}
+      </button>
+      <button type="button" [class.active]="selectedDay() === 2" (click)="setDay(2)">
+        {{ lang() === 'gu' ? '૨૧ ફેબ્રુ · ગરબા' : '21 Feb' }}
+      </button>
+      <button type="button" [class.active]="selectedDay() === 3" (click)="setDay(3)">
+        {{ lang() === 'gu' ? '૨૨ ફેબ્રુ · વરયાત્રા' : '22 Feb · Baraat' }}
+      </button>
+    </div>
+
+    <div class="cards-3d-grid">
+      @for (event of visibleEvents(); track event.id; let i = $index) {
+        <article class="event-3d-card" appRajReveal [revealDelayMs]="i * 90">
+          <div class="event-art-box">
+            <img [src]="event.imageSrc" [alt]="lang() === 'gu' ? event.titleGu : event.titleEn" loading="lazy" />
+          </div>
+
+          <div class="event-body">
+            <span class="event-time-pill">{{ lang() === 'gu' ? event.timeGu : event.timeEn }}</span>
+            <h3>{{ lang() === 'gu' ? event.titleGu : event.titleEn }}</h3>
+            <p class="event-sub">{{ lang() === 'gu' ? event.titleEn : event.titleGu }}</p>
+            <p class="event-date">{{ lang() === 'gu' ? event.dateGu : event.dateEn }}</p>
+            <p class="event-venue">{{ lang() === 'gu' ? event.venueGu : event.venueEn }}</p>
+
+            <div class="event-footer">
+              <span class="event-host">
+                {{ lang() === 'gu' ? event.hostsGu[0] : event.hostsEn[0] }}
+              </span>
+              <a [href]="event.mapsUrl" target="_blank" rel="noopener noreferrer" class="map-btn" [attr.aria-label]="'Open map for ' + event.titleEn">
+                {{ lang() === 'gu' ? 'નકશો જુઓ' : 'View Map' }}
+              </a>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

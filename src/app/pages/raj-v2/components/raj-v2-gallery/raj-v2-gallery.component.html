@@ -1,0 +1,52 @@
+<section class="coverflow-section">
+  <div class="coverflow-inner" appRajReveal>
+    <p class="cf-kicker">{{ lang() === 'gu' ? 'અમારી સફર' : '3D MEMORY GALLERY' }}</p>
+    <h2 class="cf-title">{{ lang() === 'gu' ? 'પ્રેમની યાદગાર ક્ષણો' : 'Moments & Memories' }}</h2>
+
+    <div class="coverflow-stage" appRajReveal [revealDelayMs]="120">
+      <!-- Left 3D Preview -->
+      <button type="button" class="cf-card cf-side cf-left" (click)="step(-1)" aria-label="Previous photo">
+        <img [src]="photos[prevIndex()].src" [alt]="photos[prevIndex()].caption" decoding="async" />
+      </button>
+
+      <!-- Center Active 3D Photo -->
+      <button type="button" class="cf-card cf-center" (click)="openPhoto.emit(activeIndex())" aria-label="Zoom active photo">
+        @if (centerLoading()) {
+          <span class="cf-loading-ring" aria-hidden="true"></span>
+        }
+        <img
+          [src]="photos[activeIndex()].src"
+          [alt]="photos[activeIndex()].caption"
+          [class.is-ready]="!centerLoading()"
+          decoding="async"
+          (load)="onCenterLoad(photos[activeIndex()].src)"
+          (error)="centerLoading.set(false)"
+        />
+        <span class="cf-zoom-hint">{{ lang() === 'gu' ? 'ઝૂમ કરો' : 'View Photo' }}</span>
+      </button>
+
+      <!-- Right 3D Preview -->
+      <button type="button" class="cf-card cf-side cf-right" (click)="step(1)" aria-label="Next photo">
+        <img [src]="photos[nextIndex()].src" [alt]="photos[nextIndex()].caption" decoding="async" />
+      </button>
+    </div>
+
+    <p class="cf-caption" appRajReveal [revealDelayMs]="200">
+      {{ photos[activeIndex()].caption }}
+    </p>
+
+    <div class="cf-controls" appRajReveal [revealDelayMs]="280">
+      <button type="button" class="cf-nav-btn" (click)="step(-1)" aria-label="Previous">&#8249;</button>
+      <div class="cf-dots" role="tablist" aria-label="Select photo">
+        @for (p of photos; track p.src; let i = $index) {
+          <button type="button" class="cf-dot" [class.active]="i === activeIndex()" (click)="select(i)" [attr.aria-label]="'Photo ' + (i + 1)"></button>
+        }
+      </div>
+      <button type="button" class="cf-nav-btn" (click)="step(1)" aria-label="Next">&#8250;</button>
+    </div>
+
+    <button type="button" class="cf-album-btn" (click)="openPhoto.emit(activeIndex())" appRajReveal [revealDelayMs]="360">
+      {{ lang() === 'gu' ? 'બધા ફોટા જુઓ' : 'View Full Album' }}
+    </button>
+  </div>
+</section>

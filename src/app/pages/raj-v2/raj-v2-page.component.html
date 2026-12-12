@@ -1,0 +1,26 @@
+<app-raj-v2-gate
+  [isOpen]="gateOpened()"
+  [lang]="lang()"
+  (openGate)="handleOpenGate()"
+  (toggleLang)="handleLangChange($event)"
+/>
+
+<main class="darbar-experience" [class.is-locked]="!gateOpened()">
+  <app-raj-v2-courtyard [lang]="lang()" (toggleLang)="handleLangChange($event)" />
+  <app-raj-v2-scroll [lang]="lang()" />
+  <app-raj-v2-date [lang]="lang()" />
+  <app-raj-v2-events [lang]="lang()" />
+  <app-raj-v2-gallery [lang]="lang()" (openPhoto)="openLightbox($event)" />
+  <app-raj-v2-easel [lang]="lang()" (openAlbum)="openLightbox(0)" />
+</main>
+
+<app-raj-v2-lightbox
+  [photos]="photos"
+  [photo]="activePhoto()"
+  [currentIndex]="lightboxIndex() ?? 0"
+  [total]="photos.length"
+  [lang]="lang()"
+  theme="v1"
+  (closed)="closeLightbox()"
+  (step)="stepLightbox($event)"
+/>

@@ -1,0 +1,47 @@
+<section class="darbar-hero">
+  <img src="/assets/royal/palace-mandap.jpg" alt="Royal Palace Darbar" class="darbar-bg" fetchpriority="high" />
+  <div class="darbar-scrim" aria-hidden="true"></div>
+
+  <div class="lang-switch" role="group" aria-label="Language switch">
+    <button type="button" [class.active]="lang() === 'gu'" (click)="toggleLang.emit('gu')">ગુજરાતી</button>
+    <button type="button" [class.active]="lang() === 'en'" (click)="toggleLang.emit('en')">EN</button>
+  </div>
+
+  <div class="darbar-stage">
+    <p class="step-item step-1 invocations-pill">
+      {{ lang() === 'gu' ? data.invocationsGu : data.invocationsEn }}
+    </p>
+
+    <div class="step-item step-2 royal-crest-badge" aria-hidden="true">
+      <span>R</span>
+      <span class="crest-amp">&amp;</span>
+      <span>H</span>
+    </div>
+
+    <h2 class="step-item step-3 darbar-names">
+      @if (lang() === 'gu') {
+        <span>{{ data.couple.groomGu }}</span>
+        <span class="sang-badge">{{ data.couple.sangGu }}</span>
+        <span>{{ data.couple.brideGu }}</span>
+      } @else {
+        <span>{{ data.couple.groomEn }}</span>
+        <span class="sang-badge">&amp;</span>
+        <span>{{ data.couple.brideEn }}</span>
+      }
+    </h2>
+
+    <div class="step-item step-4 parents-glass-card">
+      <p>{{ lang() === 'gu' ? data.couple.groomParentsGu : data.couple.groomParentsEn }}</p>
+      <p>{{ lang() === 'gu' ? data.couple.brideParentsGu : data.couple.brideParentsEn }}</p>
+    </div>
+
+    <div class="step-item step-5 hero-3d-portrait">
+      <div class="portrait-arch-frame">
+        <img src="/assets/images/eng-234a1595.jpg" alt="Raj and Honey royal portrait" />
+      </div>
+      <button type="button" class="step-next-btn" (click)="scrollToPatrika()">
+        <span>{{ lang() === 'gu' ? 'કંકોત્રી વાંચો' : 'Read Royal Patrika' }}</span>
+      </button>
+    </div>
+  </div>
+</section>
