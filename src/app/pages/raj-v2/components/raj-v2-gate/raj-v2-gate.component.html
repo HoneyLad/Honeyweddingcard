@@ -1,0 +1,178 @@
+<div class="haveli-3d-stage" [class.is-open]="isOpen()" [attr.aria-hidden]="isOpen()">
+  <div class="portal-light-burst" aria-hidden="true"></div>
+  <div class="golden-sparkles" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- 3D Carved-Espresso Royal Haveli Doors with Lanterns, Pillars, Mandalas & Brass Handles -->
+  <div class="door-frame-3d">
+    <div class="haveli-door door-left" (click)="onEnterPalace()">
+      <div class="door-pillar pillar-left" aria-hidden="true"></div>
+      <div class="door-gold-border"></div>
+      <div class="door-carved-panels" aria-hidden="true">
+        <div class="carved-panel"></div>
+        <div class="carved-panel"></div>
+      </div>
+      <div class="door-brass-knocker knocker-left" aria-hidden="true">
+        <span class="knocker-plate"></span>
+        <span class="knocker-ring"></span>
+      </div>
+      <!-- Carved Royal Mughal Arch & Lotus Rosette Left -->
+      <svg class="door-arch-carving arch-left" viewBox="0 0 220 340" fill="none" aria-hidden="true">
+        <path d="M110 24 C92 42 66 56 42 74 C28 84 20 104 20 128 L20 316 L200 316 L200 128 C200 104 192 84 178 74 C154 56 128 42 110 24 Z" stroke="#E5B75C" stroke-width="1.3" opacity="0.34" />
+        <path d="M110 40 C95 55 74 68 54 83 C42 92 36 108 36 128 L36 300 L184 300 L184 128 C184 108 178 92 166 83 C146 68 125 55 110 40 Z" stroke="#E5B75C" stroke-width="0.9" stroke-dasharray="4 5" opacity="0.28" />
+        <circle cx="110" cy="182" r="46" stroke="#E5B75C" stroke-width="1.2" opacity="0.32" />
+        <circle cx="110" cy="182" r="32" stroke="#F7DDA0" stroke-width="1" stroke-dasharray="3 4" opacity="0.34" />
+        <path d="M110 144 C118 164 118 200 110 220 C102 200 102 164 110 144 Z M72 182 C92 174 128 174 148 182 C128 190 92 190 72 182 Z" stroke="#E5B75C" stroke-width="1" opacity="0.32" />
+        <circle cx="110" cy="182" r="8" fill="rgba(229,183,92,0.22)" stroke="#F7DDA0" stroke-width="1.1" />
+      </svg>
+      <!-- Carved Temple Corner Bracket Left -->
+      <svg class="door-corner-bracket bracket-tl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M8 56 L8 14 Q8 8 14 8 L56 8" stroke="#E5B75C" stroke-width="1.6" opacity="0.72" />
+        <path d="M16 44 L16 18 L44 18" stroke="#F7DDA0" stroke-width="1" opacity="0.52" />
+        <rect x="14" y="14" width="8" height="8" rx="1.5" stroke="#E5B75C" stroke-width="1.1" opacity="0.7" />
+      </svg>
+      <!-- Dual Swaying Lanterns Left -->
+      <svg class="hanging-lantern l-outer" viewBox="0 0 48 130" fill="none" aria-hidden="true">
+        <line x1="24" y1="0" x2="24" y2="42" stroke="#E5B75C" stroke-width="1.6" />
+        <path d="M16 46H32L36 58H12L16 46Z" fill="#A67422" stroke="#F7DDA0" stroke-width="1.3" />
+        <rect x="13" y="58" width="22" height="36" rx="4" fill="rgba(255,216,130,0.34)" stroke="#F7DDA0" stroke-width="1.4" />
+        <ellipse cx="24" cy="76" rx="6" ry="11" fill="#FFF1BD" />
+        <path d="M14 94H34L24 112L14 94Z" fill="#A67422" stroke="#F7DDA0" stroke-width="1.3" />
+      </svg>
+      <svg class="hanging-lantern l-inner" viewBox="0 0 48 110" fill="none" aria-hidden="true">
+        <line x1="24" y1="0" x2="24" y2="24" stroke="#E5B75C" stroke-width="1.6" />
+        <path d="M16 28H32L36 40H12L16 28Z" fill="#A67422" stroke="#F7DDA0" stroke-width="1.3" />
+        <rect x="13" y="40" width="22" height="32" rx="4" fill="rgba(255,216,130,0.34)" stroke="#F7DDA0" stroke-width="1.4" />
+        <ellipse cx="24" cy="56" rx="6" ry="10" fill="#FFF1BD" />
+        <path d="M14 72H34L24 88L14 72Z" fill="#A67422" stroke="#F7DDA0" stroke-width="1.3" />
+      </svg>
+    </div>
+
+    <div class="haveli-door door-right" (click)="onEnterPalace()">
+      <div class="door-pillar pillar-right" aria-hidden="true"></div>
+      <div class="door-gold-border"></div>
+      <div class="door-carved-panels" aria-hidden="true">
+        <div class="carved-panel"></div>
+        <div class="carved-panel"></div>
+      </div>
+      <div class="door-brass-knocker knocker-right" aria-hidden="true">
+        <span class="knocker-plate"></span>
+        <span class="knocker-ring"></span>
+      </div>
+      <!-- Carved Royal Mughal Arch & Lotus Rosette Right -->
+      <svg class="door-arch-carving arch-right" viewBox="0 0 220 340" fill="none" aria-hidden="true">
+        <path d="M110 24 C92 42 66 56 42 74 C28 84 20 104 20 128 L20 316 L200 316 L200 128 C200 104 192 84 178 74 C154 56 128 42 110 24 Z" stroke="#E5B75C" stroke-width="1.3" opacity="0.34" />
+        <path d="M110 40 C95 55 74 68 54 83 C42 92 36 108 36 128 L36 300 L184 300 L184 128 C184 108 178 92 166 83 C146 68 125 55 110 40 Z" stroke="#E5B75C" stroke-width="0.9" stroke-dasharray="4 5" opacity="0.28" />
+        <circle cx="110" cy="182" r="46" stroke="#E5B75C" stroke-width="1.2" opacity="0.32" />
+        <circle cx="110" cy="182" r="32" stroke="#F7DDA0" stroke-width="1" stroke-dasharray="3 4" opacity="0.34" />
+        <path d="M110 144 C118 164 118 200 110 220 C102 200 102 164 110 144 Z M72 182 C92 174 128 174 148 182 C128 190 92 190 72 182 Z" stroke="#E5B75C" stroke-width="1" opacity="0.32" />
+        <circle cx="110" cy="182" r="8" fill="rgba(229,183,92,0.22)" stroke="#F7DDA0" stroke-width="1.1" />
+      </svg>
+      <!-- Carved Temple Corner Bracket Right -->
+      <svg class="door-corner-bracket bracket-tr" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M8 56 L8 14 Q8 8 14 8 L56 8" stroke="#E5B75C" stroke-width="1.6" opacity="0.72" />
+        <path d="M16 44 L16 18 L44 18" stroke="#F7DDA0" stroke-width="1" opacity="0.52" />
+        <rect x="14" y="14" width="8" height="8" rx="1.5" stroke="#E5B75C" stroke-width="1.1" opacity="0.7" />
+      </svg>
+      <!-- Dual Swaying Lanterns Right -->
+      <svg class="hanging-lantern r-inner" viewBox="0 0 48 110" fill="none" aria-hidden="true">
+        <line x1="24" y1="0" x2="24" y2="24" stroke="#E5B75C" stroke-width="1.6" />
+        <path d="M16 28H32L36 40H12L16 28Z" fill="#A67422" stroke="#F7DDA0" stroke-width="1.3" />
+        <rect x="13" y="40" width="22" height="32" rx="4" fill="rgba(255,216,130,0.34)" stroke="#F7DDA0" stroke-width="1.4" />
+        <ellipse cx="24" cy="56" rx="6" ry="10" fill="#FFF1BD" />
+        <path d="M14 72H34L24 88L14 72Z" fill="#A67422" stroke="#F7DDA0" stroke-width="1.3" />
+      </svg>
+      <svg class="hanging-lantern r-outer" viewBox="0 0 48 130" fill="none" aria-hidden="true">
+        <line x1="24" y1="0" x2="24" y2="42" stroke="#E5B75C" stroke-width="1.6" />
+        <path d="M16 46H32L36 58H12L16 46Z" fill="#A67422" stroke="#F7DDA0" stroke-width="1.3" />
+        <rect x="13" y="58" width="22" height="36" rx="4" fill="rgba(255,216,130,0.34)" stroke="#F7DDA0" stroke-width="1.4" />
+        <ellipse cx="24" cy="76" rx="6" ry="11" fill="#FFF1BD" />
+        <path d="M14 94H34L24 112L14 94Z" fill="#A67422" stroke="#F7DDA0" stroke-width="1.3" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- Mughal Scalloped Jharokha Arch Card -->
+  <div class="jharokha-card-wrap">
+    <svg class="jharokha-svg-bg" viewBox="0 0 420 520" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="parchmentGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fffdf8" />
+          <stop offset="100%" stop-color="#f6ecda" />
+        </linearGradient>
+      </defs>
+      <!-- Outer Scalloped Mughal Arch -->
+      <path
+        d="M210 10 C190 28 165 44 134 52 C110 58 88 76 74 98 C50 112 24 136 16 168 L16 492 Q16 506 30 506 L390 506 Q404 506 404 492 L404 168 C396 136 370 112 346 98 C332 76 310 58 286 52 C255 44 230 28 210 10 Z"
+        fill="url(#parchmentGrad)"
+        stroke="#d8a648"
+        stroke-width="3"
+      />
+      <!-- Inner Fine Gold Arch Line -->
+      <path
+        d="M210 22 C192 38 168 53 139 60 C116 66 96 82 82 103 C59 116 35 139 27 169 L27 486 Q27 495 36 495 L384 495 Q393 495 393 486 L393 169 C385 139 361 116 338 103 C324 82 304 66 281 60 C252 53 228 38 210 22 Z"
+        fill="none"
+        stroke="rgba(200, 146, 43, 0.55)"
+        stroke-width="1.3"
+      />
+    </svg>
+
+    <!-- Corner Floral Flourishes -->
+    <svg class="card-rose rose-bl" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+      <path d="M12 68 C22 44 42 30 68 24" stroke="#B6842C" stroke-width="1.6" stroke-linecap="round" />
+      <circle cx="24" cy="54" r="11" fill="#7D1822" stroke="#D8A648" stroke-width="1.2" />
+      <circle cx="24" cy="54" r="5" fill="#A82430" />
+      <circle cx="42" cy="40" r="8" fill="#F4EAD5" stroke="#B6842C" stroke-width="1.1" />
+      <path d="M18 38 C12 30 20 22 28 30 Z" fill="#C49A45" opacity="0.8" />
+    </svg>
+    <svg class="card-rose rose-br" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+      <path d="M12 68 C22 44 42 30 68 24" stroke="#B6842C" stroke-width="1.6" stroke-linecap="round" />
+      <circle cx="24" cy="54" r="11" fill="#7D1822" stroke="#D8A648" stroke-width="1.2" />
+      <circle cx="24" cy="54" r="5" fill="#A82430" />
+      <circle cx="42" cy="40" r="8" fill="#F4EAD5" stroke="#B6842C" stroke-width="1.1" />
+      <path d="M18 38 C12 30 20 22 28 30 Z" fill="#C49A45" opacity="0.8" />
+    </svg>
+
+    <div class="card-inner">
+      <svg class="card-ganesha" viewBox="0 0 64 76" fill="none" aria-hidden="true">
+        <path d="M32 6C26 6 22 10 22 14C22 16 24 18 27 18H37C40 18 42 16 42 14C42 10 38 6 32 6Z" stroke="currentColor" stroke-width="1.6" />
+        <path d="M27 12H37M32 6V3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M20 22C14 22 10 27 11 33C12 38 16 40 21 38M44 22C50 22 54 27 53 33C52 38 48 40 43 38" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        <path d="M22 20C22 19 42 19 42 20C44 28 41 37 35 40C35 45 36 52 40 53C42 53.5 43 51 41.5 49.5M22 20C20 28 23 36 29 39C28 45 27 52 24 56" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+        <path d="M22 62C26 65 38 65 42 62M26 67H38" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      </svg>
+
+      <p class="card-mantra">{{ gate.mantra }}</p>
+
+      <div class="card-shlok">
+        @for (line of lang() === 'gu' ? gate.shlokLinesGu : gate.shlokLinesEn; track $index) {
+          <p>{{ line }}</p>
+        }
+      </div>
+
+      <h1 class="card-couple">
+        @if (lang() === 'gu') {
+          <span>{{ couple.groomGu }}</span>
+          <span class="card-sang">{{ couple.sangGu }}</span>
+          <span>{{ couple.brideGu }}</span>
+        } @else {
+          <span>{{ couple.groomEn }}</span>
+          <span class="card-sang">&amp;</span>
+          <span>{{ couple.brideEn }}</span>
+        }
+      </h1>
+
+      <button type="button" class="card-open-btn" (click)="onEnterPalace()">
+        {{ lang() === 'gu' ? gate.ctaGu : gate.ctaEn }}
+      </button>
+
+      <p class="card-audio-hint">{{ lang() === 'gu' ? 'મધુર લગ્ન સંગીત સાથે' : 'With Wedding Music' }}</p>
+
+      <div class="card-lang-bar" role="group" aria-label="Language switch">
+        <button type="button" [class.active]="lang() === 'gu'" (click)="toggleLang.emit('gu')">ગુજરાતી</button>
+        <button type="button" [class.active]="lang() === 'en'" (click)="toggleLang.emit('en')">EN</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -26,6 +26,12 @@ export const routes: Routes = [
     title: 'ચિ. રાજ સંગ ચિ. હની · Editorial Wedding Invitation',
   },
   {
+    path: 'raj-v2',
+    loadComponent: () =>
+      import('./pages/raj-v2/raj-v2-page.component').then((m) => m.RajV2PageComponent),
+    title: 'ચિ. રાજ સંગ ચિ. હની · Editorial Wedding Invitation',
+  },
+  {
     path: '**',
     redirectTo: '',
   },

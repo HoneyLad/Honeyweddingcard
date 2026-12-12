@@ -62,7 +62,7 @@ export class MusicPlayerComponent implements OnInit, AfterViewInit, OnDestroy {
 
   private updateRouteFlag(url: string): void {
     const isGroom = url.startsWith('/raj');
-    const variant = url.startsWith('/raj-v1') ? 'v1' : null;
+    const variant = url.startsWith('/raj-v1') || url.startsWith('/raj-v2') ? 'v1' : null;
     this.isGroomRoute.set(isGroom);
     this.isRoyalRoute.set(url.startsWith('/royal') || isGroom);
     this.groomVariant.set(variant);

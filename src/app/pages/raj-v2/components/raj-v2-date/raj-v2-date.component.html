@@ -1,0 +1,41 @@
+<section class="date-3d-section">
+  <div class="date-stage-inner" appRajReveal>
+    <p class="date-kicker">{{ lang() === 'gu' ? 'શુભ લગ્ન તારીખ' : 'SAVE THE ROYAL DATE' }}</p>
+
+    <div class="monolith-row">
+      <div class="monolith-card" appRajReveal [revealDelayMs]="0">
+        <span class="mono-label">{{ lang() === 'gu' ? 'તારીખ' : 'DAY' }}</span>
+        <span class="mono-val">{{ lang() === 'gu' ? '૨૨' : dateInfo.day }}</span>
+      </div>
+      <div class="monolith-card monolith-wide" appRajReveal [revealDelayMs]="140">
+        <span class="mono-label">{{ lang() === 'gu' ? 'માસ' : 'MONTH' }}</span>
+        <span class="mono-val mono-month">{{ lang() === 'gu' ? 'ફેબ્રુઆરી' : dateInfo.month }}</span>
+      </div>
+      <div class="monolith-card" appRajReveal [revealDelayMs]="280">
+        <span class="mono-label">{{ lang() === 'gu' ? 'વર્ષ' : 'YEAR' }}</span>
+        <span class="mono-val">{{ lang() === 'gu' ? '૨૦૨૭' : dateInfo.year }}</span>
+      </div>
+    </div>
+
+    <p class="samvat-line" appRajReveal [revealDelayMs]="320">{{ lang() === 'gu' ? dateInfo.fullGu : dateInfo.fullEn }}</p>
+
+    <div class="countdown-3d-grid" role="timer" aria-live="off" appRajReveal [revealDelayMs]="420">
+      <div class="cd-tile">
+        <span class="cd-val">{{ fmt(remaining().days) }}</span>
+        <span class="cd-lbl">{{ lang() === 'gu' ? 'દિવસ' : 'DAYS' }}</span>
+      </div>
+      <div class="cd-tile">
+        <span class="cd-val">{{ fmt(remaining().hours) }}</span>
+        <span class="cd-lbl">{{ lang() === 'gu' ? 'કલાક' : 'HRS' }}</span>
+      </div>
+      <div class="cd-tile">
+        <span class="cd-val">{{ fmt(remaining().minutes) }}</span>
+        <span class="cd-lbl">{{ lang() === 'gu' ? 'મિનિટ' : 'MINS' }}</span>
+      </div>
+      <div class="cd-tile">
+        <span class="cd-val">{{ fmt(remaining().seconds) }}</span>
+        <span class="cd-lbl">{{ lang() === 'gu' ? 'સેકન્ડ' : 'SECS' }}</span>
+      </div>
+    </div>
+  </div>
+</section>

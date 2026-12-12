@@ -1,0 +1,285 @@
+.darbar-hero {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(4rem, 7vh, 5.5rem) 16px 3rem;
+  overflow: hidden;
+  background-color: #16100c;
+}
+
+.darbar-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  opacity: 0.42;
+}
+
+.darbar-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 35%, rgba(28, 19, 14, 0.58) 0%, rgba(16, 11, 8, 0.94) 85%);
+}
+
+.lang-switch {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 800;
+  display: inline-flex;
+  background-color: rgba(27, 20, 16, 0.94);
+  border: 1px solid #d8a648;
+  border-radius: 9999px;
+  padding: 3px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+
+  button {
+    border: none;
+    background: transparent;
+    color: #f7df9c;
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 0.35rem 0.72rem;
+    border-radius: 9999px;
+    cursor: pointer;
+
+    &.active {
+      background: linear-gradient(135deg, #d8a648 0%, #9b6c1c 100%);
+      color: #16100c;
+    }
+  }
+}
+
+.darbar-stage {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.invocations-pill {
+  margin: 0 0 1rem;
+  padding: 0.38rem 1.15rem;
+  border-radius: 9999px;
+  background-color: rgba(252, 248, 238, 0.1);
+  border: 1px solid rgba(216, 166, 72, 0.5);
+  color: #f7df9c;
+  font-family: 'Noto Serif Gujarati', 'Cormorant Garamond', serif;
+  font-size: clamp(0.72rem, 1.3vw, 0.9rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.royal-crest-badge {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.42rem;
+  padding: 0.36rem 1.35rem;
+  margin-bottom: 0.85rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(216, 166, 72, 0.58);
+  background: linear-gradient(135deg, rgba(122, 28, 36, 0.86), rgba(45, 29, 21, 0.92));
+  font-family: 'Cinzel', serif;
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #fde4a4;
+
+  .crest-amp {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 1.08rem;
+    font-weight: 500;
+    color: #e4b65c;
+    letter-spacing: 0;
+  }
+}
+
+.darbar-names {
+  margin: 0 0 1rem;
+  font-family: 'Cinzel', 'Noto Serif Gujarati', serif;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  font-weight: 600;
+  color: #fcf5e3;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+}
+
+.sang-badge {
+  font-size: 0.5em;
+  color: #e4b65c;
+  font-family: 'Noto Serif Gujarati', serif;
+}
+
+.parents-glass-card {
+  max-width: 620px;
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  border-radius: 14px;
+  background-color: rgba(252, 248, 238, 0.08);
+  border: 1px solid rgba(216, 166, 72, 0.42);
+  backdrop-filter: blur(8px);
+  margin-bottom: 1.5rem;
+
+  p {
+    margin: 0.3rem 0;
+    font-family: 'Noto Sans Gujarati', 'Cormorant Garamond', serif;
+    font-size: clamp(0.88rem, 1.4vw, 1.02rem);
+    color: #f3e6cc;
+    line-height: 1.5;
+
+    & + p {
+      padding-top: 0.35rem;
+      border-top: 1px solid rgba(216, 166, 72, 0.22);
+    }
+  }
+}
+
+.hero-3d-portrait {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  perspective: 900px;
+}
+
+.portrait-arch-frame {
+  width: min(72vw, 275px);
+  border-radius: 170px 170px 18px 18px;
+  padding: 7px;
+  background: linear-gradient(135deg, #f3d285, #9a6b19);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.65), 0 0 34px rgba(216, 166, 72, 0.25);
+  animation: gentleFloat 4.5s ease-in-out infinite;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+
+  &:hover {
+    animation-play-state: paused;
+    transform: scale(1.03);
+  }
+
+  img {
+    width: 100%;
+    aspect-ratio: 2 / 2.75;
+    object-fit: cover;
+    object-position: center bottom;
+    display: block;
+    border-radius: 164px 164px 12px 12px;
+  }
+}
+
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotateX(3deg);
+  }
+  50% {
+    transform: translateY(-7px) rotateX(0deg);
+  }
+}
+
+.step-next-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 1.45rem;
+  border-radius: 9999px;
+  border: 1.5px solid #d8a648;
+  background: linear-gradient(135deg, #7a1c24 0%, #4d0f15 100%);
+  color: #fcf7eb;
+  font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: translateY(2px);
+  }
+}
+
+/* Step-by-Step Choreography After 3D Gate Opens */
+.darbar-bg {
+  transition: transform 2.1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s, opacity 1.4s ease 0.35s;
+}
+
+.step-item {
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:host-context(.darbar-experience.is-locked) {
+  .darbar-bg {
+    transform: scale(1.16);
+    opacity: 0.15;
+  }
+
+  .step-item {
+    opacity: 0;
+    transform: perspective(900px) translateY(34px) rotateX(10deg) scale(0.92);
+  }
+}
+
+:host-context(.darbar-experience:not(.is-locked)) {
+  .darbar-bg {
+    transform: scale(1);
+    opacity: 0.42;
+  }
+
+  .step-1 { transition-delay: 0.6s; }
+  .step-2 { transition-delay: 0.9s; }
+  .step-3 { transition-delay: 1.2s; }
+  .step-4 { transition-delay: 1.5s; }
+  .step-5 { transition-delay: 1.8s; }
+}
+
+@media (max-width: 640px) {
+  .darbar-hero {
+    padding: 3.75rem 12px 2rem;
+  }
+
+  .lang-switch {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+  }
+
+  .invocations-pill {
+    font-size: 0.64rem;
+    padding: 0.3rem 0.72rem;
+    line-height: 1.48;
+    margin-bottom: 0.75rem;
+  }
+
+  .darbar-names {
+    font-size: clamp(2rem, 9vw, 2.75rem);
+    margin-bottom: 0.75rem;
+  }
+
+  .parents-glass-card {
+    padding: 0.72rem 0.9rem;
+    margin-bottom: 1.1rem;
+
+    p {
+      font-size: 0.84rem;
+    }
+  }
+
+  .portrait-arch-frame {
+    width: min(74vw, 260px);
+  }
+}

@@ -1,0 +1,55 @@
+<footer class="darbar-footer">
+  <div class="venue-card-3d" appRajReveal>
+    <p class="footer-kicker">{{ lang() === 'gu' ? venue.titleGu : venue.titleEn }}</p>
+    <h2 class="footer-headline">{{ lang() === 'gu' ? venue.easelHeadlineGu : venue.easelHeadlineEn }}</h2>
+
+    <p class="footer-couple">
+      @if (lang() === 'gu') {
+        <span>{{ couple.groomGu }}</span>
+        <span class="footer-sang">{{ couple.sangGu }}</span>
+        <span>{{ couple.brideGu }}</span>
+      } @else {
+        {{ couple.groomEn }} &amp; {{ couple.brideEn }}
+      }
+    </p>
+
+    <p class="footer-address">{{ lang() === 'gu' ? venue.addressGu : venue.addressEn }}</p>
+
+    <div class="footer-actions">
+      <button type="button" class="action-pill" (click)="openAlbum.emit()">
+        {{ lang() === 'gu' ? 'ફોટો આલ્બમ' : 'Photo Album' }}
+      </button>
+      <a class="action-pill" [href]="venue.mapsUrl" target="_blank" rel="noopener noreferrer">
+        {{ lang() === 'gu' ? 'ગૂગલ મેપ્સ' : 'Google Maps' }}
+      </a>
+      <button type="button" class="action-pill" (click)="showCalendar.set(true)">
+        {{ lang() === 'gu' ? 'તારીખ સાચવો' : 'Save Date' }}
+      </button>
+    </div>
+
+    <div class="footer-phones">
+      @for (phone of venue.phones; track phone.tel) {
+        <a [href]="'tel:' + phone.tel">
+          {{ lang() === 'gu' ? phone.gu : phone.display }}
+        </a>
+      }
+    </div>
+  </div>
+
+  <div class="bottom-strip">
+    <span>
+      {{ lang() === 'gu' ? 'રાજ અને હની · ૨૨ ફેબ્રુઆરી ૨૦૨૭ · સુરત' : 'Raj & Honey · 22 February 2027 · Surat' }}
+    </span>
+  </div>
+
+  @if (showCalendar()) {
+    <app-raj-v2-calendar-modal
+      [lang]="lang()"
+      [coupleLine]="lang() === 'gu' ? 'ચિ. રાજ સંગ ચિ. હની (મિસ્ત્રી પરિવાર)' : 'Raj & Honey (Mistry Parivar)'"
+      [venueLine]="lang() === 'gu' ? venue.addressGu : venue.addressEn"
+      [googleCalendarUrl]="googleCalendarUrl"
+      (closeModal)="showCalendar.set(false)"
+      (downloadIcs)="downloadCalendar()"
+    />
+  }
+</footer>
