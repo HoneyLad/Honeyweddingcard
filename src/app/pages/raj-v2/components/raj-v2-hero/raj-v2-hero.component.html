@@ -3,8 +3,8 @@
 
   <!-- Delicate Ambient Temple Bells & Rose Petals -->
   <div class="ambient-bells" aria-hidden="true">
-    <span class="bell-pendulum bell-l1"><app-raj-v2-ornament kind="bell" [size]="18" /></span>
-    <span class="bell-pendulum bell-r1"><app-raj-v2-ornament kind="bell" [size]="18" /></span>
+    <span class="bell-pendulum bell-l1"><app-raj-v2-ornament kind="bell" [size]="17" /></span>
+    <span class="bell-pendulum bell-r1"><app-raj-v2-ornament kind="bell" [size]="17" /></span>
   </div>
   <div class="floating-petals" aria-hidden="true">
     <span class="petal p1"></span>
@@ -12,86 +12,96 @@
     <span class="petal p3"></span>
   </div>
 
-  <!-- Centered Royal Mandap Hero Composition -->
-  <div class="hero-centered-stage">
-    <div class="hero-mantra">
+  <!-- Split Hero Stage: Left Typographic Content, Right Jharokha Portrait -->
+  <div class="hero-grid">
+    <div class="hero-content">
       <div class="v2-head-ganesha">
-        <app-raj-v2-ornament kind="ganesha" [size]="34" />
+        <app-raj-v2-ornament kind="ganesha" [size]="30" />
       </div>
+
       <div class="v2-head-mantra">
         <span class="v2-head-rule" aria-hidden="true"></span>
         <span>{{ lang() === 'gu' ? '॥ શ્રી ગણેશાય નમઃ ॥' : 'SHREE GANESHAY NAMAH' }}</span>
         <span class="v2-head-rule right" aria-hidden="true"></span>
       </div>
-    </div>
 
-    <!-- Centered Jharokha Arch Portrait -->
-    <div class="jharokha-stage">
-      <svg class="arch-crown-svg" viewBox="0 0 280 76" fill="none" aria-hidden="true">
-        <path
-          d="M14 74C14 48 34 40 52 34C70 28 82 20 98 16C118 11 130 5 140 2C150 5 162 11 182 16C198 20 210 28 228 34C246 40 266 48 266 74"
-          stroke="#c89b3c"
-          stroke-width="1.8"
-        />
-        <path
-          d="M24 74C24 52 40 45 56 39C72 34 84 25 100 21C118 17 130 11 140 8C150 11 162 17 180 21C196 25 208 34 224 39C240 45 256 52 256 74"
-          stroke="#e4c274"
-          stroke-width="1"
-        />
-        <circle cx="140" cy="4" r="2.8" fill="#c89b3c" />
-      </svg>
+      <h1 class="hero-names">
+        <span class="name-word">{{ lang() === 'gu' ? couple.groomGu : couple.groomEn }}</span>
+        <span class="name-sep">{{ lang() === 'gu' ? 'અને' : '&' }}</span>
+        <span class="name-word">{{ lang() === 'gu' ? couple.brideGu : couple.brideEn }}</span>
+      </h1>
 
-      <div class="jharokha-frame">
-        <img
-          src="/assets/images/eng-234a1595.jpg"
-          [alt]="lang() === 'gu' ? 'ચિ. રાજ અને ચિ. હની' : 'Raj and Honey engagement portrait'"
-          fetchpriority="high"
-          decoding="sync"
-        />
+      <div class="hero-lotus-rule">
+        <app-raj-v2-ornament kind="divider" />
+      </div>
+
+      <p class="hero-quote">
+        {{
+          lang() === 'gu'
+            ? 'સ્નેહના આ પવિત્ર સંબંધમાં આપના આગમનથી અમારી ખુશી દ્વિગુણી બનશે...'
+            : 'With your heartfelt blessings and gracious presence, our joy doubles on this sacred union...'
+        }}
+      </p>
+
+      <div class="hero-cta-wrap">
+        <button type="button" class="v2-crimson-btn hero-cta" (click)="jumpToSection.emit('nimantran')">
+          <span>{{ lang() === 'gu' ? 'શુભ આમંત્રણ જુઓ' : 'View Royal Invite' }}</span>
+          <span class="cta-chevron" aria-hidden="true">&#8250;</span>
+        </button>
+      </div>
+
+      <!-- Plain Typographic Info Strip (Zero Save Date) -->
+      <div class="info-strip" role="note" aria-label="Wedding summary">
+        <div class="info-cell">
+          <span class="info-label">{{ lang() === 'gu' ? 'શુભ વિવાહ' : 'Wedding' }}</span>
+          <strong>{{ lang() === 'gu' ? '૨૨ ફેબ્રુ ૨૦૨૭' : '22 Feb 2027' }}</strong>
+        </div>
+        <span class="info-sep" aria-hidden="true"></span>
+        <div class="info-cell">
+          <span class="info-label">{{ lang() === 'gu' ? 'શુભ સ્થળ' : 'Venue' }}</span>
+          <strong>{{ lang() === 'gu' ? 'જહાંગીરપુરા · સુરત' : 'Surat' }}</strong>
+        </div>
+        <span class="info-sep" aria-hidden="true"></span>
+        <div class="info-cell">
+          <span class="info-label">{{ lang() === 'gu' ? 'શુભ પ્રસંગો' : 'Events' }}</span>
+          <strong>{{ lang() === 'gu' ? '૫ મંગલ પ્રસંગ' : '5 Celebrations' }}</strong>
+        </div>
       </div>
     </div>
 
-    <h1 class="hero-names">
-      <span class="name-word">{{ lang() === 'gu' ? couple.groomGu : couple.groomEn }}</span>
-      <span class="name-sep">{{ lang() === 'gu' ? 'અને' : '&' }}</span>
-      <span class="name-word">{{ lang() === 'gu' ? couple.brideGu : couple.brideEn }}</span>
-    </h1>
+    <!-- Right Column (Desktop) / Top Column (Mobile): Jharokha Arch Portrait -->
+    <div class="hero-portrait-col">
+      <div class="jharokha-stage">
+        <svg class="arch-crown-svg" viewBox="0 0 280 76" fill="none" aria-hidden="true">
+          <path
+            d="M14 74C14 48 34 40 52 34C70 28 82 20 98 16C118 11 130 5 140 2C150 5 162 11 182 16C198 20 210 28 228 34C246 40 266 48 266 74"
+            stroke="#c89b3c"
+            stroke-width="1.8"
+          />
+          <path
+            d="M24 74C24 52 40 45 56 39C72 34 84 25 100 21C118 17 130 11 140 8C150 11 162 17 180 21C196 25 208 34 224 39C240 45 256 52 256 74"
+            stroke="#e4c274"
+            stroke-width="1"
+          />
+          <circle cx="140" cy="4" r="2.8" fill="#c89b3c" />
+        </svg>
 
-    <div class="hero-lotus-rule">
-      <app-raj-v2-ornament kind="divider" />
-    </div>
-
-    <p class="hero-quote">
-      {{
-        lang() === 'gu'
-          ? 'સ્નેહના આ પવિત્ર સંબંધમાં આપના આગમનથી અમારી ખુશી દ્વિગુણી બનશે...'
-          : 'With your heartfelt blessings and gracious presence, our joy doubles on this sacred union...'
-      }}
-    </p>
-
-    <!-- Non-clickable Typographic Date & Venue Plaque -->
-    <div class="date-plaque" role="note" aria-label="Wedding Date">
-      <span class="plaque-kicker">{{ lang() === 'gu' ? 'શુભ વિવાહ' : 'THE WEDDING DAY' }}</span>
-      <strong class="plaque-date">
-        {{ lang() === 'gu' ? '૨૨ ફેબ્રુઆરી ૨૦૨૭ · સોમવાર' : 'Monday, 22 February 2027' }}
-      </strong>
-      <span class="plaque-venue">
-        {{ lang() === 'gu' ? 'જહાંગીરપુરા · ડિંડોલી, સુરત' : 'Jahangirpura · Dindoli, Surat' }}
-      </span>
-    </div>
-
-    <div class="hero-cta-wrap">
-      <button type="button" class="v2-crimson-btn" (click)="jumpToSection.emit('nimantran')">
-        <span>{{ lang() === 'gu' ? 'શુભ આમંત્રણ જુઓ' : 'View Royal Invite' }}</span>
-        <span class="cta-chevron" aria-hidden="true">&#8250;</span>
-      </button>
+        <div class="jharokha-frame">
+          <img
+            src="/assets/images/eng-234a1595.jpg"
+            [alt]="lang() === 'gu' ? 'ચિ. રાજ અને ચિ. હની' : 'Raj and Honey engagement portrait'"
+            fetchpriority="high"
+            decoding="sync"
+          />
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- Illustrated Ceremony Medallions Strip -->
+  <!-- Illustrated Ceremony Medallions Shelf -->
   <div class="hero-features-shelf">
     <div class="shelf-notch" aria-hidden="true">
-      <app-raj-v2-ornament kind="lotus" [size]="28" />
+      <app-raj-v2-ornament kind="lotus" [size]="24" />
     </div>
     <h2 class="shelf-heading">
       {{ lang() === 'gu' ? '॥ અમારા વિશેષ કાર્યક્રમ ॥' : 'Our Wedding Celebrations' }}
@@ -103,8 +113,10 @@
           <span class="medallion-ring">
             <img [src]="card.imageSrc" [alt]="lang() === 'gu' ? card.titleGu : card.titleEn" decoding="async" />
           </span>
-          <span class="medallion-title">{{ lang() === 'gu' ? card.titleGu : card.titleEn }}</span>
-          <span class="medallion-time">{{ lang() === 'gu' ? card.timeGu : card.timeEn }}</span>
+          <span class="medallion-meta">
+            <span class="medallion-title">{{ lang() === 'gu' ? card.titleGu : card.titleEn }}</span>
+            <span class="medallion-time">{{ lang() === 'gu' ? card.timeGu : card.timeEn }}</span>
+          </span>
         </button>
       }
     </div>
