@@ -41,11 +41,11 @@
 }
 
 .date-kicker {
-  margin: 0 0 1.4rem;
+  margin: 0 0 1.25rem;
   font-family: 'Noto Serif Gujarati', 'Cinzel', serif;
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
+  font-size: clamp(1.45rem, 3vw, 2.15rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
   color: #701c24;
 }
 

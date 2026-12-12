@@ -1,85 +1,42 @@
-<section class="mint-gallery-section">
-  <img src="/assets/royal/palace-mandap.jpg" alt="" class="gallery-courtyard-bg" aria-hidden="true" />
-  <div class="gallery-sky-wash" aria-hidden="true"></div>
+<section class="coverflow-section">
+  <div class="coverflow-inner" appRajReveal>
+    <p class="cf-kicker">{{ lang() === 'gu' ? 'અમારી સફર' : '3D MEMORY GALLERY' }}</p>
+    <h2 class="cf-title">{{ lang() === 'gu' ? 'પ્રેમની યાદગાર ક્ષણો' : 'Moments & Memories' }}</h2>
 
-  <div class="gallery-header" appRajReveal>
-    <p class="gal-kicker">{{ lang() === 'gu' ? 'અમારી સફર' : 'OUR STORY' }}</p>
-    <h2 class="gal-title">
-      {{ lang() === 'gu' ? 'પ્રેમ અને સાથની મીઠી ક્ષણો' : 'Moments & Memories' }}
-    </h2>
-  </div>
+    <div class="coverflow-stage" appRajReveal [revealDelayMs]="120">
+      <!-- Left 3D Preview -->
+      <button type="button" class="cf-card cf-side cf-left" (click)="step(-1)" aria-label="Previous photo">
+        <img [src]="photos[prevIndex()].src" [alt]="photos[prevIndex()].caption" loading="lazy" />
+      </button>
 
-  <!-- Horizontal Mint Hanging Rail (Frame 5) -->
-  <div class="mint-rail-stage">
-    <div class="mint-rail-bar" aria-hidden="true"></div>
+      <!-- Center Active 3D Photo -->
+      <button type="button" class="cf-card cf-center" (click)="openPhoto.emit(activeIndex())" aria-label="Zoom active photo">
+        <img [src]="photos[activeIndex()].src" [alt]="photos[activeIndex()].caption" />
+        <span class="cf-zoom-hint">{{ lang() === 'gu' ? 'ઝૂમ કરો ✦' : 'Tap to Zoom ✦' }}</span>
+      </button>
 
-    <div class="hanging-grid">
-      <!-- Left Mint Wooden Frame -->
-      <div class="hang-unit" appRajReveal>
-        <div class="cord-box" aria-hidden="true">
-          <span class="brass-pin"></span>
-          <svg viewBox="0 0 120 40" fill="none">
-            <path d="M60 4L10 38M60 4L110 38" stroke="#9D7B46" stroke-width="1.4" />
-          </svg>
-        </div>
-        <button
-          type="button"
-          class="mint-frame-card photo-trigger"
-          (click)="openPhoto.emit(2)"
-          aria-label="Open Raj and Honey engagement portrait"
-        >
-          <div class="mat-well">
-            <img [src]="photos[2].src" [alt]="lang() === 'gu' ? photos[2].captionGu : photos[2].captionEn" loading="lazy" />
-          </div>
-          <p class="frame-script">
-            {{ lang() === 'gu' ? frames.leftCaptionGu : frames.leftCaptionEn }}
-          </p>
-        </button>
-      </div>
-
-      <!-- Center Story Quote Mint Frame -->
-      <div class="hang-unit" appRajReveal [revealDelayMs]="130">
-        <div class="cord-box" aria-hidden="true">
-          <span class="brass-pin"></span>
-          <svg viewBox="0 0 120 40" fill="none">
-            <path d="M60 4L10 38M60 4L110 38" stroke="#9D7B46" stroke-width="1.4" />
-          </svg>
-        </div>
-        <article class="mint-frame-card story-card">
-          <div class="mat-well story-well">
-            <span class="story-mark" aria-hidden="true">❧</span>
-            <p class="story-quote-text">
-              {{ lang() === 'gu' ? frames.centerQuoteGu : frames.centerQuoteEn }}
-            </p>
-            <button type="button" class="album-btn" (click)="openPhoto.emit(0)">
-              {{ lang() === 'gu' ? 'બધી ૯ તસવીરો જુઓ →' : 'View all 9 photos →' }}
-            </button>
-          </div>
-        </article>
-      </div>
-
-      <!-- Right Mint Wooden Frame -->
-      <div class="hang-unit" appRajReveal [revealDelayMs]="250">
-        <div class="cord-box" aria-hidden="true">
-          <span class="brass-pin"></span>
-          <svg viewBox="0 0 120 40" fill="none">
-            <path d="M60 4L10 38M60 4L110 38" stroke="#9D7B46" stroke-width="1.4" />
-          </svg>
-        </div>
-        <button
-          type="button"
-          class="mint-frame-card photo-trigger"
-          (click)="openPhoto.emit(0)"
-          aria-label="Open Raj and Honey garden walk portrait"
-        >
-          <div class="mat-well">
-            <img [src]="photos[0].src" [alt]="lang() === 'gu' ? photos[0].captionGu : photos[0].captionEn" loading="lazy" />
-          </div>
-          <p class="frame-script">
-            {{ lang() === 'gu' ? frames.rightCaptionGu : frames.rightCaptionEn }}
-          </p>
-        </button>
-      </div>
+      <!-- Right 3D Preview -->
+      <button type="button" class="cf-card cf-side cf-right" (click)="step(1)" aria-label="Next photo">
+        <img [src]="photos[nextIndex()].src" [alt]="photos[nextIndex()].caption" loading="lazy" />
+      </button>
     </div>
+
+    <p class="cf-caption" appRajReveal [revealDelayMs]="200">
+      {{ photos[activeIndex()].caption }}
+    </p>
+
+    <div class="cf-controls" appRajReveal [revealDelayMs]="280">
+      <button type="button" class="cf-nav-btn" (click)="step(-1)">←</button>
+      <div class="cf-dots" role="tablist" aria-label="Select photo">
+        @for (p of photos; track p.src; let i = $index) {
+          <button type="button" class="cf-dot" [class.active]="i === activeIndex()" (click)="select(i)" [attr.aria-label]="'Photo ' + (i + 1)"></button>
+        }
+      </div>
+      <button type="button" class="cf-nav-btn" (click)="step(1)">→</button>
+    </div>
+
+    <button type="button" class="cf-album-btn" (click)="openPhoto.emit(activeIndex())" appRajReveal [revealDelayMs]="360">
+      {{ lang() === 'gu' ? 'બધા ફોટા જુઓ →' : 'View Full Album →' }}
+    </button>
   </div>
 </section>

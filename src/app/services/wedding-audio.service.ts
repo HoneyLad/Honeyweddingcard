@@ -4,7 +4,7 @@ interface YTPlayerInstance {
   playVideo(): void;
   pauseVideo(): void;
   seekTo(seconds: number, allowSeekAhead: boolean): void;
-  loadVideoById(videoId: string): void;
+  loadVideoById(videoId: string | { videoId: string; startSeconds?: number }): void;
   setLoop?(loopPlaylists: boolean): void;
   getVideoData?(): { video_id?: string };
   unMute(): void;
@@ -54,22 +54,29 @@ export class WeddingAudioService {
   readonly activeSource = signal<'youtube' | 'fallback'>('youtube');
 
   private youtubeVideoId = 'MWT0Bg1D1P4';
+  private startSeconds = 0;
   private readonly fallbackAudioSrc = '/assets/audio/wedding-song.mp3';
 
   private ytPlayer: YTPlayerInstance | null = null;
   private ytContainer: HTMLElement | null = null;
   private ytInitStarted = false;
   private wantPlayOnReady = false;
+  private hasSeekedInitial = false;
   private fallbackAudio: HTMLAudioElement | null = null;
 
-  setVideoId(videoId: string): void {
-    if (!videoId || this.youtubeVideoId === videoId) {
+  setVideoId(videoId: string, startSeconds = 0): void {
+    if (!videoId) {
       return;
     }
+    const changed = this.youtubeVideoId !== videoId || this.startSeconds !== startSeconds;
     this.youtubeVideoId = videoId;
-    if (this.ytPlayer && this.youtubeReady() && !this.youtubeBlocked()) {
+    this.startSeconds = startSeconds;
+    if (changed) {
+      this.hasSeekedInitial = false;
+    }
+    if (changed && this.ytPlayer && this.youtubeReady() && !this.youtubeBlocked()) {
       try {
-        this.ytPlayer.loadVideoById(videoId);
+        this.ytPlayer.loadVideoById({ videoId, startSeconds: this.startSeconds });
         if (!this.wantPlayOnReady && !this.isPlaying()) {
           this.ytPlayer.pauseVideo();
         }
@@ -80,6 +87,7 @@ export class WeddingAudioService {
   }
 
   initYouTubePlayer(hostElement: HTMLElement): void {
+    this.ensureFallbackAudio();
     if (typeof window === 'undefined' || this.ytInitStarted || this.youtubeBlocked()) {
       return;
     }
@@ -124,6 +132,7 @@ export class WeddingAudioService {
         playsinline: 1,
         rel: 0,
         modestbranding: 1,
+        start: this.startSeconds,
         origin: window.location.origin,
       },
       events: {
@@ -138,7 +147,11 @@ export class WeddingAudioService {
           }
           if (this.wantPlayOnReady) {
             event.target.unMute();
-            event.target.setVolume(75);
+            event.target.setVolume(78);
+            if (this.startSeconds > 0 && !this.hasSeekedInitial) {
+              this.hasSeekedInitial = true;
+              event.target.seekTo(this.startSeconds, true);
+            }
             event.target.playVideo();
           }
         },
@@ -240,7 +253,11 @@ export class WeddingAudioService {
       try {
         this.activeSource.set('youtube');
         this.ytPlayer.unMute();
-        this.ytPlayer.setVolume(75);
+        this.ytPlayer.setVolume(78);
+        if (this.startSeconds > 0 && !this.hasSeekedInitial) {
+          this.hasSeekedInitial = true;
+          this.ytPlayer.seekTo(this.startSeconds, true);
+        }
         this.ytPlayer.playVideo();
         this.isPlaying.set(true);
         return true;
@@ -251,10 +268,9 @@ export class WeddingAudioService {
     }
 
     if (!this.youtubeBlocked() && !this.youtubeReady()) {
-      // Player still loading: start fallback softly or wait for YouTube onReady
-      this.activeSource.set('youtube');
-      this.isPlaying.set(true);
-      return true;
+      // Player still loading: start preloaded local audio immediately, then hand off to YouTube onReady
+      this.activeSource.set('fallback');
+      return this.playFallback();
     }
 
     this.activeSource.set('fallback');

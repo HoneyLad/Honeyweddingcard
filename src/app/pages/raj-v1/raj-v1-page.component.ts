@@ -1,7 +1,8 @@
 import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { InviteLang } from '../../data/raj-kankotri.data';
+import { KANKOTRI_DATA } from '../../data/kankotri.data';
 import { WeddingAudioService } from '../../services/wedding-audio.service';
-import { RAJ_ENGAGEMENT_PHOTOS } from '../raj-shared/raj-invite.utils';
+import { RajGalleryPhoto } from '../raj-shared/raj-invite.utils';
 import { RajLightboxComponent } from '../raj-shared/raj-lightbox.component';
 import { RajV1GateComponent } from './components/raj-v1-gate/raj-v1-gate.component';
 import { RajV1CourtyardComponent } from './components/raj-v1-courtyard/raj-v1-courtyard.component';
@@ -33,7 +34,14 @@ export class RajV1PageComponent implements OnInit, OnDestroy {
   protected readonly gateOpened = signal(false);
   protected readonly lang = signal<InviteLang>('gu');
   protected readonly lightboxIndex = signal<number | null>(null);
-  protected readonly photos = RAJ_ENGAGEMENT_PHOTOS;
+  protected readonly photos: readonly RajGalleryPhoto[] = KANKOTRI_DATA.storyFrames.extraGallery
+    .filter((item) => item.caption !== 'Raj & Honey — Close to the Heart')
+    .map((item) => ({
+      src: item.src,
+      captionEn: item.caption,
+      captionGu: item.caption,
+      aspect: 'portrait',
+    }));
 
   protected readonly activePhoto = computed(() => {
     const idx = this.lightboxIndex();

@@ -1,278 +1,425 @@
-.mint-gate-overlay {
+.haveli-3d-stage {
   position: fixed;
   inset: 0;
-  z-index: 960;
+  z-index: 900;
+  perspective: 1400px;
+  perspective-origin: 50% 50%;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 16px;
   overflow: hidden;
-  transition:
-    opacity 0.6s ease 0.85s,
-    visibility 0.6s ease 0.85s;
+  background: transparent;
+  transition: opacity 0.8s ease 2.15s, visibility 0.8s ease 2.15s;
 
   &.is-open {
     pointer-events: none;
     opacity: 0;
     visibility: hidden;
 
-    .mint-door-left {
-      transform: translateX(-104%);
+    .door-left {
+      transform: rotateY(-115deg);
     }
 
-    .mint-door-right {
-      transform: translateX(104%);
+    .door-right {
+      transform: rotateY(115deg);
     }
 
-    .center-strip-card {
+    .portal-light-burst {
+      opacity: 0.75;
+      transform: scale(2.4);
+    }
+
+    .golden-sparkles span {
+      opacity: 1;
+      transform: translateY(-110px) scale(1.4);
+    }
+
+    .jharokha-card-wrap {
       opacity: 0;
-      transform: scale(0.93);
+      transform: translateZ(140px) scale(1.06);
     }
   }
 }
 
-.mint-door {
+.door-frame-3d {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  transform-style: preserve-3d;
+}
+
+.haveli-door {
+  position: relative;
+  width: 50%;
+  height: 100%;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(229, 183, 92, 0.022) 0px,
+      rgba(229, 183, 92, 0.022) 1px,
+      transparent 1px,
+      transparent 38px
+    ),
+    radial-gradient(circle at 50% 45%, #372519 0%, #22160f 62%, #110b07 100%);
+  box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.72);
+  transition: transform 2.4s cubic-bezier(0.35, 0.05, 0.18, 1) 0.15s;
+}
+
+.door-left {
+  transform-origin: left center;
+  border-right: 1px solid rgba(216, 166, 72, 0.58);
+}
+
+.door-right {
+  transform-origin: right center;
+  border-left: 1px solid rgba(216, 166, 72, 0.58);
+}
+
+.door-pillar {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 50.5%;
-  background: linear-gradient(155deg, #cde3da 0%, #bad7cc 60%, #b0cfc3 100%);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: clamp(1.25rem, 4vh, 3rem) clamp(1rem, 3vw, 2.75rem);
-  transition: transform 1.15s cubic-bezier(0.76, 0, 0.24, 1);
-  box-shadow: inset 0 0 60px rgba(42, 72, 56, 0.14);
+  width: clamp(14px, 3vw, 34px);
+  background: linear-gradient(90deg, rgba(216, 166, 72, 0.14), rgba(216, 166, 72, 0.03), rgba(216, 166, 72, 0.12));
+  border-inline: 1px solid rgba(216, 166, 72, 0.28);
+  pointer-events: none;
 }
 
-.mint-door-left {
-  left: 0;
-  align-items: flex-start;
-  border-right: 1.5px solid #5e896f;
-}
+.pillar-left { left: 0; }
+.pillar-right { right: 0; }
 
-.mint-door-right {
-  right: 0;
-  align-items: flex-end;
-  border-left: 1.5px solid #5e896f;
-}
-
-.door-fold-crease {
+.door-gold-border {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 44%;
-  height: 1px;
-  background: linear-gradient(90deg, rgba(64, 96, 78, 0.15), rgba(64, 96, 78, 0.35), rgba(64, 96, 78, 0.15));
-  box-shadow: 0 2px 5px rgba(42, 72, 56, 0.14);
+  inset: clamp(12px, 2.5vw, 26px);
+  border: 1.5px solid rgba(229, 183, 92, 0.55);
+  box-shadow: inset 0 0 0 5px rgba(229, 183, 92, 0.08);
+  border-radius: 6px;
   pointer-events: none;
 }
 
-.floral-twig {
-  width: clamp(92px, 13vw, 148px);
-  height: auto;
+.door-carved-panels {
+  position: absolute;
+  inset: clamp(24px, 4.5vw, 48px) clamp(26px, 5vw, 56px);
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: clamp(14px, 2.6vw, 28px);
   pointer-events: none;
 }
 
-.twig-right {
-  transform: scaleX(-1);
+.carved-panel {
+  border: 1px solid rgba(229, 183, 92, 0.24);
+  border-radius: 8px;
+  background: radial-gradient(circle at 50% 50%, rgba(229, 183, 92, 0.04) 0%, rgba(16, 10, 6, 0.24) 100%);
+  box-shadow: inset 0 0 0 6px rgba(229, 183, 92, 0.04);
 }
 
-.mint-elephant {
-  width: min(76%, 245px);
-  height: auto;
-  filter: drop-shadow(0 12px 20px rgba(42, 68, 53, 0.25));
-  pointer-events: none;
-}
-
-.elephant-left {
-  transform: scaleX(-1);
-}
-
-.center-strip-card {
-  position: relative;
-  z-index: 3;
-  width: min(88vw, 390px);
-  min-height: min(86dvh, 620px);
-  background: linear-gradient(180deg, #fcf9f2 0%, #f5efe3 100%);
-  border: 2px solid #5e896f;
-  outline: 1px dashed rgba(154, 123, 79, 0.55);
-  outline-offset: -8px;
-  box-shadow: 0 24px 65px rgba(32, 56, 42, 0.28);
-  padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1.15rem, 3.5vw, 2rem);
+.door-brass-knocker {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  transition: opacity 0.5s ease, transform 0.5s ease;
+  pointer-events: none;
+  z-index: 3;
 }
 
-.ganesha-line-art {
-  width: 48px;
-  height: 56px;
-  color: #466953;
-  margin-bottom: 0.65rem;
+.knocker-left { right: clamp(12px, 2.4vw, 28px); }
+.knocker-right { left: clamp(12px, 2.4vw, 28px); }
+
+.knocker-plate {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f9e2a6, #a67422);
+  border: 1px solid #f7df9c;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
 }
 
-.gate-mantra {
-  margin: 0 0 0.7rem;
-  font-family: 'Noto Serif Gujarati', serif;
-  font-size: clamp(1.15rem, 2.4vw, 1.4rem);
-  font-weight: 700;
-  color: #365642;
+.knocker-ring {
+  margin-top: -4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 3px solid #d8a648;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.55);
 }
 
-.gate-shlok {
+.door-arch-carving {
+  position: absolute;
+  top: 52%;
+  transform: translateY(-50%);
+  width: clamp(160px, 24vw, 270px);
+  height: auto;
+  pointer-events: none;
+}
+
+.arch-left {
+  left: clamp(20px, 8%, 90px);
+}
+
+.arch-right {
+  right: clamp(20px, 8%, 90px);
+}
+
+.door-corner-bracket {
+  position: absolute;
+  top: clamp(14px, 2.6vw, 28px);
+  width: clamp(42px, 5.5vw, 64px);
+  height: auto;
+  pointer-events: none;
+}
+
+.bracket-tl { left: clamp(14px, 2.6vw, 28px); }
+.bracket-tr { right: clamp(14px, 2.6vw, 28px); transform: scaleX(-1); }
+
+.hanging-lantern {
+  position: absolute;
+  top: 0;
+  width: clamp(26px, 4.5vw, 48px);
+  height: auto;
+  transform-origin: top center;
+  filter: drop-shadow(0 0 18px rgba(255, 216, 130, 0.68));
+  animation: lanternSway 3.8s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.l-outer { left: clamp(18px, 14%, 130px); }
+.l-inner { left: clamp(54px, 28%, 230px); animation-delay: -1.4s; }
+.r-inner { right: clamp(54px, 28%, 230px); animation-delay: -0.9s; }
+.r-outer { right: clamp(18px, 14%, 130px); animation-delay: -2.2s; }
+
+@keyframes lanternSway {
+  from { transform: rotate(-3deg); }
+  to { transform: rotate(3deg); }
+}
+
+.portal-light-burst {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 224, 150, 0.85) 0%, rgba(216, 166, 72, 0.34) 40%, transparent 72%);
+  transform: scale(0.4);
+  transition: opacity 0.9s ease 0.12s, transform 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+  pointer-events: none;
+}
+
+.golden-sparkles {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+
+  span {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff4c2 0%, #d8a648 70%);
+    box-shadow: 0 0 12px #f6d58b;
+    opacity: 0;
+    transition: opacity 0.7s ease 0.2s, transform 1.5s ease-out 0.2s;
+
+    &:nth-child(1) { left: 18%; top: 62%; }
+    &:nth-child(2) { left: 32%; top: 44%; }
+    &:nth-child(3) { left: 46%; top: 68%; }
+    &:nth-child(4) { left: 58%; top: 38%; }
+    &:nth-child(5) { left: 72%; top: 64%; }
+    &:nth-child(6) { left: 82%; top: 46%; }
+    &:nth-child(7) { left: 26%; top: 76%; }
+    &:nth-child(8) { left: 66%; top: 74%; }
+  }
+}
+
+.jharokha-card-wrap {
+  position: relative;
+  z-index: 5;
+  width: min(92vw, 490px);
+  padding: clamp(3.3rem, 8.5vw, 4.2rem) clamp(2rem, 5.5vw, 2.9rem) clamp(1.6rem, 3.8vw, 2.1rem);
+  filter: drop-shadow(0 26px 56px rgba(10, 2, 4, 0.65));
+  transition: opacity 0.6s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.jharokha-svg-bg {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  margin-bottom: 0.75rem;
-  padding: 0.52rem 0.45rem;
-  border-block: 1px solid rgba(154, 123, 79, 0.36);
+  height: 100%;
+  pointer-events: none;
+}
+
+.card-rose {
+  position: absolute;
+  bottom: 10px;
+  width: clamp(54px, 13vw, 76px);
+  height: auto;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.rose-bl { left: 10px; }
+.rose-br { right: 10px; transform: scaleX(-1); }
+
+.card-inner {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card-ganesha {
+  width: 44px;
+  height: 52px;
+  color: #6b151d;
+  margin-bottom: 0.4rem;
+}
+
+.card-mantra {
+  margin: 0 0 0.5rem;
+  font-family: 'Noto Serif Gujarati', 'Cormorant Garamond', serif;
+  font-size: clamp(1.08rem, 2.4vw, 1.32rem);
+  font-weight: 600;
+  color: #541219;
+}
+
+.card-shlok {
+  width: 100%;
+  margin: 0 0 0.65rem;
+  padding: 0.42rem 0.5rem;
+  border-block: 1px solid rgba(216, 166, 72, 0.45);
+  background-color: rgba(255, 250, 240, 0.72);
 
   p {
     margin: 0;
     font-family: 'Noto Serif Gujarati', 'Cormorant Garamond', serif;
     font-style: italic;
-    font-size: clamp(0.8rem, 1.35vw, 0.9rem);
+    font-size: clamp(0.75rem, 1.35vw, 0.88rem);
     font-weight: 600;
-    line-height: 1.5;
-    color: #5b3a34;
+    line-height: 1.48;
+    color: #581118;
   }
 }
 
-.gate-subcopy {
-  margin: 0;
-  font-size: clamp(0.88rem, 1.6vw, 0.98rem);
-  line-height: 1.5;
-  color: #3b443e;
-  max-width: 280px;
-}
-
-.gate-couple {
-  margin: 0.85rem 0 1.15rem;
-  font-family: 'Noto Serif Gujarati', 'Cinzel', serif;
-  font-size: clamp(1.32rem, 2.8vw, 1.68rem);
-  font-weight: 700;
-  color: #2c4636;
+.card-couple {
+  margin: 0.25rem 0 0.9rem;
+  font-family: 'Cinzel', 'Noto Serif Gujarati', serif;
+  font-size: clamp(1.26rem, 2.8vw, 1.58rem);
+  font-weight: 600;
+  color: #4c0f15;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
   flex-wrap: wrap;
+  gap: 0.35rem;
 }
 
-.gate-sang {
-  font-size: 0.54em;
-  color: #9e6b2b;
+.card-sang {
+  font-size: 0.56em;
+  color: #82530d;
+}
+
+.card-open-btn {
+  background: linear-gradient(135deg, #332014 0%, #1b110b 100%);
+  color: #f7df9c;
+  border: 1.5px solid #d5a649;
+  border-radius: 9999px;
+  padding: 0.68rem 1.95rem;
+  font-family: 'Cormorant Garamond', 'Noto Sans Gujarati', serif;
+  font-size: 1.06rem;
   font-weight: 600;
-}
-
-.ribbon-open-btn {
-  background: linear-gradient(180deg, #f2d9d5 0%, #e4bebe 100%);
-  color: #3f2826;
-  border: 1.5px solid #967241;
-  clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0% 50%);
-  padding: 0.72rem 2.15rem;
-  font-size: 0.98rem;
-  font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 8px 20px rgba(64, 48, 34, 0.18);
-  transition: transform 0.2s ease;
+  animation: ctaGlow 2.4s ease-in-out infinite;
+  transition: transform 0.22s ease;
 
-  &:hover {
+  &:hover,
+  &:focus-visible {
     transform: translateY(-2px) scale(1.03);
+    outline: none;
   }
 }
 
-.gate-audio {
-  margin: 0.75rem 0 0.55rem;
-  font-size: 0.74rem;
-  font-weight: 600;
-  color: #5d5148;
+@keyframes ctaGlow {
+  0%,
+  100% {
+    box-shadow: 0 10px 26px rgba(27, 17, 11, 0.42), 0 0 0 0 rgba(213, 166, 73, 0.42);
+  }
+  50% {
+    box-shadow: 0 12px 30px rgba(27, 17, 11, 0.52), 0 0 0 8px rgba(213, 166, 73, 0);
+  }
 }
 
-.gate-lang-switch {
+.card-audio-hint {
+  margin: 0.55rem 0 0.45rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #5c3c24;
+}
+
+.card-lang-bar {
   display: inline-flex;
-  border: 1px solid #5e896f;
+  border: 1px solid rgba(200, 146, 43, 0.58);
   border-radius: 9999px;
   padding: 2px;
-  background: #fffdf8;
+  background-color: rgba(255, 252, 245, 0.92);
 
   button {
     border: none;
     background: transparent;
-    color: #365642;
+    color: #2c1a10;
     font-size: 0.72rem;
-    font-weight: 700;
+    font-weight: 600;
     padding: 0.22rem 0.65rem;
     border-radius: 9999px;
     cursor: pointer;
 
     &.active {
-      background: #466953;
-      color: #faf7f0;
+      background: linear-gradient(135deg, #332014 0%, #1b110b 100%);
+      color: #f7df9c;
     }
   }
 }
 
 @media (max-width: 640px) {
-  .mint-gate-overlay {
-    align-items: flex-start;
-    padding-top: clamp(2.4rem, 7dvh, 3.75rem);
+  .l-inner,
+  .r-inner,
+  .door-brass-knocker {
+    display: none;
   }
 
-  .mint-door {
-    padding: 0.85rem 0.45rem 0.7rem;
+  .door-carved-panels {
+    inset: 18px 14px;
+    gap: 12px;
   }
 
-  .floral-twig {
-    width: 78px;
+  .jharokha-card-wrap {
+    width: min(92vw, 355px);
+    padding: 3.1rem 1.35rem 1.35rem;
   }
 
-  .mint-elephant {
-    width: 96%;
-    max-height: 21dvh;
-    object-fit: contain;
-  }
-
-  .center-strip-card {
-    width: min(86vw, 338px);
-    min-height: 0;
-    padding: 1rem 0.9rem;
-  }
-
-  .ganesha-line-art {
+  .card-ganesha {
     width: 36px;
     height: 42px;
-    margin-bottom: 0.4rem;
   }
 
-  .gate-mantra {
-    margin-bottom: 0.4rem;
-    font-size: 1.05rem;
+  .card-shlok p {
+    font-size: 0.72rem;
   }
+}
 
-  .gate-shlok {
-    margin-bottom: 0.5rem;
-    padding: 0.4rem;
-
-    p {
-      font-size: 0.74rem;
-      line-height: 1.42;
-    }
-  }
-
-  .gate-subcopy {
-    font-size: 0.82rem;
-    line-height: 1.38;
-  }
-
-  .gate-couple {
-    margin: 0.55rem 0 0.75rem;
-    font-size: 1.2rem;
-  }
-
-  .ribbon-open-btn {
-    padding: 0.58rem 1.8rem;
-    font-size: 0.9rem;
+@media (prefers-reduced-motion: reduce) {
+  .haveli-3d-stage,
+  .haveli-door,
+  .hanging-lantern,
+  .jharokha-card-wrap,
+  .card-open-btn {
+    animation: none;
+    transition: none;
   }
 }

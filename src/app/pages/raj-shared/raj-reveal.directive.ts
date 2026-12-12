@@ -25,9 +25,14 @@ export class RajRevealDirective implements AfterViewInit, OnDestroy {
       return;
     }
 
+    const isLocked = (): boolean => document.body.style.overflow === 'hidden';
+
     const revealIfVisible = (): void => {
+      if (isLocked()) {
+        return;
+      }
       const rect = node.getBoundingClientRect();
-      if (rect.top <= window.innerHeight * 0.96 && rect.bottom >= -40) {
+      if (rect.top <= window.innerHeight * 0.94 && rect.bottom >= -40) {
         node.classList.add('is-revealed');
         this.teardown();
       }
@@ -35,6 +40,9 @@ export class RajRevealDirective implements AfterViewInit, OnDestroy {
 
     this.observer = new IntersectionObserver(
       (entries) => {
+        if (isLocked()) {
+          return;
+        }
         for (const entry of entries) {
           if (entry.isIntersecting) {
             node.classList.add('is-revealed');

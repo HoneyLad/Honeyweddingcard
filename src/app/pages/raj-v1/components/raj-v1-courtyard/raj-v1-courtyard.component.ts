@@ -13,7 +13,9 @@ export class RajV1CourtyardComponent {
 
   protected readonly data = RAJ_KANKOTRI_DATA;
 
-  protected scrollToScrolls(): void {
-    document.getElementById('raj-v1-scrolls')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  protected scrollToPatrika(): void {
+    document
+      .getElementById('raj-v1-patrika')
+      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 }

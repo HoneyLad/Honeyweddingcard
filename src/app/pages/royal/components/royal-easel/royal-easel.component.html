@@ -32,7 +32,7 @@
     <button
       type="button"
       class="floral-action-btn"
-      (click)="downloadCalendar()"
+      (click)="showCalendar.set(true)"
       aria-label="Save wedding date to calendar"
     >
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -86,4 +86,15 @@
       {{ lang() === 'gu' ? 'હની અને રાજ · ૨૨ ફેબ્રુઆરી ૨૦૨૭ · સુરત' : 'Honey & Raj · 22 February 2027 · Surat' }}
     </span>
   </div>
+
+  @if (showCalendar()) {
+    <app-wedding-calendar-modal
+      [lang]="lang()"
+      [coupleLine]="lang() === 'gu' ? 'ચિ. હની સંગ ચિ. રાજ (લાડ પરિવાર)' : 'Honey & Raj (Lad Parivar)'"
+      [venueLine]="lang() === 'gu' ? venue.addressGu : venue.addressEn"
+      [googleCalendarUrl]="googleCalendarUrl"
+      (closeModal)="showCalendar.set(false)"
+      (downloadIcs)="downloadCalendar()"
+    />
+  }
 </footer>

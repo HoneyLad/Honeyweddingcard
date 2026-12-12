@@ -1,262 +1,269 @@
-.cream-scroll-section {
-  position: relative;
-  background: linear-gradient(180deg, #c9e2d9 0%, #d3e7df 100%);
-  padding: clamp(0.75rem, 2vw, 1.5rem) 14px clamp(2.5rem, 5vw, 4rem);
-  overflow: hidden;
-}
-
-.mint-linen-bg {
-  position: absolute;
-  inset: 0;
-  opacity: 0.22;
-  background-image: radial-gradient(circle at 22px 22px, rgba(70, 105, 83, 0.25) 1.5px, transparent 2px);
-  background-size: 44px 44px;
-  pointer-events: none;
-}
-
-.cream-scroll-stack {
-  position: relative;
-  z-index: 2;
-  max-width: 790px;
-  margin-inline: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.cream-roller {
-  width: 100%;
-  height: 28px;
-  display: flex;
-  align-items: center;
-  position: relative;
-  z-index: 3;
-  filter: drop-shadow(0 6px 12px rgba(34, 58, 44, 0.2));
-}
-
-.cream-bar {
-  flex: 1;
-  height: 20px;
-  background: linear-gradient(180deg, #fffdf9 0%, #efe6d3 52%, #cbbba0 100%);
-  border-block: 1px solid #b58d3d;
-}
-
-.gold-finial {
-  width: 22px;
-  height: 28px;
-  background: linear-gradient(180deg, #f3d285 0%, #c8922b 54%, #825914 100%);
-  border-radius: 5px;
-  border: 1px solid #825914;
-  position: relative;
-
-  &::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 6px;
-    height: 14px;
-    background: linear-gradient(180deg, #f5dc99 0%, #b58022 100%);
-    border-radius: 2px;
-  }
-}
-
-.finial-left::after {
-  left: -5px;
-}
-
-.finial-right::after {
-  right: -5px;
-}
-
-.scroll-sheet {
-  width: calc(100% - 40px);
-  display: grid;
-  grid-template-rows: 0fr;
-  background: linear-gradient(180deg, #fbf8f0 0%, #f5efe2 100%);
-  border-inline: 1.5px solid #bfa065;
+.patrika-book-section {
+  background: radial-gradient(circle at 50% 0%, #fbf5e8 0%, #f1e5ce 100%);
+  padding: clamp(2.75rem, 6vw, 4.5rem) 16px;
   text-align: center;
-  color: #2d322e;
-  opacity: 0;
-  transition:
-    grid-template-rows 1.15s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.5s ease;
-
-  &.is-unrolled {
-    grid-template-rows: 1fr;
-    opacity: 1;
-  }
 }
 
-.sheet-clip {
-  overflow: hidden;
-  min-height: 0;
-}
-
-.sheet-pad {
-  padding: 10px;
-}
-
-.sheet-stitch {
-  border: 1px dashed rgba(181, 141, 61, 0.6);
-  padding: clamp(1.35rem, 3.5vw, 2.25rem) clamp(0.95rem, 3vw, 2rem);
-}
-
-.shloka-line {
-  margin: 0 0 1.15rem;
-  font-family: 'Noto Serif Gujarati', 'Cormorant Garamond', serif;
-  font-weight: 600;
-  font-size: clamp(0.92rem, 1.55vw, 1.08rem);
-  color: #466953;
-}
-
-.scroll-person-name {
-  margin: 0 0 0.55rem;
-  font-family: 'Noto Serif Gujarati', 'Cinzel', serif;
-  font-size: clamp(1.45rem, 2.8vw, 1.95rem);
-  color: #263d2f;
-}
-
-.relation-note,
-.relation-sub,
-.invite-prose,
-.addr-note,
-.verse-line {
-  margin: 0 auto 0.45rem;
-  max-width: 600px;
-  font-size: clamp(0.9rem, 1.45vw, 1rem);
-  line-height: 1.72;
-  color: #363c37;
-}
-
-.relation-sub {
-  color: #6b4e35;
-  font-weight: 600;
-}
-
-.invite-prose {
-  margin-top: 0.85rem;
-}
-
-.pink-lotus-flourish {
-  max-width: 210px;
-  margin: 1.15rem auto 0;
-
-  svg {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-}
-
-.kankotri-block {
-  margin-block: 0.45rem;
-}
-
-.block-heading {
-  margin: 0 0 0.75rem;
-  font-family: 'Noto Serif Gujarati', serif;
-  font-size: clamp(1.06rem, 1.9vw, 1.32rem);
-  color: #365642;
-}
-
-.host-strong {
-  margin: 0.2rem 0;
-  font-weight: 700;
-  font-size: 1.02rem;
-  color: #263d2f;
-}
-
-.kids-highlight {
-  margin: 0.75rem 0 0;
-  font-weight: 700;
-  color: #8f4754;
-  font-size: 0.94rem;
-}
-
-.soft-rule {
-  margin: 1.15rem auto;
-  color: #b58d3d;
-  font-size: 0.9rem;
-}
-
-.pairs-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  max-width: 610px;
+.book-shell {
+  max-width: 840px;
   margin-inline: auto;
 }
 
-.pair-line {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.3rem 1.4rem;
-  padding-block: 0.25rem;
-  border-bottom: 1px solid rgba(181, 141, 61, 0.2);
-  font-size: 0.88rem;
-  color: #363c37;
+.book-lotus-crown {
+  width: min(46vw, 195px);
+  height: auto;
+  margin: 0 auto 0.55rem;
 }
 
-.mobile-summary-box {
-  display: none;
-}
-
-.expand-roster-btn {
-  margin-top: 0.65rem;
-  border: 1px solid #5e896f;
-  background: #eff6f2;
-  color: #365642;
-  border-radius: 9999px;
-  padding: 0.45rem 1.15rem;
-  font-size: 0.82rem;
+.book-kicker {
+  margin: 0 0 0.3rem;
+  font-family: 'Noto Sans Gujarati', 'Cinzel', serif;
+  font-size: 0.78rem;
   font-weight: 700;
-  cursor: pointer;
+  letter-spacing: 0.2em;
+  color: #8c5f14;
 }
 
-@media (max-width: 768px) {
-  .mobile-summary-box {
-    display: block;
-  }
+.book-title {
+  margin: 0 0 1.35rem;
+  font-family: 'Noto Serif Gujarati', 'Cinzel', serif;
+  font-size: clamp(1.75rem, 3.8vw, 2.5rem);
+  font-weight: 600;
+  color: #2c1610;
+}
 
-  .desktop-heading {
-    display: none;
-  }
+.chapter-stepper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-bottom: 1.65rem;
 
-  .desktop-roster-block {
-    display: none;
-    margin-top: 1rem;
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    border: 1.5px solid #d4a243;
+    background-color: #fffdf8;
+    color: #2c1610;
+    border-radius: 9999px;
+    padding: 0.48rem 1.15rem;
+    font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.86rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(44, 22, 16, 0.08);
+    transition: all 0.25s ease;
 
-    &.mobile-open {
-      display: block;
+    &.active {
+      background: linear-gradient(135deg, #7a1c24 0%, #4d0f15 100%);
+      color: #fcf7eb;
+      border-color: #d8a648;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(77, 15, 21, 0.28);
     }
   }
 }
 
+.folio-3d-stage {
+  perspective: 1200px;
+}
+
+.velvet-book-cover {
+  padding: clamp(10px, 2.2vw, 16px);
+  border-radius: 130px 130px 20px 20px;
+  background: linear-gradient(160deg, #68171e 0%, #3d0c11 50%, #24140e 100%);
+  border: 2px solid #d8a648;
+  box-shadow: 0 26px 56px rgba(36, 20, 14, 0.34);
+}
+
+.parchment-page {
+  position: relative;
+  border-radius: 120px 120px 14px 14px;
+  background: linear-gradient(180deg, #fffdf7 0%, #f8efe0 100%);
+  border: 1.5px solid rgba(216, 166, 72, 0.72);
+  box-shadow: inset 0 0 0 5px #fffdf7, inset 0 0 0 6px rgba(216, 166, 72, 0.35);
+  padding: clamp(2.1rem, 4.5vw, 3rem) clamp(1rem, 3vw, 2.25rem) clamp(1.5rem, 3.5vw, 2.25rem);
+  color: #2b1610;
+}
+
+.corner-ornament {
+  position: absolute;
+  font-size: 0.9rem;
+  color: #b58225;
+  pointer-events: none;
+
+  &.tl { top: 20px; left: 38px; }
+  &.tr { top: 20px; right: 38px; }
+  &.bl { bottom: 14px; left: 18px; }
+  &.br { bottom: 14px; right: 18px; }
+}
+
+.folio-enter {
+  animation: folioTurnIn 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes folioTurnIn {
+  from {
+    opacity: 0;
+    transform: rotateX(10deg) translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: rotateX(0deg) translateY(0) scale(1);
+  }
+}
+
+.folio-shloka {
+  margin: 0 0 0.95rem;
+  font-family: 'Noto Serif Gujarati', serif;
+  font-size: clamp(0.95rem, 1.7vw, 1.12rem);
+  font-weight: 600;
+  color: #7a1c24;
+}
+
+.folio-invite,
+.folio-verse {
+  margin: 0 auto 0.5rem;
+  max-width: 610px;
+  font-family: 'Noto Sans Gujarati', 'Cormorant Garamond', serif;
+  font-size: clamp(0.9rem, 1.5vw, 1.02rem);
+  line-height: 1.72;
+  color: #362018;
+}
+
+.folio-subheading {
+  margin: 0 0 0.75rem;
+  font-family: 'Noto Serif Gujarati', 'Cinzel', serif;
+  font-size: clamp(1.06rem, 2vw, 1.3rem);
+  font-weight: 600;
+  color: #7a1c24;
+}
+
+.folio-hosts p,
+.folio-grandparents p {
+  margin: 0.25rem 0;
+  font-family: 'Noto Sans Gujarati', serif;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #2b1610;
+}
+
+.folio-address {
+  margin: 0.65rem 0 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #6b4720;
+}
+
+.folio-kids {
+  margin: 0.8rem 0 0;
+  font-family: 'Noto Serif Gujarati', serif;
+  font-weight: 600;
+  color: #7a1c24;
+}
+
+.folio-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  max-width: 300px;
+  margin: 1.2rem auto;
+
+  span {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212, 162, 67, 0.78), transparent);
+  }
+
+  b {
+    color: #a6741e;
+    font-weight: 400;
+  }
+}
+
+.folio-pairs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  max-width: 620px;
+  margin-inline: auto;
+}
+
+.pair-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem 1.4rem;
+  padding-block: 0.22rem;
+  border-bottom: 1px solid rgba(181, 130, 37, 0.2);
+  font-family: 'Noto Sans Gujarati', serif;
+  font-size: clamp(0.84rem, 1.35vw, 0.96rem);
+  color: #2b1610;
+}
+
+.next-chapter-btn {
+  margin-top: 1.35rem;
+  border: 1.5px solid #d8a648;
+  background: linear-gradient(135deg, #7a1c24 0%, #4d0f15 100%);
+  color: #fcf7eb;
+  border-radius: 9999px;
+  padding: 0.56rem 1.45rem;
+  font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(77, 15, 21, 0.24);
+}
+
 @media (max-width: 640px) {
-  .cream-roller {
-    height: 24px;
+  .patrika-book-section {
+    padding: 2rem 12px;
   }
 
-  .cream-bar {
-    height: 17px;
+  .chapter-stepper {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 0.35rem;
+    margin-bottom: 1.15rem;
+
+    button {
+      padding: 0.42rem 0.65rem;
+      font-size: 0.72rem;
+      justify-content: center;
+      white-space: nowrap;
+      flex: 0 1 auto;
+    }
   }
 
-  .gold-finial {
-    width: 17px;
-    height: 24px;
+  .velvet-book-cover {
+    border-radius: 74px 74px 16px 16px;
+    padding: 8px;
   }
-
-  .scroll-sheet {
-    width: calc(100% - 22px);
+  .parchment-page {
+    border-radius: 68px 68px 12px 12px;
+    padding: 2rem 1.05rem 1.35rem;
   }
-
-  .sheet-pad {
-    padding: 7px;
+  .corner-ornament {
+    &.tl,
+    &.tr {
+      display: none;
+    }
   }
-
-  .pair-line {
+  .pair-row {
     grid-template-columns: 1fr;
-    gap: 0.2rem;
+    gap: 0.18rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .chapter-stepper {
+    gap: 0.25rem;
+
+    button {
+      padding: 0.38rem 0.48rem;
+      font-size: 0.66rem;
+    }
   }
 }
