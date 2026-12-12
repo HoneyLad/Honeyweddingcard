@@ -9,7 +9,6 @@
   [class.royal-theme]="isRoyalRoute()"
   [class.groom-theme]="isGroomRoute()"
   [class.raj-v1-theme]="groomVariant() === 'v1'"
-  [class.raj-v2-theme]="groomVariant() === 'v2'"
   [class.is-playing]="audioService.isPlaying()"
   (click)="toggleMusic()"
   [attr.aria-label]="audioService.isPlaying() ? 'Mute wedding song' : 'Play wedding song'"

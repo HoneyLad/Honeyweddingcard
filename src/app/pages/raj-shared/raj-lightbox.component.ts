@@ -25,11 +25,16 @@ import { RajGalleryPhoto } from './raj-invite.utils';
             ✕
           </button>
 
-          <img
-            [src]="item.src"
-            [alt]="lang() === 'gu' ? item.captionGu : item.captionEn"
-            class="lb-img"
-          />
+          <div class="lb-img-frame">
+            <span class="lb-loading" aria-hidden="true">{{ lang() === 'gu' ? 'ફોટો લોડ થાય છે...' : 'Loading photo...' }}</span>
+            <img
+              [src]="item.src"
+              [alt]="lang() === 'gu' ? item.captionGu : item.captionEn"
+              class="lb-img"
+              decoding="async"
+              fetchpriority="high"
+            />
+          </div>
 
           <div class="lb-footer">
             <p class="lb-caption">
@@ -97,6 +102,7 @@ import { RajGalleryPhoto } from './raj-invite.utils';
         position: absolute;
         top: 10px;
         right: 10px;
+        z-index: 3;
         width: 34px;
         height: 34px;
         border-radius: 9999px;
@@ -109,20 +115,42 @@ import { RajGalleryPhoto } from './raj-invite.utils';
         place-items: center;
       }
 
-      .lb-img {
+      .lb-img-frame {
+        position: relative;
         width: 100%;
-        max-height: 70dvh;
+        min-height: clamp(240px, 48dvh, 440px);
+        max-height: 68dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #faf7f1;
+        border-radius: 4px;
+        overflow: hidden;
+      }
+
+      .lb-loading {
+        position: absolute;
+        font-size: 0.8rem;
+        color: rgba(84, 18, 25, 0.55);
+        pointer-events: none;
+      }
+
+      .lb-img {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-height: 68dvh;
         object-fit: contain;
-        border-radius: 3px;
-        background: #141210;
+        display: block;
       }
 
       .lb-footer {
         padding-top: 12px;
         display: flex;
+        flex-direction: column;
         align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
         gap: 10px;
       }
 
@@ -132,11 +160,13 @@ import { RajGalleryPhoto } from './raj-invite.utils';
         font-size: 1.08rem;
         font-weight: 600;
         color: #241b1d;
+        text-align: center;
       }
 
       .lb-controls {
         display: flex;
         align-items: center;
+        justify-content: center;
         gap: 10px;
       }
 

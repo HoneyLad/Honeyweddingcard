@@ -136,8 +136,22 @@ section[id] {
   }
 }
 
+.raj-reveal {
+  opacity: 0;
+  transform: perspective(1000px) translateY(48px) rotateX(12deg) scale(0.92);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--raj-delay, 0ms),
+    transform 0.9s cubic-bezier(0.18, 1.15, 0.32, 1) var(--raj-delay, 0ms);
+
+  &.is-revealed {
+    opacity: 1;
+    transform: perspective(1000px) translateY(0) rotateX(0deg) scale(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .royal-reveal {
+  .royal-reveal,
+  .raj-reveal {
     opacity: 1;
     transform: none;
     transition: none;

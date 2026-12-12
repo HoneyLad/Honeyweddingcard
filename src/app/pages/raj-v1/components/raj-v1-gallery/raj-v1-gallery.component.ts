@@ -1,6 +1,6 @@
-import { Component, input, output } from '@angular/core';
-import { InviteLang, RAJ_KANKOTRI_DATA } from '../../../../data/raj-kankotri.data';
-import { RAJ_ENGAGEMENT_PHOTOS } from '../../../raj-shared/raj-invite.utils';
+import { Component, computed, input, output, signal } from '@angular/core';
+import { KANKOTRI_DATA } from '../../../../data/kankotri.data';
+import { InviteLang } from '../../../../data/raj-kankotri.data';
 import { RajRevealDirective } from '../../../raj-shared/raj-reveal.directive';
 
 @Component({
@@ -14,6 +14,22 @@ export class RajV1GalleryComponent {
   readonly lang = input.required<InviteLang>();
   readonly openPhoto = output<number>();
 
-  protected readonly photos = RAJ_ENGAGEMENT_PHOTOS;
-  protected readonly frames = RAJ_KANKOTRI_DATA.storyFrames;
+  protected readonly photos = KANKOTRI_DATA.storyFrames.extraGallery.filter(
+    (item) => item.caption !== 'Raj & Honey — Close to the Heart'
+  );
+  protected readonly activeIndex = signal(0);
+
+  protected readonly prevIndex = computed(
+    () => (this.activeIndex() - 1 + this.photos.length) % this.photos.length
+  );
+  protected readonly nextIndex = computed(() => (this.activeIndex() + 1) % this.photos.length);
+
+  protected step(delta: number): void {
+    const len = this.photos.length;
+    this.activeIndex.set((this.activeIndex() + delta + len) % len);
+  }
+
+  protected select(index: number): void {
+    this.activeIndex.set(index);
+  }
 }

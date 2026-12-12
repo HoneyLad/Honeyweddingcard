@@ -15,4 +15,10 @@ export class RajV1GateComponent {
 
   protected readonly gate = RAJ_KANKOTRI_DATA.gate;
   protected readonly couple = RAJ_KANKOTRI_DATA.couple;
+
+  protected onEnterPalace(): void {
+    if (!this.isOpen()) {
+      this.openGate.emit();
+    }
+  }
 }

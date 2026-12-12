@@ -1,67 +1,48 @@
-<section class="mint-courtyard-section">
-  <div class="mint-courtyard-scene">
-    <img
-      src="/assets/royal/palace-mandap.jpg"
-      alt="Pastel Mint Palace Mandap Courtyard"
-      class="scene-bg"
-      fetchpriority="high"
-    />
-    <div class="mint-aqua-wash"></div>
+<section class="darbar-hero">
+  <img src="/assets/royal/palace-mandap.jpg" alt="Royal Palace Darbar" class="darbar-bg" fetchpriority="high" />
+  <div class="darbar-scrim" aria-hidden="true"></div>
 
-    <!-- Language Toggle Top Left -->
-    <div class="mint-lang-switch" role="group" aria-label="Language switch">
-      <button
-        type="button"
-        class="mint-lang-btn"
-        [class.active]="lang() === 'gu'"
-        (click)="toggleLang.emit('gu')"
-      >
-        ગુજરાતી
-      </button>
-      <button
-        type="button"
-        class="mint-lang-btn"
-        [class.active]="lang() === 'en'"
-        (click)="toggleLang.emit('en')"
-      >
-        EN
-      </button>
-    </div>
-
-    <div class="courtyard-hero-box">
-      <p class="mint-invocations">
-        {{ lang() === 'gu' ? data.invocationsGu : data.invocationsEn }}
-      </p>
-
-      <h1 class="mint-names">
-        @if (lang() === 'gu') {
-          <span>{{ data.couple.groomGu }}</span>
-          <span class="mint-sang">{{ data.couple.sangGu }}</span>
-          <span>{{ data.couple.brideGu }}</span>
-        } @else {
-          <span>{{ data.couple.groomEn }}</span>
-          <span class="mint-amp">&amp;</span>
-          <span>{{ data.couple.brideEn }}</span>
-        }
-      </h1>
-
-      <div class="mint-parents-card">
-        <p>{{ lang() === 'gu' ? data.couple.groomParentsGu : data.couple.groomParentsEn }}</p>
-        <p>{{ lang() === 'gu' ? data.couple.brideParentsGu : data.couple.brideParentsEn }}</p>
-      </div>
-    </div>
+  <div class="lang-switch" role="group" aria-label="Language switch">
+    <button type="button" [class.active]="lang() === 'gu'" (click)="toggleLang.emit('gu')">ગુજરાતી</button>
+    <button type="button" [class.active]="lang() === 'en'" (click)="toggleLang.emit('en')">EN</button>
   </div>
 
-  <!-- Seamless Scroll Cue into Cream-Gold Parchment Scrolls -->
-  <div class="mint-scroll-cue-strip">
-    <button
-      type="button"
-      class="scroll-cue-pill"
-      (click)="scrollToScrolls()"
-      aria-label="Scroll down to read invitation scrolls"
-    >
-      <span>{{ lang() === 'gu' ? 'કંકોત્રી વાંચવા નીચે સ્ક્રોલ કરો' : 'Scroll down to unroll' }}</span>
-      <span class="cue-arrow" aria-hidden="true">⌄</span>
-    </button>
+  <div class="darbar-stage">
+    <p class="step-item step-1 invocations-pill">
+      {{ lang() === 'gu' ? data.invocationsGu : data.invocationsEn }}
+    </p>
+
+    <div class="step-item step-2 royal-crest-badge" aria-hidden="true">
+      <span>R</span>
+      <span class="crest-heart">✦</span>
+      <span>H</span>
+    </div>
+
+    <h2 class="step-item step-3 darbar-names">
+      @if (lang() === 'gu') {
+        <span>{{ data.couple.groomGu }}</span>
+        <span class="sang-badge">{{ data.couple.sangGu }}</span>
+        <span>{{ data.couple.brideGu }}</span>
+      } @else {
+        <span>{{ data.couple.groomEn }}</span>
+        <span class="sang-badge">&amp;</span>
+        <span>{{ data.couple.brideEn }}</span>
+      }
+    </h2>
+
+    <div class="step-item step-4 parents-glass-card">
+      <p>{{ lang() === 'gu' ? data.couple.groomParentsGu : data.couple.groomParentsEn }}</p>
+      <p>{{ lang() === 'gu' ? data.couple.brideParentsGu : data.couple.brideParentsEn }}</p>
+    </div>
+
+    <div class="step-item step-5 hero-3d-portrait">
+      <div class="portrait-arch-frame">
+        <img src="/assets/images/eng-234a1595.jpg" alt="Raj and Honey royal portrait" />
+      </div>
+      <button type="button" class="step-next-btn" (click)="scrollToPatrika()">
+        <span>{{ lang() === 'gu' ? 'કંકોત્રી વાંચો' : 'Read Royal Patrika' }}</span>
+        <span aria-hidden="true">↓</span>
+      </button>
+    </div>
   </div>
 </section>

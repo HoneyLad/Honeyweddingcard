@@ -1,11 +1,12 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input, output, signal } from '@angular/core';
 import { InviteLang, KANKOTRI_DATA } from '../../../../data/kankotri.data';
+import { WeddingCalendarModalComponent } from '../../../../components/wedding-calendar-modal/wedding-calendar-modal.component';
 import { RoyalRevealDirective } from '../../royal-reveal.directive';
 
 @Component({
   selector: 'app-royal-easel',
   standalone: true,
-  imports: [RoyalRevealDirective],
+  imports: [RoyalRevealDirective, WeddingCalendarModalComponent],
   templateUrl: './royal-easel.component.html',
   styleUrl: './royal-easel.component.scss',
 })
@@ -15,6 +16,9 @@ export class RoyalEaselComponent {
 
   protected readonly venue = KANKOTRI_DATA.venue;
   protected readonly couple = KANKOTRI_DATA.couple;
+  protected readonly showCalendar = signal(false);
+  protected readonly googleCalendarUrl =
+    'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Honey+%26+Raj+Wedding+(Hast+Melap)&dates=20270222T123000Z/20270222T173000Z&details=Grahshanti+2%3A00+PM+%7C+Bhojan+5%3A00+PM+%7C+Hast+Melap+6%3A00+PM+-+Lad+Parivar&location=58+Patel+Faliyu,+Dindoli+Gam,+Surat';
 
   protected downloadCalendar(): void {
     const ics = [
