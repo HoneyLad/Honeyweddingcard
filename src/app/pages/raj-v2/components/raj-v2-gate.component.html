@@ -1,0 +1,95 @@
+@if (!isDismissed()) {
+  <section
+    class="v2-gate-overlay"
+    [class.is-unlocking]="isUnlocking()"
+    [attr.aria-label]="lang === 'gu' ? 'શાહી પ્રવેશદ્વાર' : 'The Royal Gateway Entrance'"
+  >
+    <!-- Minimalist top-left translucent language switch (leaves peacock archway full-bleed) -->
+    <div class="v2-gate-controls">
+      <div class="v2-gate-lang" role="group" aria-label="Language switch">
+        <button
+          type="button"
+          [class.active]="lang === 'gu'"
+          (click)="langChange.emit('gu')"
+        >
+          ગુજ
+        </button>
+        <button
+          type="button"
+          [class.active]="lang === 'en'"
+          (click)="langChange.emit('en')"
+        >
+          EN
+        </button>
+      </div>
+    </div>
+
+    <!-- Full-bleed synchronized 16:9 Jaipur Peacock Archway & 3D Teak Doors -->
+    <div class="v2-gate-stage-wrap">
+      <div class="v2-gate-scene-frame">
+        <img
+          src="/assets/raj-v2/peacock-archway-frame.jpg"
+          alt="Jaipur Mor Chowk Peacock Archway"
+          class="v2-gate-backdrop-img"
+        />
+
+        <!-- Interactive 3D dark carved teak doors inside central archway cavity -->
+        <div
+          class="v2-doors-portal"
+          role="button"
+          tabindex="0"
+          [attr.aria-label]="lang === 'gu' ? 'કંકોત્રી ખોલવા અહીં ટચ કરો' : 'Tap to open wedding invitation'"
+          (click)="triggerOpen()"
+          (keydown.enter)="triggerOpen()"
+          (keydown.space)="$event.preventDefault(); triggerOpen()"
+        >
+          <div class="v2-portal-radiance" aria-hidden="true"></div>
+
+          <div class="v2-teak-door v2-teak-door--left" aria-hidden="true">
+            <div class="v2-door-panel-frame">
+              <span class="v2-coffer"></span>
+              <span class="v2-coffer"></span>
+              <span class="v2-coffer"></span>
+            </div>
+          </div>
+
+          <div class="v2-teak-door v2-teak-door--right" aria-hidden="true">
+            <div class="v2-door-panel-frame">
+              <span class="v2-coffer"></span>
+              <span class="v2-coffer"></span>
+              <span class="v2-coffer"></span>
+            </div>
+          </div>
+
+          <!-- Restraint antique circular brass medallion knocker + slim label -->
+          <div class="v2-brass-latch">
+            <div class="v2-latch-ring">
+              <span class="v2-latch-dot" aria-hidden="true"></span>
+            </div>
+            <span class="v2-tap-pill">
+              {{ lang === 'gu' ? 'ખોલવા ટચ કરો' : 'TAP TO OPEN' }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Subtle bottom vignette typography directly over sandstone step (matches Frame 1 Rahul & Priya) -->
+        <div class="v2-gate-plaque">
+          <p class="v2-gate-shlok-mini">
+            {{ lang === 'gu' ? 'વેળા મિલનની આવી છે...' : 'THE WEDDING OF' }}
+          </p>
+          <h1 class="v2-gate-names">
+            @if (lang === 'gu') {
+              <span>ચિ. રાજ</span>
+              <span class="v2-sang">&amp;</span>
+              <span>ચિ. હની</span>
+            } @else {
+              <span>Raj</span>
+              <span class="v2-sang">&amp;</span>
+              <span>Honey</span>
+            }
+          </h1>
+        </div>
+      </div>
+    </div>
+  </section>
+}

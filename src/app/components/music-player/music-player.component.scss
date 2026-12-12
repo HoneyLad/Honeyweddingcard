@@ -54,6 +54,22 @@
     color: #f6dc9b;
     box-shadow: 0 8px 24px rgba(5, 22, 17, 0.36);
   }
+
+  &.raj-v1-theme {
+    top: 16px;
+    right: 16px;
+    background-color: rgba(251, 248, 240, 0.95);
+    border-color: #5e896f;
+    color: #365642;
+    box-shadow: 0 8px 22px rgba(32, 56, 42, 0.22);
+  }
+
+  &.raj-v2-theme {
+    background-color: rgba(19, 34, 56, 0.95);
+    border-color: #dfb972;
+    color: #f3d79e;
+    box-shadow: 0 8px 24px rgba(8, 17, 30, 0.34);
+  }
 }
 
 .sound-bars {

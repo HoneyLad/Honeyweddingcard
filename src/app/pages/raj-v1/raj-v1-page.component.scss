@@ -1,0 +1,19 @@
+.mint-experience {
+  display: block;
+  width: 100%;
+  overflow-x: clip;
+  background-color: #c9e2d9;
+}
+
+:host ::ng-deep .raj-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--raj-delay, 0ms),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--raj-delay, 0ms);
+}
+
+:host ::ng-deep .raj-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}

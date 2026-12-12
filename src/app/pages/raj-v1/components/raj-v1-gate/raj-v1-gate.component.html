@@ -1,0 +1,93 @@
+<div class="mint-gate-overlay" [class.is-open]="isOpen()" [attr.aria-hidden]="isOpen()">
+  <!-- Left Pastel Mint Fold Panel -->
+  <div class="mint-door mint-door-left">
+    <div class="door-fold-crease" aria-hidden="true"></div>
+    <svg class="floral-twig twig-left" viewBox="0 0 140 160" fill="none" aria-hidden="true">
+      <path d="M22 10C48 45 64 90 54 148" stroke="#4D785E" stroke-width="2.2" stroke-linecap="round" />
+      <path d="M44 52C26 48 16 62 28 74C40 74 48 64 44 52Z" fill="#77A387" stroke="#466D56" stroke-width="1.2" />
+      <path d="M58 92C76 84 90 94 78 108C66 110 58 102 58 92Z" fill="#77A387" stroke="#466D56" stroke-width="1.2" />
+      <circle cx="80" cy="48" r="14" fill="#E89AA5" stroke="#9B4D5B" stroke-width="1.2" />
+      <circle cx="80" cy="48" r="7" fill="#D26D7C" />
+      <circle cx="48" cy="112" r="11" fill="#F0AEB7" stroke="#9B4D5B" stroke-width="1.1" />
+      <circle cx="94" cy="76" r="8" fill="#F3BFC6" stroke="#9B4D5B" stroke-width="1" />
+    </svg>
+    <img
+      src="/assets/royal/royal-elephant.png"
+      alt=""
+      class="mint-elephant elephant-left"
+      aria-hidden="true"
+    />
+  </div>
+
+  <!-- Right Pastel Mint Fold Panel -->
+  <div class="mint-door mint-door-right">
+    <div class="door-fold-crease" aria-hidden="true"></div>
+    <svg class="floral-twig twig-right" viewBox="0 0 140 160" fill="none" aria-hidden="true">
+      <path d="M22 10C48 45 64 90 54 148" stroke="#4D785E" stroke-width="2.2" stroke-linecap="round" />
+      <path d="M44 52C26 48 16 62 28 74C40 74 48 64 44 52Z" fill="#77A387" stroke="#466D56" stroke-width="1.2" />
+      <path d="M58 92C76 84 90 94 78 108C66 110 58 102 58 92Z" fill="#77A387" stroke="#466D56" stroke-width="1.2" />
+      <circle cx="80" cy="48" r="14" fill="#E89AA5" stroke="#9B4D5B" stroke-width="1.2" />
+      <circle cx="80" cy="48" r="7" fill="#D26D7C" />
+      <circle cx="48" cy="112" r="11" fill="#F0AEB7" stroke="#9B4D5B" stroke-width="1.1" />
+      <circle cx="94" cy="76" r="8" fill="#F3BFC6" stroke="#9B4D5B" stroke-width="1" />
+    </svg>
+    <img
+      src="/assets/royal/royal-elephant.png"
+      alt=""
+      class="mint-elephant elephant-right"
+      aria-hidden="true"
+    />
+  </div>
+
+  <!-- Vertical Cream Invitation Strip Framed by Sage Border -->
+  <div class="center-strip-card">
+    <svg class="ganesha-line-art" viewBox="0 0 64 76" fill="none" aria-hidden="true">
+      <path d="M32 6C26 6 22 10 22 14C22 16 24 18 27 18H37C40 18 42 16 42 14C42 10 38 6 32 6Z" stroke="currentColor" stroke-width="1.5" />
+      <path d="M27 12H37M32 6V3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+      <path d="M20 22C14 22 10 27 11 33C12 38 16 40 21 38M44 22C50 22 54 27 53 33C52 38 48 40 43 38" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      <path d="M22 20C22 19 42 19 42 20C44 28 41 37 35 40C35 45 36 52 40 53C42 53.5 43 51 41.5 49.5M22 20C20 28 23 36 29 39C28 45 27 52 24 56" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      <path d="M22 62C26 65 38 65 42 62M26 67H38" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+    </svg>
+
+    <p class="gate-mantra">{{ gate.mantra }}</p>
+
+    <div class="gate-shlok">
+      @for (line of lang() === 'gu' ? gate.shlokLinesGu : gate.shlokLinesEn; track $index) {
+        <p>{{ line }}</p>
+      }
+    </div>
+
+    <p class="gate-subcopy">
+      {{
+        lang() === 'gu'
+          ? 'પરમ કૃપાળુ પરમાત્માની અસીમ કૃપાથી શુભ લગ્ન પ્રસંગે પધારવા ભાવભર્યું નિમંત્રણ'
+          : 'We cordially invite you to grace the auspicious occasion of the marriage of'
+      }}
+    </p>
+
+    <p class="gate-couple">
+      @if (lang() === 'gu') {
+        <span>{{ couple.groomGu }}</span>
+        <span class="gate-sang">{{ couple.sangGu }}</span>
+        <span>{{ couple.brideGu }}</span>
+      } @else {
+        <span>{{ couple.groomEn }}</span>
+        <span class="gate-sang">&amp;</span>
+        <span>{{ couple.brideEn }}</span>
+      }
+    </p>
+
+    <button type="button" class="ribbon-open-btn" (click)="openGate.emit()">
+      {{ lang() === 'gu' ? gate.ctaGu : gate.ctaEn }}
+    </button>
+
+    <p class="gate-audio">
+      {{ lang() === 'gu' ? gate.audioHintGu : gate.audioHintEn }}
+    </p>
+
+    <div class="gate-lang-switch" role="group" aria-label="Language switch">
+      <button type="button" [class.active]="lang() === 'gu'" (click)="toggleLang.emit('gu')">ગુજરાતી</button>
+      <button type="button" [class.active]="lang() === 'en'" (click)="toggleLang.emit('en')">EN</button>
+    </div>
+  </div>
+</div>

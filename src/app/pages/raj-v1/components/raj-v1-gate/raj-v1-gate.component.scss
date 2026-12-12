@@ -1,0 +1,278 @@
+.mint-gate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 960;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition:
+    opacity 0.6s ease 0.85s,
+    visibility 0.6s ease 0.85s;
+
+  &.is-open {
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+
+    .mint-door-left {
+      transform: translateX(-104%);
+    }
+
+    .mint-door-right {
+      transform: translateX(104%);
+    }
+
+    .center-strip-card {
+      opacity: 0;
+      transform: scale(0.93);
+    }
+  }
+}
+
+.mint-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background: linear-gradient(155deg, #cde3da 0%, #bad7cc 60%, #b0cfc3 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.25rem, 4vh, 3rem) clamp(1rem, 3vw, 2.75rem);
+  transition: transform 1.15s cubic-bezier(0.76, 0, 0.24, 1);
+  box-shadow: inset 0 0 60px rgba(42, 72, 56, 0.14);
+}
+
+.mint-door-left {
+  left: 0;
+  align-items: flex-start;
+  border-right: 1.5px solid #5e896f;
+}
+
+.mint-door-right {
+  right: 0;
+  align-items: flex-end;
+  border-left: 1.5px solid #5e896f;
+}
+
+.door-fold-crease {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 44%;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(64, 96, 78, 0.15), rgba(64, 96, 78, 0.35), rgba(64, 96, 78, 0.15));
+  box-shadow: 0 2px 5px rgba(42, 72, 56, 0.14);
+  pointer-events: none;
+}
+
+.floral-twig {
+  width: clamp(92px, 13vw, 148px);
+  height: auto;
+  pointer-events: none;
+}
+
+.twig-right {
+  transform: scaleX(-1);
+}
+
+.mint-elephant {
+  width: min(76%, 245px);
+  height: auto;
+  filter: drop-shadow(0 12px 20px rgba(42, 68, 53, 0.25));
+  pointer-events: none;
+}
+
+.elephant-left {
+  transform: scaleX(-1);
+}
+
+.center-strip-card {
+  position: relative;
+  z-index: 3;
+  width: min(88vw, 390px);
+  min-height: min(86dvh, 620px);
+  background: linear-gradient(180deg, #fcf9f2 0%, #f5efe3 100%);
+  border: 2px solid #5e896f;
+  outline: 1px dashed rgba(154, 123, 79, 0.55);
+  outline-offset: -8px;
+  box-shadow: 0 24px 65px rgba(32, 56, 42, 0.28);
+  padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1.15rem, 3.5vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.ganesha-line-art {
+  width: 48px;
+  height: 56px;
+  color: #466953;
+  margin-bottom: 0.65rem;
+}
+
+.gate-mantra {
+  margin: 0 0 0.7rem;
+  font-family: 'Noto Serif Gujarati', serif;
+  font-size: clamp(1.15rem, 2.4vw, 1.4rem);
+  font-weight: 700;
+  color: #365642;
+}
+
+.gate-shlok {
+  width: 100%;
+  margin-bottom: 0.75rem;
+  padding: 0.52rem 0.45rem;
+  border-block: 1px solid rgba(154, 123, 79, 0.36);
+
+  p {
+    margin: 0;
+    font-family: 'Noto Serif Gujarati', 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(0.8rem, 1.35vw, 0.9rem);
+    font-weight: 600;
+    line-height: 1.5;
+    color: #5b3a34;
+  }
+}
+
+.gate-subcopy {
+  margin: 0;
+  font-size: clamp(0.88rem, 1.6vw, 0.98rem);
+  line-height: 1.5;
+  color: #3b443e;
+  max-width: 280px;
+}
+
+.gate-couple {
+  margin: 0.85rem 0 1.15rem;
+  font-family: 'Noto Serif Gujarati', 'Cinzel', serif;
+  font-size: clamp(1.32rem, 2.8vw, 1.68rem);
+  font-weight: 700;
+  color: #2c4636;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.gate-sang {
+  font-size: 0.54em;
+  color: #9e6b2b;
+  font-weight: 600;
+}
+
+.ribbon-open-btn {
+  background: linear-gradient(180deg, #f2d9d5 0%, #e4bebe 100%);
+  color: #3f2826;
+  border: 1.5px solid #967241;
+  clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0% 50%);
+  padding: 0.72rem 2.15rem;
+  font-size: 0.98rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(64, 48, 34, 0.18);
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px) scale(1.03);
+  }
+}
+
+.gate-audio {
+  margin: 0.75rem 0 0.55rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #5d5148;
+}
+
+.gate-lang-switch {
+  display: inline-flex;
+  border: 1px solid #5e896f;
+  border-radius: 9999px;
+  padding: 2px;
+  background: #fffdf8;
+
+  button {
+    border: none;
+    background: transparent;
+    color: #365642;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.22rem 0.65rem;
+    border-radius: 9999px;
+    cursor: pointer;
+
+    &.active {
+      background: #466953;
+      color: #faf7f0;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .mint-gate-overlay {
+    align-items: flex-start;
+    padding-top: clamp(2.4rem, 7dvh, 3.75rem);
+  }
+
+  .mint-door {
+    padding: 0.85rem 0.45rem 0.7rem;
+  }
+
+  .floral-twig {
+    width: 78px;
+  }
+
+  .mint-elephant {
+    width: 96%;
+    max-height: 21dvh;
+    object-fit: contain;
+  }
+
+  .center-strip-card {
+    width: min(86vw, 338px);
+    min-height: 0;
+    padding: 1rem 0.9rem;
+  }
+
+  .ganesha-line-art {
+    width: 36px;
+    height: 42px;
+    margin-bottom: 0.4rem;
+  }
+
+  .gate-mantra {
+    margin-bottom: 0.4rem;
+    font-size: 1.05rem;
+  }
+
+  .gate-shlok {
+    margin-bottom: 0.5rem;
+    padding: 0.4rem;
+
+    p {
+      font-size: 0.74rem;
+      line-height: 1.42;
+    }
+  }
+
+  .gate-subcopy {
+    font-size: 0.82rem;
+    line-height: 1.38;
+  }
+
+  .gate-couple {
+    margin: 0.55rem 0 0.75rem;
+    font-size: 1.2rem;
+  }
+
+  .ribbon-open-btn {
+    padding: 0.58rem 1.8rem;
+    font-size: 0.9rem;
+  }
+}

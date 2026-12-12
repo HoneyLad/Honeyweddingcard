@@ -1,0 +1,308 @@
+.v2-palace-hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: clamp(58px, 8.5vh, 96px);
+  overflow: hidden;
+  background: #47281e;
+}
+
+.v2-palace-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  z-index: 0;
+}
+
+.v2-palace-sky-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(circle at 50% 24%, rgba(255, 224, 178, 0.28) 0%, transparent 52%);
+  pointer-events: none;
+}
+
+.v2-sky-lockup {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.v2-sky-tagline {
+  margin: 0 0 2px;
+  font-family: 'Great Vibes', 'Noto Serif Gujarati', Georgia, serif;
+  font-size: clamp(1.35rem, 2.5vw, 2rem);
+  color: #4d0b12;
+  text-shadow: 0 1px 12px rgba(255, 232, 200, 0.65);
+}
+
+.v2-sky-couple {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.94;
+  color: #47080f;
+}
+
+.v2-sky-name {
+  font-family: 'Cinzel', 'Noto Serif Gujarati', Georgia, serif;
+  font-size: clamp(2.1rem, 4.8vw, 3.85rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.v2-sky-amp {
+  font-family: 'Great Vibes', 'Noto Serif Gujarati', serif;
+  font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+  color: #6b1912;
+  margin: 3px 0;
+}
+
+/* Seamless atmospheric dusk melt into parchment ground */
+.v2-sunburst-horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(140px, 24vh, 230px);
+  z-index: 2;
+  background: linear-gradient(180deg, transparent 0%, rgba(235, 198, 134, 0.36) 42%, rgba(234, 226, 216, 0.92) 84%, #eae2d8 100%);
+  pointer-events: none;
+}
+
+.v2-solar-bloom {
+  position: absolute;
+  left: 50%;
+  bottom: -24px;
+  transform: translateX(-50%);
+  width: min(560px, 90vw);
+  height: 160px;
+  background: radial-gradient(circle, rgba(255, 241, 186, 0.9) 0%, rgba(235, 178, 72, 0.3) 45%, transparent 74%);
+  filter: blur(12px);
+}
+
+/* Frame 5 Colonnade & Landscape Brass Jali Jharokha */
+.v2-colonnade-section {
+  position: relative;
+  background: #eae2d8;
+  padding-bottom: clamp(28px, 4vw, 48px);
+}
+
+.v2-colonnade-banner {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-height: 290px;
+  margin-top: -72px;
+  overflow: hidden;
+  line-height: 0;
+  margin-bottom: clamp(18px, 3vw, 32px);
+  mask-image: linear-gradient(180deg, transparent 0%, black 26%, black 74%, transparent 100%);
+}
+
+.v2-colonnade-img {
+  width: 100%;
+  height: clamp(136px, 22vw, 280px);
+  object-fit: cover;
+  object-position: center 22%;
+  mix-blend-mode: multiply;
+  filter: brightness(1.06) contrast(1.04);
+  display: block;
+}
+
+.v2-jharokha-container {
+  position: relative;
+  z-index: 3;
+  max-width: 450px;
+  margin: -34px auto 0;
+  padding: 0 18px;
+  text-align: center;
+}
+
+.v2-jharokha-card {
+  position: relative;
+  background: #cc9c16;
+  border: 2px solid #8a6209;
+  box-shadow: 0 16px 34px rgba(46, 16, 10, 0.22);
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.25s ease;
+
+  &.is-open {
+    .v2-jharokha-scallop {
+      min-height: 270px;
+    }
+
+    .v2-shutter--left {
+      transform: perspective(1000px) rotateY(-108deg);
+    }
+
+    .v2-shutter--right {
+      transform: perspective(1000px) rotateY(108deg);
+    }
+  }
+}
+
+.v2-jharokha-topband {
+  background: linear-gradient(180deg, #cf471b 0%, #b7370f 100%);
+  padding: 7px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid #ecd06c;
+}
+
+.v2-svg-lotus {
+  width: 28px;
+  height: 21px;
+  display: block;
+}
+
+.v2-jharokha-crest {
+  font-family: 'Noto Serif Gujarati', 'Cinzel', Georgia, serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fceec0;
+  letter-spacing: 0.08em;
+}
+
+.v2-jharokha-body {
+  padding: 10px 12px 12px;
+  background: linear-gradient(180deg, #d6a51b 0%, #be8d0d 100%);
+}
+
+/* Wide landscape 2:1 arch window matching Frame 5 */
+.v2-jharokha-scallop {
+  position: relative;
+  min-height: 176px;
+  background: #f9f2e7;
+  border: 1.5px solid #6c4608;
+  border-radius: 135px 135px 3px 3px / 44px 44px 3px 3px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: min-height 0.45s ease;
+}
+
+.v2-jharokha-content {
+  position: relative;
+  z-index: 1;
+  padding: 20px 18px 16px;
+  text-align: center;
+}
+
+.v2-mantra-gu {
+  margin: 0 0 5px;
+  font-family: 'Noto Serif Gujarati', Georgia, serif;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #5b141b;
+}
+
+.v2-mantra-verse {
+  margin: 0;
+  font-family: 'Noto Serif Gujarati', Georgia, serif;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: #462015;
+}
+
+.v2-orn-sep {
+  display: block;
+  margin: 7px 0;
+  color: #b07f1a;
+  font-size: 0.72rem;
+}
+
+.v2-mantra-note {
+  margin: 0;
+  font-family: 'Noto Sans Gujarati', sans-serif;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: #361910;
+}
+
+.v2-jharokha-close-link {
+  display: inline-block;
+  margin-top: 10px;
+  font-family: 'Noto Sans Gujarati', sans-serif;
+  font-size: 0.72rem;
+  color: #7c2418;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.v2-shutter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.3%;
+  z-index: 3;
+  background: #c7a048;
+  border: 2px solid #754e0b;
+  transition: transform 0.85s cubic-bezier(0.25, 1, 0.35, 1);
+
+  &--left {
+    left: 0;
+    transform-origin: left center;
+  }
+
+  &--right {
+    right: 0;
+    transform-origin: right center;
+  }
+}
+
+/* Fine cross-brass lattice wire jali texture */
+.v2-jali-mesh {
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #f0d788;
+  background:
+    repeating-linear-gradient(45deg, rgba(64, 34, 6, 0.38) 0 1.5px, transparent 1.5px 9px),
+    repeating-linear-gradient(-45deg, rgba(64, 34, 6, 0.38) 0 1.5px, #b88c34 1.5px 9px);
+}
+
+.v2-shutter-ring {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f5df93;
+  border: 1.5px solid #4a2a04;
+  transform: translateY(-50%);
+
+  .v2-shutter--left & {
+    right: 7px;
+  }
+  .v2-shutter--right & {
+    left: 7px;
+  }
+}
+
+.v2-jharokha-caption {
+  margin: 10px 0 0;
+  font-family: 'Noto Sans Gujarati', sans-serif;
+  font-size: 0.76rem;
+  color: #6b4335;
+}
+
+@media (max-width: 640px) {
+  .v2-palace-hero {
+    min-height: 76vh;
+    padding-top: 66px;
+  }
+
+  .v2-jharokha-container {
+    margin-top: -16px;
+  }
+}

@@ -1,0 +1,230 @@
+.v2-venue-section {
+  position: relative;
+  padding: clamp(20px, 4vw, 44px) 18px clamp(52px, 7vw, 84px);
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.v2-burgundy-card {
+  border-radius: 10px;
+  padding: 12px;
+  background: radial-gradient(circle at 30% 35%, #5b0912 0%, #3d050b 65%, #2a0307 100%);
+  border: 1.5px solid #b58420;
+  box-shadow: 0 26px 56px rgba(32, 3, 7, 0.36);
+}
+
+.v2-burgundy-inner {
+  border: 1px solid rgba(229, 190, 83, 0.58);
+  outline: 1px solid rgba(229, 190, 83, 0.28);
+  outline-offset: -6px;
+  border-radius: 6px;
+  padding: clamp(22px, 4vw, 38px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(24px, 4vw, 36px);
+  align-items: center;
+}
+
+.v2-join-script {
+  margin: 0 0 3px;
+  font-family: 'Great Vibes', 'Noto Serif Gujarati', Georgia, serif;
+  font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+  color: #edd082;
+}
+
+.v2-venue-title {
+  margin: 0;
+  font-family: 'Cinzel', 'Noto Serif Gujarati', Georgia, serif;
+  font-size: clamp(1.35rem, 2.7vw, 2rem);
+  font-weight: 700;
+  color: #f7df9d;
+  letter-spacing: 0.05em;
+  line-height: 1.25;
+}
+
+.v2-gold-hairline {
+  display: block;
+  margin: 12px 0 18px;
+  color: #d6aa46;
+  font-size: 0.65rem;
+}
+
+.v2-venue-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin-bottom: 22px;
+}
+
+.v2-vrow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(229, 190, 83, 0.16);
+
+  &:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  small {
+    display: block;
+    font-family: 'Cinzel', 'Noto Sans Gujarati', sans-serif;
+    font-size: 0.64rem;
+    letter-spacing: 0.16em;
+    color: rgba(246, 220, 152, 0.68);
+  }
+
+  p {
+    margin: 2px 0 0;
+    font-family: 'Noto Sans Gujarati', sans-serif;
+    font-size: 0.86rem;
+    color: #fff4db;
+    line-height: 1.5;
+  }
+}
+
+.v2-vicon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(229, 190, 83, 0.55);
+  color: #e5bf68;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  svg {
+    width: 15px;
+    height: 15px;
+    display: block;
+  }
+}
+
+.v2-phones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 3px;
+
+  a {
+    font-family: 'Noto Sans Gujarati', sans-serif;
+    font-size: 0.84rem;
+    color: #f8dfa2;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.v2-venue-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.v2-directions-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 20px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #eec964, #b9861d);
+  color: #36070d;
+  font-family: 'Cinzel', 'Noto Sans Gujarati', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+}
+
+.v2-save-cal-btn {
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(229, 190, 83, 0.55);
+  background: transparent;
+  color: #f5dfab;
+  font-family: 'Noto Sans Gujarati', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.v2-map-card {
+  position: relative;
+  display: block;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1.5px solid #d4a644;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
+}
+
+.v2-map-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.v2-map-badge {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  background: rgba(58, 6, 11, 0.92);
+  border: 1px solid #d4a644;
+  border-radius: 6px;
+  padding: 7px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  strong {
+    font-family: 'Noto Serif Gujarati', serif;
+    font-size: 0.8rem;
+    color: #fff0c4;
+  }
+  span {
+    font-family: 'Noto Sans Gujarati', sans-serif;
+    font-size: 0.7rem;
+    color: #eec964;
+  }
+}
+
+.v2-footer {
+  background: #2f0408;
+  border-top: 1.5px solid #b58420;
+  text-align: center;
+  padding: 24px 18px 82px;
+  color: #f4dca0;
+}
+
+.v2-footer-blessing {
+  margin: 0 0 5px;
+  font-family: 'Noto Serif Gujarati', Georgia, serif;
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.v2-footer-brand {
+  margin: 0;
+  font-family: 'Noto Sans Gujarati', 'Cinzel', sans-serif;
+  font-size: 0.74rem;
+  opacity: 0.8;
+}
+
+@media (max-width: 767px) {
+  .v2-burgundy-inner {
+    grid-template-columns: 1fr;
+    padding: 28px 18px 22px;
+  }
+
+  .v2-venue-actions {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .v2-directions-btn {
+    justify-content: center;
+  }
+}

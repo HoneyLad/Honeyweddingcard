@@ -1,0 +1,90 @@
+<!-- Frame 11: 3D Perspective Ruby & Emerald Studded Antique Brass Royal Gallery -->
+<section class="v2-gallery-section" id="gallery">
+  <!-- Hidden SVG clipPath matching the 9-lobed cusped Mughal inner aperture of royal-jeweled-frame.jpg -->
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <clipPath id="v2JeweledGalleryArch" clipPathUnits="objectBoundingBox">
+        <path d="M 0,1 L 0,0.4 C 0.03,0.34 0.1,0.34 0.13,0.28 C 0.14,0.21 0.22,0.18 0.27,0.16 C 0.31,0.09 0.4,0.08 0.45,0.05 C 0.48,0.02 0.5,0 0.5,0 C 0.5,0 0.52,0.02 0.55,0.05 C 0.6,0.08 0.69,0.09 0.73,0.16 C 0.78,0.18 0.86,0.21 0.87,0.28 C 0.9,0.34 0.97,0.34 1,0.4 L 1,1 Z" />
+      </clipPath>
+    </defs>
+  </svg>
+
+  <header class="v2-gallery-header" appRajReveal>
+    <p class="v2-gallery-eyebrow">
+      {{ lang === 'gu' ? 'યાદગાર મધુર ક્ષણો' : 'Moments to treasure' }}
+    </p>
+    <h2 class="v2-gallery-title">
+      {{ lang === 'gu' ? 'શાહી સ્મૃતિ ગેલેરી' : 'ROYAL GALLERY' }}
+    </h2>
+  </header>
+
+  @let trio = trioIndices();
+
+  <div class="v2-arch-stage" appRajReveal>
+    <!-- Left 3D-Angled Antique Brass Ruby-Emerald Mughal Frame -->
+    <button
+      type="button"
+      class="v2-jewel-frame v2-jewel-frame--left"
+      (click)="openAt(trio.left)"
+      [attr.aria-label]="lang === 'gu' ? 'ફોટો મોટો કરો' : 'Expand photo'"
+    >
+      <img src="/assets/raj-v2/royal-jeweled-frame.png" alt="" aria-hidden="true" class="v2-frame-plate" />
+      <div class="v2-mughal-photo-slot">
+        <img
+          [src]="photos[trio.left].src"
+          [alt]="lang === 'gu' ? photos[trio.left].captionGu : photos[trio.left].captionEn"
+        />
+      </div>
+    </button>
+
+    <!-- Center Hero Antique Brass Ruby-Emerald Mughal Frame -->
+    <button
+      type="button"
+      class="v2-jewel-frame v2-jewel-frame--center"
+      (click)="openAt(trio.center)"
+      [attr.aria-label]="lang === 'gu' ? 'ફોટો મોટો કરો' : 'Expand photo'"
+    >
+      <img src="/assets/raj-v2/royal-jeweled-frame.png" alt="" aria-hidden="true" class="v2-frame-plate" />
+      <div class="v2-mughal-photo-slot">
+        <img
+          [src]="photos[trio.center].src"
+          [alt]="lang === 'gu' ? photos[trio.center].captionGu : photos[trio.center].captionEn"
+        />
+      </div>
+    </button>
+
+    <!-- Right 3D-Angled Antique Brass Ruby-Emerald Mughal Frame -->
+    <button
+      type="button"
+      class="v2-jewel-frame v2-jewel-frame--right"
+      (click)="openAt(trio.right)"
+      [attr.aria-label]="lang === 'gu' ? 'ફોટો મોટો કરો' : 'Expand photo'"
+    >
+      <img src="/assets/raj-v2/royal-jeweled-frame.png" alt="" aria-hidden="true" class="v2-frame-plate" />
+      <div class="v2-mughal-photo-slot">
+        <img
+          [src]="photos[trio.right].src"
+          [alt]="lang === 'gu' ? photos[trio.right].captionGu : photos[trio.right].captionEn"
+        />
+      </div>
+    </button>
+  </div>
+
+  <p class="v2-active-caption">
+    {{ lang === 'gu' ? photos[trio.center].captionGu : photos[trio.center].captionEn }}
+  </p>
+
+  <div class="v2-thumb-strip" role="tablist" [attr.aria-label]="lang === 'gu' ? 'બધા ફોટા' : 'All engagement photos'">
+    @for (photo of photos; track photo.src; let idx = $index) {
+      <button
+        type="button"
+        class="v2-thumb-item"
+        [class.is-active]="idx === activeCenter()"
+        (click)="pickCenter(idx)"
+        [attr.aria-label]="lang === 'gu' ? photo.captionGu : photo.captionEn"
+      >
+        <img [src]="photo.src" [alt]="lang === 'gu' ? photo.captionGu : photo.captionEn" />
+      </button>
+    }
+  </div>
+</section>

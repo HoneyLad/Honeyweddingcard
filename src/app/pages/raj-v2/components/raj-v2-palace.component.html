@@ -1,0 +1,107 @@
+<!-- Frame 2: Dramatic Golden Dusk Palace Hero (clean negative cloud clearing typography) -->
+<section class="v2-palace-hero" id="palace-hero">
+  <img
+    src="/assets/raj-v2/sunset-palace-hero.jpg"
+    alt="Rajasthani Palace at Twilight Sunset"
+    class="v2-palace-bg"
+  />
+
+  <div class="v2-palace-sky-scrim" aria-hidden="true"></div>
+
+  <div class="v2-sky-lockup" appRajReveal>
+    <p class="v2-sky-tagline">
+      {{ lang === 'gu' ? 'શુભ વિવાહ' : 'Shubh Vivah' }}
+    </p>
+    <h2 class="v2-sky-couple">
+      @if (lang === 'gu') {
+        <span class="v2-sky-name">ચિ. રાજ</span>
+        <span class="v2-sky-amp">&amp;</span>
+        <span class="v2-sky-name">ચિ. હની</span>
+      } @else {
+        <span class="v2-sky-name">RAJ</span>
+        <span class="v2-sky-amp">&amp;</span>
+        <span class="v2-sky-name">HONEY</span>
+      }
+    </h2>
+  </div>
+
+  <!-- Frames 3 & 4 Seamless Atmospheric Golden Sunburst Melt -->
+  <div class="v2-sunburst-horizon" aria-hidden="true">
+    <div class="v2-solar-bloom"></div>
+  </div>
+</section>
+
+<!-- Frame 5: Hand-Illustrated Haveli Courtyard Colonnade + Landscape Brass Jali Jharokha -->
+<section class="v2-colonnade-section" id="jharokha">
+  <div class="v2-colonnade-banner" aria-hidden="true">
+    <img
+      src="/assets/raj-v2/courtyard-colonnade.jpg"
+      alt=""
+      class="v2-colonnade-img"
+    />
+  </div>
+
+  <div class="v2-jharokha-container" appRajReveal>
+    <div
+      class="v2-jharokha-card"
+      [class.is-open]="jharokhaOpen()"
+      role="button"
+      tabindex="0"
+      [attr.aria-expanded]="jharokhaOpen()"
+      (click)="toggleJharokha()"
+      (keydown.enter)="toggleJharokha()"
+      (keydown.space)="$event.preventDefault(); toggleJharokha()"
+    >
+      <!-- Terracotta Vermilion Lotus Cornice (#C94218) -->
+      <div class="v2-jharokha-topband" aria-hidden="true">
+        <svg viewBox="0 0 40 30" class="v2-svg-lotus">
+          <path d="M20,3 C24,11 26,18 20,25 C14,18 16,11 20,3 Z" fill="#f36486" stroke="#611221" stroke-width="0.8" />
+          <path d="M20,24 C11,22 6,16 5,9 C11,10 17,15 20,24 Z" fill="#e84b70" stroke="#611221" stroke-width="0.8" />
+          <path d="M20,24 C29,22 34,16 35,9 C29,10 23,15 20,24 Z" fill="#e84b70" stroke="#611221" stroke-width="0.8" />
+          <path d="M20,25 C12,26 4,22 2,17 C9,18 15,21 20,25 Z" fill="#d33258" stroke="#611221" stroke-width="0.7" />
+          <path d="M20,25 C28,26 36,22 38,17 C31,18 25,21 20,25 Z" fill="#d33258" stroke="#611221" stroke-width="0.7" />
+        </svg>
+
+        <span class="v2-jharokha-crest">{{ lang === 'gu' ? '॥ શ્રી ગણેશાય નમઃ ॥' : 'SHUBH KANKOTRI' }}</span>
+
+        <svg viewBox="0 0 40 30" class="v2-svg-lotus">
+          <path d="M20,3 C24,11 26,18 20,25 C14,18 16,11 20,3 Z" fill="#f36486" stroke="#611221" stroke-width="0.8" />
+          <path d="M20,24 C11,22 6,16 5,9 C11,10 17,15 20,24 Z" fill="#e84b70" stroke="#611221" stroke-width="0.8" />
+          <path d="M20,24 C29,22 34,16 35,9 C29,10 23,15 20,24 Z" fill="#e84b70" stroke="#611221" stroke-width="0.8" />
+          <path d="M20,25 C12,26 4,22 2,17 C9,18 15,21 20,25 Z" fill="#d33258" stroke="#611221" stroke-width="0.7" />
+          <path d="M20,25 C28,26 36,22 38,17 C31,18 25,21 20,25 Z" fill="#d33258" stroke="#611221" stroke-width="0.7" />
+        </svg>
+      </div>
+
+      <!-- Mustard-Ochre Frame Holding Cusped Brass Lattice Shutters -->
+      <div class="v2-jharokha-body">
+        <div class="v2-jharokha-scallop">
+          <div class="v2-jharokha-content">
+            <p class="v2-mantra-gu">{{ lang === 'gu' ? data.invocationsGu : data.invocationsEn }}</p>
+            <p class="v2-mantra-verse">{{ lang === 'gu' ? data.shlokaGu : data.shlokaEn }}</p>
+            <span class="v2-orn-sep" aria-hidden="true">— ◆ —</span>
+            <p class="v2-mantra-note">{{ lang === 'gu' ? data.couple.inviteMessageGu : data.couple.inviteMessageEn }}</p>
+            <span class="v2-jharokha-close-link">
+              {{ lang === 'gu' ? 'બારી બંધ કરો' : 'Close Window' }}
+            </span>
+          </div>
+
+          <div class="v2-shutter v2-shutter--left" aria-hidden="true">
+            <span class="v2-jali-mesh"></span>
+            <span class="v2-shutter-ring"></span>
+          </div>
+          <div class="v2-shutter v2-shutter--right" aria-hidden="true">
+            <span class="v2-jali-mesh"></span>
+            <span class="v2-shutter-ring"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    @if (!jharokhaOpen()) {
+      <p class="v2-jharokha-caption">
+        {{ lang === 'gu' ? 'નિમંત્રણ વાંચવા ઝરૂખા પર ટચ કરો' : 'Tap the Jharokha shutters to reveal the blessing' }}
+      </p>
+    }
+  </div>
+</section>

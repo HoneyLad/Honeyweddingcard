@@ -1,0 +1,214 @@
+<section id="raj-v1-scrolls" class="cream-scroll-section">
+  <div class="mint-linen-bg" aria-hidden="true"></div>
+
+  <div class="cream-scroll-stack">
+    <!-- Top Cream-and-Gold Roller -->
+    <div class="cream-roller" aria-hidden="true">
+      <span class="gold-finial finial-left"></span>
+      <span class="cream-bar"></span>
+      <span class="gold-finial finial-right"></span>
+    </div>
+
+    <!-- Stage 1: Groom Parents & Shloka -->
+    <div #anchor1 class="scroll-sheet" [class.is-unrolled]="stage1Open()">
+      <div class="sheet-clip">
+        <div class="sheet-pad">
+          <div class="sheet-stitch">
+            <p class="shloka-line">
+              {{ lang() === 'gu' ? data.shlokaGu : data.shlokaEn }}
+            </p>
+            <h2 class="scroll-person-name">
+              {{ lang() === 'gu' ? data.couple.groomGu : data.couple.groomEn }}
+            </h2>
+            <p class="relation-note">
+              {{ lang() === 'gu' ? data.couple.groomParentsGu : data.couple.groomParentsEn }}
+            </p>
+            <p class="relation-sub">
+              {{
+                lang() === 'gu'
+                  ? 'પૌત્ર: ' + data.snehadhin.grandparentsGu.join(' તથા ')
+                  : 'Grandson of ' + data.snehadhin.grandparentsEn.join(' & ')
+              }}
+            </p>
+            <div class="pink-lotus-flourish" aria-hidden="true">
+              <svg viewBox="0 0 220 34" fill="none">
+                <path d="M12 17C42 17 62 12 92 17M128 17C158 12 178 17 208 17" stroke="#C9993F" stroke-width="1.3" stroke-linecap="round" />
+                <path d="M110 4C106 12 105 18 110 24C115 18 114 12 110 4Z" fill="#E89AA5" stroke="#B75B6C" stroke-width="1" />
+                <path d="M110 24C102 21 97 14 98 9C104 12 108 17 110 24Z" fill="#F2B8C0" stroke="#B75B6C" stroke-width="1" />
+                <path d="M110 24C118 21 123 14 122 9C116 12 112 17 110 24Z" fill="#F2B8C0" stroke="#B75B6C" stroke-width="1" />
+                <path d="M98 24C92 22 86 19 82 22M122 24C128 22 134 19 138 22" stroke="#5E896F" stroke-width="1.3" stroke-linecap="round" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Roller 2 (Stage Separator) -->
+    <div class="cream-roller" aria-hidden="true">
+      <span class="gold-finial finial-left"></span>
+      <span class="cream-bar"></span>
+      <span class="gold-finial finial-right"></span>
+    </div>
+
+    <!-- Stage 2: Bride Details & Formal Wedding Invite -->
+    <div #anchor2 class="scroll-sheet" [class.is-unrolled]="stage2Open()">
+      <div class="sheet-clip">
+        <div class="sheet-pad">
+          <div class="sheet-stitch">
+            <h2 class="scroll-person-name">
+              {{ lang() === 'gu' ? data.couple.brideGu : data.couple.brideEn }}
+            </h2>
+            <p class="relation-note">
+              {{ lang() === 'gu' ? data.couple.brideParentsGu : data.couple.brideParentsEn }}
+            </p>
+            <p class="invite-prose">
+              {{ lang() === 'gu' ? data.couple.inviteMessageGu : data.couple.inviteMessageEn }}
+            </p>
+            <div class="pink-lotus-flourish" aria-hidden="true">
+              <svg viewBox="0 0 220 34" fill="none">
+                <path d="M12 17C42 17 62 12 92 17M128 17C158 12 178 17 208 17" stroke="#C9993F" stroke-width="1.3" stroke-linecap="round" />
+                <path d="M110 4C106 12 105 18 110 24C115 18 114 12 110 4Z" fill="#E89AA5" stroke="#B75B6C" stroke-width="1" />
+                <path d="M110 24C102 21 97 14 98 9C104 12 108 17 110 24Z" fill="#F2B8C0" stroke="#B75B6C" stroke-width="1" />
+                <path d="M110 24C118 21 123 14 122 9C116 12 112 17 110 24Z" fill="#F2B8C0" stroke="#B75B6C" stroke-width="1" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Roller 3 (Stage Separator) -->
+    <div class="cream-roller" aria-hidden="true">
+      <span class="gold-finial finial-left"></span>
+      <span class="cream-bar"></span>
+      <span class="gold-finial finial-right"></span>
+    </div>
+
+    <!-- Stage 3: Nimantrak + Snehadhin + Baal Kalarav + Mosal Paksh + Darshanabhilashi -->
+    <div #anchor3 class="scroll-sheet" [class.is-unrolled]="stage3Open()">
+      <div class="sheet-clip">
+        <div class="sheet-pad">
+          <div class="sheet-stitch">
+            <!-- Nimantrak -->
+            <div class="kankotri-block">
+              <h3 class="block-heading">
+                {{ lang() === 'gu' ? data.nimantrak.titleGu : data.nimantrak.titleEn }}
+              </h3>
+              @for (
+                name of lang() === 'gu' ? data.nimantrak.namesGu : data.nimantrak.namesEn;
+                track name
+              ) {
+                <p class="host-strong">{{ name }}</p>
+              }
+              <p class="addr-note">
+                {{ lang() === 'gu' ? data.nimantrak.addressGu : data.nimantrak.addressEn }}
+              </p>
+            </div>
+
+            <div class="soft-rule" aria-hidden="true">❖</div>
+
+            <!-- Baal Kalarav -->
+            <div class="kankotri-block">
+              <h3 class="block-heading">
+                {{ lang() === 'gu' ? data.baalKalarav.titleGu : data.baalKalarav.titleEn }}
+              </h3>
+              @for (
+                line of lang() === 'gu' ? data.baalKalarav.linesGu : data.baalKalarav.linesEn;
+                track $index
+              ) {
+                <p class="verse-line">{{ line }}</p>
+              }
+              <p class="kids-highlight">
+                {{ lang() === 'gu' ? data.baalKalarav.kidsGu : data.baalKalarav.kidsEn }}
+              </p>
+            </div>
+
+            <div class="soft-rule" aria-hidden="true">✿</div>
+
+            <!-- Mobile Concise Summary & Expandable Toggle -->
+            <div class="mobile-summary-box">
+              <h3 class="block-heading">
+                {{ lang() === 'gu' ? data.snehadhin.titleGu : data.snehadhin.titleEn }}
+              </h3>
+              <p class="verse-line">
+                {{
+                  lang() === 'gu'
+                    ? 'સમસ્ત મિસ્ત્રી પરિવાર અને મોસાળ પક્ષ (લાડ પરિવાર) ના સ્નેહભર્યા આશીર્વાદ સહ'
+                    : 'With warm blessings of Mistri Parivar & Mosal Paksh (Lad Parivar)'
+                }}
+              </p>
+              <button type="button" class="expand-roster-btn" (click)="toggleMobileElders()">
+                {{
+                  mobileEldersOpen()
+                    ? lang() === 'gu'
+                      ? 'નામો સંકોચો −'
+                      : 'Hide Full List −'
+                    : lang() === 'gu'
+                      ? 'સમગ્ર પરિવારના નામો જુઓ +'
+                      : 'Show Full Family List +'
+                }}
+              </button>
+            </div>
+
+            <!-- Full Desktop Roster (Always open on Desktop, Expandable on Mobile) -->
+            <div class="desktop-roster-block" [class.mobile-open]="mobileEldersOpen()">
+              <div class="kankotri-block">
+                <h3 class="block-heading desktop-heading">
+                  {{ lang() === 'gu' ? data.snehadhin.titleGu : data.snehadhin.titleEn }}
+                </h3>
+                <div class="pairs-list">
+                  @for (pair of data.snehadhin.pairs; track $index) {
+                    <div class="pair-line">
+                      <span>{{ lang() === 'gu' ? pair.leftGu : pair.leftEn }}</span>
+                      <span>{{ lang() === 'gu' ? pair.rightGu : pair.rightEn }}</span>
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <div class="soft-rule" aria-hidden="true">❖</div>
+
+              <div class="kankotri-block">
+                <h3 class="block-heading">
+                  {{ lang() === 'gu' ? data.mosalPaksh.titleGu : data.mosalPaksh.titleEn }}
+                </h3>
+                <div class="pairs-list">
+                  @for (pair of data.mosalPaksh.pairs; track $index) {
+                    <div class="pair-line">
+                      <span>{{ lang() === 'gu' ? pair.leftGu : pair.leftEn }}</span>
+                      <span>{{ lang() === 'gu' ? pair.rightGu : pair.rightEn }}</span>
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <div class="soft-rule" aria-hidden="true">♥</div>
+
+              <div class="kankotri-block">
+                <h3 class="block-heading">
+                  {{ lang() === 'gu' ? data.darshanabhilashi.titleGu : data.darshanabhilashi.titleEn }}
+                </h3>
+                <div class="pairs-list">
+                  @for (pair of data.darshanabhilashi.pairs; track $index) {
+                    <div class="pair-line">
+                      <span>{{ lang() === 'gu' ? pair.leftGu : pair.leftEn }}</span>
+                      <span>{{ lang() === 'gu' ? pair.rightGu : pair.rightEn }}</span>
+                    </div>
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Cream-and-Gold Roller -->
+    <div class="cream-roller" aria-hidden="true">
+      <span class="gold-finial finial-left"></span>
+      <span class="cream-bar"></span>
+      <span class="gold-finial finial-right"></span>
+    </div>
+  </div>
+</section>
