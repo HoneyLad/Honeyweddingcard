@@ -1,21 +1,21 @@
 .hero-section {
   position: relative;
   overflow: hidden;
-  background-color: #fbf5ea;
-  background-image: url('/assets/raj-v2-mandap/hero-sandstone-mandap.jpg');
+  background-color: var(--v2-ivory);
+  background-image: url('/assets/raj-v2-mandap/hero-centered-mandap.jpg');
   background-size: cover;
-  background-position: center 20%;
-  padding-top: clamp(1.25rem, 3.4vw, 2.75rem);
+  background-position: center top;
+  padding-top: clamp(1rem, 2.5vw, 2rem);
 }
 
-.hero-scrim {
+.hero-wash {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(251, 245, 234, 0.92) 0%,
-    rgba(251, 245, 234, 0.82) 52%,
-    rgba(251, 245, 234, 0.28) 100%
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    rgba(251, 245, 234, 0.78) 0%,
+    rgba(251, 245, 234, 0.35) 65%,
+    rgba(251, 245, 234, 0.14) 100%
   );
   pointer-events: none;
 }
@@ -23,7 +23,7 @@
 .ambient-bells {
   position: absolute;
   inset: 0 0 auto;
-  height: 110px;
+  height: 90px;
   pointer-events: none;
   z-index: 2;
 }
@@ -33,18 +33,16 @@
   top: -4px;
   color: #b7852b;
   transform-origin: top center;
-  animation: bellSway 5.4s ease-in-out infinite alternate;
-  opacity: 0.78;
+  animation: bellSway 5.5s ease-in-out infinite alternate;
+  opacity: 0.72;
 }
 
-.bell-l1 { left: 7%; animation-delay: 0s; }
-.bell-l2 { left: 13%; animation-delay: -1.8s; opacity: 0.58; }
-.bell-r1 { right: 14%; animation-delay: -0.9s; opacity: 0.62; }
-.bell-r2 { right: 6%; animation-delay: -2.4s; }
+.bell-l1 { left: 10%; }
+.bell-r1 { right: 10%; animation-delay: -2.1s; }
 
 @keyframes bellSway {
-  from { transform: rotate(-2.4deg); }
-  to { transform: rotate(2.4deg); }
+  from { transform: rotate(-2.2deg); }
+  to { transform: rotate(2.2deg); }
 }
 
 .floating-petals {
@@ -56,211 +54,48 @@
 
 .petal {
   position: absolute;
-  width: 10px;
-  height: 7px;
+  width: 9px;
+  height: 6px;
   border-radius: 70% 25% 70% 25%;
-  background: linear-gradient(135deg, rgba(226, 134, 146, 0.75), rgba(247, 198, 196, 0.45));
-  animation: petalFall 10s linear infinite;
+  background: linear-gradient(135deg, rgba(226, 134, 146, 0.65), rgba(247, 198, 196, 0.4));
+  animation: petalFall 10.5s linear infinite;
   opacity: 0;
 }
 
-.p1 { left: 16%; animation-delay: 0s; }
-.p2 { left: 42%; animation-delay: 3.1s; width: 8px; height: 6px; }
-.p3 { left: 66%; animation-delay: 1.7s; }
-.p4 { left: 82%; animation-delay: 5.2s; width: 9px; }
+.p1 { left: 20%; animation-delay: 0s; }
+.p2 { left: 50%; animation-delay: 3.4s; }
+.p3 { left: 78%; animation-delay: 1.9s; }
 
 @keyframes petalFall {
   0% { transform: translate3d(0, -10px, 0) rotate(0deg); opacity: 0; }
-  12% { opacity: 0.75; }
-  85% { opacity: 0.55; }
-  100% { transform: translate3d(-24px, 420px, 0) rotate(140deg); opacity: 0; }
+  12% { opacity: 0.7; }
+  85% { opacity: 0.5; }
+  100% { transform: translate3d(-20px, 460px, 0) rotate(130deg); opacity: 0; }
 }
 
-.hero-grid {
+.hero-centered-stage {
   position: relative;
   z-index: 3;
-  max-width: 1180px;
+  max-width: 720px;
   margin-inline: auto;
-  padding: clamp(0.6rem, 2vw, 1.4rem) clamp(16px, 3.2vw, 32px) clamp(1.8rem, 3.8vw, 2.75rem);
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  padding: clamp(0.4rem, 1.5vw, 1rem) clamp(16px, 4vw, 28px) clamp(1.75rem, 3.6vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: clamp(1.5rem, 3.5vw, 3rem);
-}
-
-.hero-content {
   text-align: center;
-  animation: heroRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: heroRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes heroRise {
-  from { opacity: 0; transform: translateY(18px); }
+  from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }
-}
-
-.mantra-row {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin-bottom: 0.55rem;
-}
-
-.mantra-line {
-  width: 34px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, #c89b3c);
-
-  &.right {
-    background: linear-gradient(90deg, #c89b3c, transparent);
-  }
-}
-
-.mantra-text {
-  font-family: 'Noto Serif Gujarati', 'Cinzel', serif;
-  font-size: 0.84rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #7c4e18;
-}
-
-.hero-names {
-  margin: 0;
-  font-family: 'Noto Serif Gujarati', 'Cormorant Garamond', serif;
-  font-size: clamp(2.15rem, 4.7vw, 3.65rem);
-  font-weight: 700;
-  line-height: 1.18;
-  color: #6f1018;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: center;
-  gap: 0.25em;
-}
-
-.name-sep {
-  font-size: 0.52em;
-  font-weight: 600;
-  color: #b88428;
-}
-
-.hero-lotus-rule {
-  margin: 0.7rem auto 0.85rem;
-}
-
-.hero-quote {
-  margin: 0 auto 1.35rem;
-  max-width: 440px;
-  font-family: 'Noto Sans Gujarati', 'Cormorant Garamond', serif;
-  font-size: clamp(0.95rem, 1.4vw, 1.08rem);
-  line-height: 1.7;
-  color: #4f2a24;
-}
-
-.hero-cta-wrap {
-  margin-bottom: 1.45rem;
-}
-
-.hero-cta-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 0.72rem 1.75rem;
-  min-height: 46px;
-  border-radius: 9999px;
-  border: 1.5px solid #dfbd70;
-  background: linear-gradient(135deg, #86141d 0%, #5b0c12 100%);
-  color: #fffaf1;
-  font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.92rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  box-shadow:
-    inset 0 0 0 2px rgba(255, 232, 180, 0.22),
-    0 14px 30px rgba(91, 12, 18, 0.28);
-  cursor: pointer;
-  transition: transform 0.24s ease, box-shadow 0.24s ease;
-
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow:
-      inset 0 0 0 2px rgba(255, 232, 180, 0.35),
-      0 18px 34px rgba(91, 12, 18, 0.36);
-  }
-}
-
-.cta-chevron {
-  font-size: 1.2rem;
-  line-height: 1;
-}
-
-.hero-meta-strip {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(0.65rem, 1.8vw, 1.35rem);
-  padding: 0.65rem 1rem;
-  border-radius: 16px;
-  background: rgba(255, 250, 241, 0.76);
-  border: 1px solid rgba(200, 155, 60, 0.35);
-}
-
-.meta-cell {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border: none;
-  background: transparent;
-  padding: 2px 4px;
-  text-align: left;
-  cursor: pointer;
-}
-
-.meta-icon {
-  color: #7f131b;
-  flex-shrink: 0;
-}
-
-.meta-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.25;
-
-  strong {
-    font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: #5a181b;
-  }
-
-  small {
-    font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
-    font-size: 0.71rem;
-    color: #734d42;
-  }
-}
-
-.meta-divider {
-  width: 1px;
-  height: 28px;
-  background: rgba(200, 155, 60, 0.45);
-}
-
-.hero-portrait-col {
-  display: flex;
-  justify-content: center;
-  animation: heroArchIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
-}
-
-@keyframes heroArchIn {
-  from { opacity: 0; transform: scale(0.95) translateY(12px); }
-  to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 .jharokha-stage {
   position: relative;
-  width: min(330px, 76vw);
-  padding-top: 22px;
+  width: min(285px, 66vw);
+  padding-top: 20px;
+  margin: 0.55rem auto 1.15rem;
 }
 
 .arch-crown-svg {
@@ -274,14 +109,13 @@
 }
 
 .jharokha-frame {
-  position: relative;
   width: 100%;
-  aspect-ratio: 4 / 4.7;
+  aspect-ratio: 4 / 4.6;
   border-radius: 170px 170px 18px 18px;
-  padding: 7px;
+  padding: 6px;
   background: linear-gradient(165deg, #fffdf8 0%, #f1dfc0 100%);
-  border: 2px solid #c89b3c;
-  box-shadow: 0 24px 48px rgba(72, 30, 22, 0.18);
+  border: 2px solid var(--v2-gold);
+  box-shadow: 0 22px 44px rgba(72, 30, 22, 0.16);
   overflow: hidden;
 
   img {
@@ -294,157 +128,232 @@
   }
 }
 
+.hero-names {
+  margin: 0;
+  font-family: 'Noto Serif Gujarati', 'Cormorant Garamond', serif;
+  font-size: clamp(2.05rem, 4.8vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.16;
+  color: var(--v2-crimson);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.24em;
+}
+
+.name-sep {
+  font-size: 0.52em;
+  font-weight: 600;
+  color: var(--v2-gold-deep);
+}
+
+.hero-lotus-rule {
+  margin: 0.65rem auto 0.75rem;
+}
+
+.hero-quote {
+  margin: 0 auto 1.15rem;
+  max-width: 30rem;
+  font-family: 'Noto Sans Gujarati', 'Cormorant Garamond', serif;
+  font-size: clamp(0.92rem, 1.4vw, 1.04rem);
+  line-height: 1.72;
+  color: var(--v2-muted);
+  text-wrap: balance;
+}
+
+.date-plaque {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 1.25rem;
+  padding: 0.72rem clamp(1.2rem, 4vw, 2.2rem);
+  border-radius: 16px;
+  background: rgba(255, 251, 243, 0.88);
+  border: 1.2px solid rgba(200, 155, 60, 0.62);
+  box-shadow: inset 0 0 0 3px rgba(255, 253, 249, 0.9), 0 8px 20px rgba(72, 26, 20, 0.06);
+}
+
+.plaque-kicker {
+  font-family: 'Noto Sans Gujarati', 'Cinzel', serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--v2-gold-deep);
+}
+
+.plaque-date {
+  font-family: 'Noto Serif Gujarati', 'Cormorant Garamond', serif;
+  font-size: clamp(1.02rem, 2.2vw, 1.24rem);
+  font-weight: 700;
+  color: var(--v2-crimson);
+}
+
+.plaque-venue {
+  font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.8rem;
+  color: var(--v2-muted);
+}
+
+.cta-chevron {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
 .hero-features-shelf {
   position: relative;
   z-index: 4;
-  max-width: 1140px;
+  max-width: 1120px;
   margin-inline: auto;
-  padding: 1.5rem clamp(14px, 3vw, 28px) 2rem;
-  background: linear-gradient(180deg, rgba(255, 250, 241, 0.96) 0%, #fbf5ea 100%);
+  padding: 1.4rem clamp(14px, 3vw, 28px) 2.25rem;
+  background: linear-gradient(180deg, rgba(255, 250, 241, 0.97) 0%, var(--v2-ivory) 100%);
   border-radius: 28px 28px 0 0;
   border-top: 1.5px solid rgba(200, 155, 60, 0.55);
-  box-shadow: 0 -10px 30px rgba(76, 36, 24, 0.06);
-  text-align: center;
+  box-shadow: 0 -10px 28px rgba(76, 36, 24, 0.06);
 }
 
 .shelf-notch {
-  margin: -2.2rem auto 0.25rem;
+  margin: -2.1rem auto 0.25rem;
   width: 54px;
   height: 36px;
   border-radius: 9999px;
   background: #fffaf1;
-  border: 1px solid rgba(200, 155, 60, 0.5);
-  color: #b88428;
+  border: 1px solid rgba(200, 155, 60, 0.52);
+  color: var(--v2-gold-deep);
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
 .shelf-heading {
-  margin: 0 0 1rem;
+  margin: 0 0 1.1rem;
   font-family: 'Noto Serif Gujarati', 'Cinzel', serif;
-  font-size: clamp(1rem, 1.9vw, 1.24rem);
+  font-size: clamp(1.02rem, 2vw, 1.25rem);
   font-weight: 700;
-  color: #6f1018;
+  color: var(--v2-crimson);
 }
 
-.feature-grid {
+.medallion-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(10px, 1.8vw, 18px);
 }
 
-.feature-card {
-  padding: 0.9rem 0.65rem;
-  border-radius: 16px;
-  border: 1px solid rgba(200, 155, 60, 0.42);
-  background: #fffdf8;
+.medallion-card {
+  padding: 0.95rem 0.65rem;
+  border-radius: 20px;
+  border: 1px solid rgba(200, 155, 60, 0.45);
+  background: linear-gradient(180deg, #fffdf9 0%, #fbf2e1 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  text-align: center;
+  gap: 6px;
   cursor: pointer;
-  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
 
   &:hover {
     transform: translateY(-3px);
-    border-color: #86141d;
-    box-shadow: 0 12px 24px rgba(102, 24, 24, 0.09);
+    border-color: var(--v2-crimson);
+    box-shadow: 0 12px 24px rgba(102, 24, 24, 0.1);
+
+    .medallion-ring {
+      transform: translateY(-2px) scale(1.03);
+    }
   }
 }
 
-.feature-emblem {
-  color: #7f131b;
+.medallion-ring {
+  width: 72px;
+  height: 72px;
+  padding: 3px;
+  border-radius: 50%;
+  background: #fffdf9;
+  border: 1.8px solid var(--v2-gold);
+  box-shadow: 0 6px 14px rgba(80, 34, 22, 0.12);
+  overflow: hidden;
+  transition: transform 0.24s ease;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+  }
 }
 
-.feature-title {
+.medallion-title {
   font-family: 'Noto Serif Gujarati', 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 700;
-  color: #4f171a;
+  color: var(--v2-crimson);
 }
 
-.feature-time {
+.medallion-time {
   font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
   font-size: 0.72rem;
   font-weight: 600;
-  color: #8c6021;
+  color: var(--v2-gold-deep);
 }
 
-@media (max-width: 960px) {
-  .hero-scrim {
-    background: linear-gradient(
-      180deg,
-      rgba(251, 245, 234, 0.58) 0%,
-      rgba(251, 245, 234, 0.88) 42%,
-      rgba(251, 245, 234, 0.96) 100%
-    );
+@media (max-width: 720px) {
+  .hero-section {
+    padding-top: 0.5rem;
   }
 
-  .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 1.2rem;
-  }
-
-  .hero-portrait-col {
-    order: -1;
+  .hero-centered-stage {
+    padding-top: 0.2rem;
+    padding-bottom: 1.4rem;
   }
 
   .jharokha-stage {
-    width: min(245px, 65vw);
+    width: min(202px, 54vw);
+    padding-top: 15px;
+    margin: 0.3rem auto 0.65rem;
   }
 
-  .bell-l2,
-  .bell-r1,
-  .p2,
-  .p4 {
-    display: none;
+  .hero-names {
+    font-size: clamp(1.88rem, 8.2vw, 2.35rem);
   }
-}
 
-@media (max-width: 640px) {
-  .hero-meta-strip {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .hero-lotus-rule {
+    margin: 0.38rem auto 0.45rem;
+  }
+
+  .hero-quote {
+    margin-bottom: 0.72rem;
+    font-size: 0.86rem;
+    line-height: 1.55;
+  }
+
+  .date-plaque {
     width: 100%;
-    padding: 0.55rem 0.45rem;
-    gap: 4px;
+    max-width: 246px;
+    margin-bottom: 0.8rem;
+    padding: 0.5rem 0.85rem;
   }
 
-  .meta-divider {
-    display: none;
-  }
-
-  .meta-cell {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 3px;
-    padding: 4px 2px;
-  }
-
-  .meta-text {
-    align-items: center;
-
-    strong { font-size: 0.72rem; }
-    small { font-size: 0.65rem; }
-  }
-
-  .feature-grid {
+  .medallion-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
 
-  .feature-card {
-    padding: 0.75rem 0.5rem;
+  .medallion-ring {
+    width: 62px;
+    height: 62px;
+  }
+
+  .medallion-card {
+    padding: 0.8rem 0.5rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .bell-pendulum,
   .petal,
-  .hero-content,
-  .hero-portrait-col {
+  .hero-centered-stage {
     animation: none;
   }
 }

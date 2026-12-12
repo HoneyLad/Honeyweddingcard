@@ -3,16 +3,16 @@
 
   <div class="events-container">
     <header class="events-head" appRajReveal>
-      <div class="head-ganesha">
+      <div class="v2-head-ganesha">
         <app-raj-v2-ornament kind="ganesha" [size]="40" />
       </div>
-      <div class="head-mantra-row">
-        <span class="head-rule" aria-hidden="true"></span>
+      <div class="v2-head-mantra">
+        <span class="v2-head-rule" aria-hidden="true"></span>
         <span>{{ lang() === 'gu' ? '॥ શ્રી ગણેશાય નમઃ ॥' : 'SHUBH PRASANG' }}</span>
-        <span class="head-rule right" aria-hidden="true"></span>
+        <span class="v2-head-rule right" aria-hidden="true"></span>
       </div>
-      <h2 class="events-title">{{ lang() === 'gu' ? 'શુભ પ્રસંગો' : 'Royal Celebrations' }}</h2>
-      <p class="events-subtitle">
+      <h2 class="v2-section-title">{{ lang() === 'gu' ? 'શુભ પ્રસંગો' : 'Royal Celebrations' }}</h2>
+      <p class="v2-section-sub">
         {{
           lang() === 'gu'
             ? 'આપના શુભ પ્રસંગોની પાવન ઉજવણીના પળો...'
@@ -60,10 +60,10 @@
       </button>
     </div>
 
-    <!-- Cusped Arch Ceremony Cards -->
+    <!-- Centered Cusped Arch Ceremony Cards -->
     <div class="ceremonies-flex">
       @for (c of filteredCeremonies(); track c.id; let idx = $index) {
-        <article class="ceremony-arch-card" appRajReveal [revealDelayMs]="idx * 70">
+        <article class="ceremony-arch-card v2-royal-card" appRajReveal [revealDelayMs]="idx * 70">
           <div class="arch-photo-shell">
             <img
               [src]="imageFor(c)"
@@ -80,11 +80,13 @@
 
           <div class="ceremony-meta-rows">
             <p class="meta-row">
-              <app-raj-v2-ornament kind="calendar" [size]="15" />
+              <span class="meta-label">{{ lang() === 'gu' ? 'તારીખ' : 'Date' }}</span>
+              <span class="meta-dot" aria-hidden="true">·</span>
               <span>{{ lang() === 'gu' ? c.dateGu : c.dateEn }}</span>
             </p>
             <p class="meta-row">
-              <app-raj-v2-ornament kind="clock" [size]="15" />
+              <span class="meta-label">{{ lang() === 'gu' ? 'સમય' : 'Time' }}</span>
+              <span class="meta-dot" aria-hidden="true">·</span>
               <span>{{ lang() === 'gu' ? c.timeGu : c.timeEn }}</span>
             </p>
           </div>
@@ -106,10 +108,13 @@
       }
     </div>
 
-    <div class="events-bottom-cta" appRajReveal [revealDelayMs]="180">
-      <button type="button" class="witness-btn" (click)="openSaveDate.emit()">
-        {{ lang() === 'gu' ? 'આવો અને આ શુભ પ્રસંગના સાક્ષી બનો' : 'Save the Wedding Date & Bless Us' }}
-      </button>
-    </div>
+    <!-- Centered Blessing Banner -->
+    <p class="events-blessing" appRajReveal [revealDelayMs]="160">
+      <span class="v2-head-rule" aria-hidden="true"></span>
+      <span>
+        {{ lang() === 'gu' ? 'આવો અને આ શુભ પ્રસંગના સાક્ષી બનો' : 'Come celebrate and bless our sacred union' }}
+      </span>
+      <span class="v2-head-rule right" aria-hidden="true"></span>
+    </p>
   </div>
 </section>

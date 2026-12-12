@@ -1,8 +1,8 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
-import { InviteLang, RAJ_KANKOTRI_DATA } from '../../data/raj-kankotri.data';
+import { InviteLang } from '../../data/raj-kankotri.data';
 import { KANKOTRI_DATA } from '../../data/kankotri.data';
 import { WeddingAudioService } from '../../services/wedding-audio.service';
-import { RajGalleryPhoto, downloadRajCalendarIcs } from '../raj-shared/raj-invite.utils';
+import { RajGalleryPhoto } from '../raj-shared/raj-invite.utils';
 import { RajV2LightboxComponent } from './components/raj-v2-lightbox/raj-v2-lightbox.component';
 import { RajV2NavbarComponent, RajV2SectionId } from './components/raj-v2-navbar/raj-v2-navbar.component';
 import { RajV2HeroComponent } from './components/raj-v2-hero/raj-v2-hero.component';
@@ -10,7 +10,6 @@ import { RajV2PatrikaComponent } from './components/raj-v2-patrika/raj-v2-patrik
 import { RajV2EventsComponent } from './components/raj-v2-events/raj-v2-events.component';
 import { RajV2GalleryComponent } from './components/raj-v2-gallery/raj-v2-gallery.component';
 import { RajV2ContactComponent } from './components/raj-v2-contact/raj-v2-contact.component';
-import { RajV2CalendarModalComponent } from './components/raj-v2-calendar-modal/raj-v2-calendar-modal.component';
 
 const SECTION_DOM_IDS: Record<RajV2SectionId, string> = {
   home: 'v2-home',
@@ -31,7 +30,6 @@ const SECTION_DOM_IDS: Record<RajV2SectionId, string> = {
     RajV2GalleryComponent,
     RajV2ContactComponent,
     RajV2LightboxComponent,
-    RajV2CalendarModalComponent,
   ],
   templateUrl: './raj-v2-page.component.html',
   styleUrl: './raj-v2-page.component.scss',
@@ -43,9 +41,7 @@ export class RajV2PageComponent implements OnInit, AfterViewInit, OnDestroy {
   protected readonly activeSection = signal<RajV2SectionId>('home');
   protected readonly selectedDay = signal<0 | 1 | 2 | 3>(0);
   protected readonly lightboxIndex = signal<number | null>(null);
-  protected readonly showSaveDate = signal(false);
 
-  protected readonly venue = RAJ_KANKOTRI_DATA.venue;
   protected readonly photos: readonly RajGalleryPhoto[] = KANKOTRI_DATA.storyFrames.extraGallery
     .filter((item) => item.caption !== 'Raj & Honey — Close to the Heart')
     .map((item) => ({
@@ -54,16 +50,6 @@ export class RajV2PageComponent implements OnInit, AfterViewInit, OnDestroy {
       captionGu: item.caption,
       aspect: 'portrait',
     }));
-
-  protected readonly googleCalendarUrl =
-    'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' +
-    encodeURIComponent('Shubh Vivah: Raj & Honey (Mistri Parivar)') +
-    '&dates=20270222T083000Z/20270222T173000Z&details=' +
-    encodeURIComponent(
-      'Varyatra departs at 2:00 PM from 4/101, Shagun Residency, Ashram Road, Jahangirpura, Surat to Dindoli.'
-    ) +
-    '&location=' +
-    encodeURIComponent('4/101, Shagun Residency, Ashram Road, Jahangirpura, Surat');
 
   protected readonly activePhoto = computed(() => {
     const idx = this.lightboxIndex();
@@ -153,9 +139,5 @@ export class RajV2PageComponent implements OnInit, AfterViewInit, OnDestroy {
     }
     const len = this.photos.length;
     this.lightboxIndex.set((current + delta + len) % len);
-  }
-
-  protected downloadCalendar(): void {
-    downloadRajCalendarIcs();
   }
 }

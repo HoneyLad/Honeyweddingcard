@@ -2,7 +2,7 @@
   position: relative;
   overflow: hidden;
   padding: clamp(3rem, 6vw, 4.75rem) clamp(12px, 3vw, 24px);
-  background-color: #fbf5ea;
+  background-color: var(--v2-ivory);
   background-image: url('/assets/raj-v2-mandap/gallery-ivory-stage.jpg');
   background-size: cover;
   background-position: center;
@@ -12,7 +12,7 @@
 .gallery-wash {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 48%, rgba(251, 245, 234, 0.72) 0%, rgba(251, 245, 234, 0.25) 100%);
+  background: radial-gradient(circle at 50% 48%, rgba(251, 245, 234, 0.74) 0%, rgba(251, 245, 234, 0.25) 100%);
   pointer-events: none;
 }
 
@@ -23,50 +23,11 @@
   margin-inline: auto;
 }
 
-.head-ganesha {
-  color: #7f131b;
-  margin-bottom: 0.25rem;
-}
-
-.head-mantra-row {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: 'Noto Serif Gujarati', 'Cinzel', serif;
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: #845418;
-  margin-bottom: 0.25rem;
-}
-
-.head-rule {
-  width: 34px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, #c89b3c);
-
-  &.right {
-    background: linear-gradient(90deg, #c89b3c, transparent);
-  }
-}
-
-.gallery-title {
-  margin: 0 0 0.35rem;
-  font-family: 'Noto Serif Gujarati', 'Cormorant Garamond', serif;
-  font-size: clamp(1.85rem, 4vw, 2.75rem);
-  font-weight: 700;
-  color: #6f1018;
-}
-
-.gallery-subtitle {
-  margin: 0 auto 1.6rem;
-  max-width: 520px;
-  font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.94rem;
-  color: #5b2e26;
+.gallery-head {
+  margin-bottom: 1.55rem;
 }
 
 .coverflow-wrap {
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -77,8 +38,8 @@
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  border: 1.5px solid #dfbd70;
-  background: linear-gradient(135deg, #86141d 0%, #5b0c12 100%);
+  border: 1.5px solid var(--v2-gold-soft);
+  background: linear-gradient(135deg, #86141d 0%, var(--v2-crimson-dark) 100%);
   color: #fffaf1;
   display: inline-flex;
   align-items: center;
@@ -103,7 +64,7 @@
 
 .cf-card {
   position: relative;
-  border: 2px solid #d4a64a;
+  border: 2px solid var(--v2-gold);
   border-radius: 16px;
   padding: 6px;
   background-color: #fffdf8;
@@ -147,7 +108,7 @@
   margin: -12px 0 0 -12px;
   border-radius: 50%;
   border: 2px solid rgba(200, 155, 60, 0.3);
-  border-top-color: #7f131b;
+  border-top-color: var(--v2-crimson);
   animation: cfSpin 0.75s linear infinite;
   pointer-events: none;
 }
@@ -180,10 +141,10 @@
   bottom: 14px;
   left: 50%;
   transform: translateX(-50%);
-  padding: 0.24rem 0.88rem;
+  padding: 0.24rem 0.92rem;
   border-radius: 9999px;
-  background: rgba(111, 16, 24, 0.82);
-  border: 1px solid rgba(223, 189, 112, 0.78);
+  background: rgba(111, 16, 24, 0.85);
+  border: 1px solid rgba(223, 189, 112, 0.8);
   color: #fffaf1;
   font-size: 0.7rem;
   font-weight: 600;
@@ -196,7 +157,7 @@
   font-style: italic;
   font-size: 1.08rem;
   font-weight: 600;
-  color: #5b2e26;
+  color: var(--v2-muted);
 }
 
 .cf-controls {
@@ -207,12 +168,12 @@
 
 .mobile-arrow-btn {
   display: none;
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  border: 1px solid #c89b3c;
+  border: 1px solid var(--v2-gold);
   background: #fffaf1;
-  color: #7f131b;
+  color: var(--v2-crimson);
   font-size: 1.2rem;
   line-height: 1;
   cursor: pointer;
@@ -235,7 +196,7 @@
   &.active {
     width: 24px;
     border-radius: 9999px;
-    background: #7f131b;
+    background: var(--v2-crimson);
   }
 }
 
@@ -245,33 +206,6 @@
   justify-content: center;
   gap: 14px;
   margin-top: 1.25rem;
-}
-
-.cta-flank {
-  width: min(80px, 12vw);
-  height: 1px;
-  background: linear-gradient(90deg, transparent, #c89b3c);
-
-  &.right {
-    background: linear-gradient(90deg, #c89b3c, transparent);
-  }
-}
-
-.album-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0.56rem 1.5rem;
-  border-radius: 9999px;
-  border: 1.4px solid #dfbd70;
-  background: linear-gradient(135deg, #86141d 0%, #5b0c12 100%);
-  color: #fffaf1;
-  font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.88rem;
-  font-weight: 600;
-  box-shadow: 0 10px 24px rgba(91, 12, 18, 0.22);
-  cursor: pointer;
 }
 
 @media (max-width: 680px) {

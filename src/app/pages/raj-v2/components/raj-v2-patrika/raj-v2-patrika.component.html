@@ -3,20 +3,20 @@
 
   <div class="patrika-container">
     <header class="section-head" appRajReveal>
-      <div class="head-ganesha">
+      <div class="v2-head-ganesha">
         <app-raj-v2-ornament kind="ganesha" [size]="40" />
       </div>
-      <div class="head-mantra-row">
-        <span class="head-rule" aria-hidden="true"></span>
+      <div class="v2-head-mantra">
+        <span class="v2-head-rule" aria-hidden="true"></span>
         <span>{{ lang() === 'gu' ? data.gate.mantra : 'SHREE GANESHAY NAMAH' }}</span>
-        <span class="head-rule right" aria-hidden="true"></span>
+        <span class="v2-head-rule right" aria-hidden="true"></span>
       </div>
-      <h2 class="section-heading">
+      <h2 class="v2-section-title">
         {{ lang() === 'gu' ? 'શુભ વિવાહ નિમંત્રણ' : 'Royal Wedding Patrika' }}
       </h2>
     </header>
 
-    <div class="chapter-tabs" role="tablist" aria-label="Invitation Chapters" appRajReveal [revealDelayMs]="90">
+    <div class="chapter-tabs" role="tablist" aria-label="Invitation Chapters" appRajReveal [revealDelayMs]="80">
       <button
         type="button"
         role="tab"
@@ -24,7 +24,6 @@
         [class.is-active]="chapter() === 'invite'"
         (click)="setChapter('invite')"
       >
-        <app-raj-v2-ornament kind="scroll" [size]="15" />
         <span>{{ lang() === 'gu' ? 'શુભ નિમંત્રણ' : 'Invitation' }}</span>
       </button>
 
@@ -35,7 +34,6 @@
         [class.is-active]="chapter() === 'elders'"
         (click)="setChapter('elders')"
       >
-        <app-raj-v2-ornament kind="home" [size]="15" />
         <span>{{ lang() === 'gu' ? 'લિ. સ્નેહાધિન' : 'Mistri Parivar' }}</span>
       </button>
 
@@ -46,28 +44,19 @@
         [class.is-active]="chapter() === 'kids'"
         (click)="setChapter('kids')"
       >
-        <app-raj-v2-ornament kind="lotus" [size]="16" />
         <span>{{ lang() === 'gu' ? 'બાળ કલરવ & મોસાળ' : 'Kids & Mosal' }}</span>
       </button>
     </div>
 
-    <div class="patrika-card" appRajReveal [revealDelayMs]="150">
-      <!-- Cusped Scalloped Top Ornament -->
-      <svg class="folio-arch-crown" viewBox="0 0 260 28" fill="none" aria-hidden="true">
-        <path
-          d="M6 26C38 26 52 14 78 14C102 14 114 4 130 2C146 4 158 14 182 14C208 14 222 26 254 26"
-          stroke="#c89b3c"
-          stroke-width="1.6"
-        />
-        <circle cx="130" cy="4" r="2.5" fill="#7f131b" />
-      </svg>
+    <div class="patrika-card v2-royal-card" appRajReveal [revealDelayMs]="130">
+      <div class="folio-inner-top">
+        <app-raj-v2-ornament kind="divider" />
+      </div>
 
       @switch (chapter()) {
         @case ('invite') {
           <div class="folio-pane">
             <p class="shloka-verse">{{ lang() === 'gu' ? data.shlokaGu : data.shlokaEn }}</p>
-
-            <app-raj-v2-ornament kind="divider" />
 
             <p class="invite-message">
               {{ lang() === 'gu' ? data.couple.inviteMessageGu : data.couple.inviteMessageEn }}
@@ -102,8 +91,13 @@
             <div class="pairs-grid">
               @for (pair of data.snehadhin.pairs; track pair.leftEn) {
                 <div class="pair-item">
-                  <span>{{ lang() === 'gu' ? pair.leftGu : pair.leftEn }}</span>
-                  <span>{{ lang() === 'gu' ? pair.rightGu : pair.rightEn }}</span>
+                  <span class="pair-name">{{ lang() === 'gu' ? pair.leftGu : pair.leftEn }}</span>
+                  <span class="pair-join" aria-hidden="true">
+                    <span class="join-line"></span>
+                    <app-raj-v2-ornament kind="lotus-dot" [size]="13" />
+                    <span class="join-line"></span>
+                  </span>
+                  <span class="pair-name">{{ lang() === 'gu' ? pair.rightGu : pair.rightEn }}</span>
                 </div>
               }
             </div>
@@ -122,26 +116,36 @@
 
             <app-raj-v2-ornament kind="divider" />
 
-            <p class="sub-kicker">{{ lang() === 'gu' ? data.mosalPaksh.titleGu : data.mosalPaksh.titleEn }}</p>
+            <p class="sub-kicker mosal-gap">{{ lang() === 'gu' ? data.mosalPaksh.titleGu : data.mosalPaksh.titleEn }}</p>
             <div class="pairs-grid">
               @for (pair of data.mosalPaksh.pairs; track pair.leftEn) {
                 <div class="pair-item">
-                  <span>{{ lang() === 'gu' ? pair.leftGu : pair.leftEn }}</span>
-                  <span>{{ lang() === 'gu' ? pair.rightGu : pair.rightEn }}</span>
+                  <span class="pair-name">{{ lang() === 'gu' ? pair.leftGu : pair.leftEn }}</span>
+                  <span class="pair-join" aria-hidden="true">
+                    <span class="join-line"></span>
+                    <app-raj-v2-ornament kind="lotus-dot" [size]="13" />
+                    <span class="join-line"></span>
+                  </span>
+                  <span class="pair-name">{{ lang() === 'gu' ? pair.rightGu : pair.rightEn }}</span>
                 </div>
               }
             </div>
 
             <app-raj-v2-ornament kind="divider" />
 
-            <p class="sub-kicker">
+            <p class="sub-kicker mosal-gap">
               {{ lang() === 'gu' ? data.darshanabhilashi.titleGu : data.darshanabhilashi.titleEn }}
             </p>
             <div class="pairs-grid compact">
               @for (pair of data.darshanabhilashi.pairs; track pair.leftEn) {
                 <div class="pair-item">
-                  <span>{{ lang() === 'gu' ? pair.leftGu : pair.leftEn }}</span>
-                  <span>{{ lang() === 'gu' ? pair.rightGu : pair.rightEn }}</span>
+                  <span class="pair-name">{{ lang() === 'gu' ? pair.leftGu : pair.leftEn }}</span>
+                  <span class="pair-join" aria-hidden="true">
+                    <span class="join-line"></span>
+                    <app-raj-v2-ornament kind="lotus-dot" [size]="13" />
+                    <span class="join-line"></span>
+                  </span>
+                  <span class="pair-name">{{ lang() === 'gu' ? pair.rightGu : pair.rightEn }}</span>
                 </div>
               }
             </div>
@@ -150,7 +154,7 @@
       }
 
       <div class="folio-next-wrap">
-        <button type="button" class="folio-next-btn" (click)="advanceChapter()">
+        <button type="button" class="v2-crimson-btn" (click)="advanceChapter()">
           <span>{{ lang() === 'gu' ? 'આગળનો અધ્યાય જુઓ' : 'Next Chapter' }}</span>
           <span aria-hidden="true">&#8250;</span>
         </button>

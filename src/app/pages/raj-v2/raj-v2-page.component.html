@@ -4,7 +4,6 @@
     [activeSection]="activeSection()"
     (toggleLang)="handleLangChange($event)"
     (selectSection)="scrollToSection($event)"
-    (openSaveDate)="showSaveDate.set(true)"
   />
 
   <main class="mandap-experience">
@@ -12,20 +11,14 @@
       [lang]="lang()"
       (jumpToSection)="scrollToSection($event)"
       (jumpToDay)="handleHeroDayJump($event)"
-      (openSaveDate)="showSaveDate.set(true)"
     />
     <app-raj-v2-patrika [lang]="lang()" />
     <app-raj-v2-events
       [lang]="lang()"
       [(selectedDay)]="selectedDay"
-      (openSaveDate)="showSaveDate.set(true)"
     />
     <app-raj-v2-gallery [lang]="lang()" (openPhoto)="openLightbox($event)" />
-    <app-raj-v2-contact
-      [lang]="lang()"
-      (openAlbum)="openLightbox(0)"
-      (openSaveDate)="showSaveDate.set(true)"
-    />
+    <app-raj-v2-contact [lang]="lang()" (openAlbum)="openLightbox(0)" />
   </main>
 
   <app-raj-v2-lightbox
@@ -38,15 +31,4 @@
     (closed)="closeLightbox()"
     (step)="stepLightbox($event)"
   />
-
-  @if (showSaveDate()) {
-    <app-raj-v2-calendar-modal
-      [lang]="lang()"
-      [coupleLine]="lang() === 'gu' ? 'ચિ. રાજ સંગ ચિ. હની (મિસ્ત્રી પરિવાર)' : 'Raj & Honey (Mistry Parivar)'"
-      [venueLine]="lang() === 'gu' ? venue.addressGu : venue.addressEn"
-      [googleCalendarUrl]="googleCalendarUrl"
-      (closeModal)="showSaveDate.set(false)"
-      (downloadIcs)="downloadCalendar()"
-    />
-  }
 </div>

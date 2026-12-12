@@ -1,9 +1,26 @@
 .raj-v2-shell {
-  --v2-gold-deep: #b88428;
+  --v2-ivory: #fbf5ea;
+  --v2-ivory-deep: #f4e6cf;
+  --v2-parchment: #fffdf9;
+  --v2-crimson: #7f131b;
+  --v2-crimson-dark: #5b0c12;
+  --v2-gold: #c89b3c;
+  --v2-gold-deep: #9c6b1c;
+  --v2-gold-soft: #dfbd70;
+  --v2-ink: #3f1c18;
+  --v2-muted: #5e3830;
+  --v2-r-card: 24px;
+  --v2-s1: 6px;
+  --v2-s2: 12px;
+  --v2-s3: 18px;
+  --v2-s4: 28px;
+  --v2-s5: 44px;
+
   display: block;
   min-height: 100dvh;
-  background-color: #fbf5ea;
-  color: #3f1c18;
+  background-color: var(--v2-ivory);
+  color: var(--v2-ink);
+  text-align: center;
   overflow-x: clip;
 }
 
@@ -15,14 +32,93 @@
   ::ng-deep section[id^='v2-'],
   ::ng-deep footer[id^='v2-'] {
     scroll-margin-top: 74px;
+    text-align: center;
+  }
+
+  ::ng-deep .v2-head-ganesha {
+    color: var(--v2-crimson);
+    margin-bottom: 4px;
+  }
+
+  ::ng-deep .v2-head-mantra {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: 'Noto Serif Gujarati', 'Cinzel', serif;
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--v2-gold-deep);
+    margin-bottom: 4px;
+  }
+
+  ::ng-deep .v2-head-rule {
+    width: 34px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--v2-gold));
+
+    &.right {
+      background: linear-gradient(90deg, var(--v2-gold), transparent);
+    }
+  }
+
+  ::ng-deep .v2-section-title {
+    margin: 0;
+    font-family: 'Noto Serif Gujarati', 'Cormorant Garamond', serif;
+    font-size: clamp(1.85rem, 4vw, 2.7rem);
+    font-weight: 700;
+    color: var(--v2-crimson);
+    text-wrap: balance;
+  }
+
+  ::ng-deep .v2-section-sub {
+    margin: 6px auto 0;
+    max-width: 34rem;
+    font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.94rem;
+    color: var(--v2-muted);
+    text-wrap: balance;
+  }
+
+  ::ng-deep .v2-royal-card {
+    border-radius: var(--v2-r-card);
+    background: linear-gradient(180deg, rgba(255, 253, 249, 0.98) 0%, rgba(250, 240, 222, 0.98) 100%);
+    border: 1.5px solid var(--v2-gold);
+    box-shadow:
+      inset 0 0 0 6px rgba(255, 253, 249, 0.92),
+      inset 0 0 0 7px rgba(200, 155, 60, 0.36),
+      0 20px 46px rgba(80, 34, 22, 0.1);
+  }
+
+  ::ng-deep .v2-crimson-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0.62rem 1.65rem;
+    border-radius: 9999px;
+    border: 1.4px solid var(--v2-gold-soft);
+    background: linear-gradient(135deg, #86141d 0%, var(--v2-crimson-dark) 100%);
+    color: #fffaf1;
+    font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    box-shadow: 0 12px 26px rgba(91, 12, 18, 0.22);
+    cursor: pointer;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px rgba(91, 12, 18, 0.3);
+    }
   }
 }
 
 @media (max-width: 1024px) {
-  .mandap-experience {
-    ::ng-deep section[id^='v2-'],
-    ::ng-deep footer[id^='v2-'] {
-      scroll-margin-top: 62px;
-    }
+  .mandap-experience ::ng-deep section[id^='v2-'],
+  .mandap-experience ::ng-deep footer[id^='v2-'] {
+    scroll-margin-top: 62px;
   }
 }
