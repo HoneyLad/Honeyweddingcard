@@ -3,7 +3,7 @@ import { InviteLang } from '../../data/raj-kankotri.data';
 import { KANKOTRI_DATA } from '../../data/kankotri.data';
 import { WeddingAudioService } from '../../services/wedding-audio.service';
 import { RajGalleryPhoto } from '../raj-shared/raj-invite.utils';
-import { RajLightboxComponent } from '../raj-shared/raj-lightbox.component';
+import { RajV1LightboxComponent } from './components/raj-v1-lightbox/raj-v1-lightbox.component';
 import { RajV1GateComponent } from './components/raj-v1-gate/raj-v1-gate.component';
 import { RajV1CourtyardComponent } from './components/raj-v1-courtyard/raj-v1-courtyard.component';
 import { RajV1ScrollComponent } from './components/raj-v1-scroll/raj-v1-scroll.component';
@@ -23,7 +23,7 @@ import { RajV1EaselComponent } from './components/raj-v1-easel/raj-v1-easel.comp
     RajV1EventsComponent,
     RajV1GalleryComponent,
     RajV1EaselComponent,
-    RajLightboxComponent,
+    RajV1LightboxComponent,
   ],
   templateUrl: './raj-v1-page.component.html',
   styleUrl: './raj-v1-page.component.scss',
