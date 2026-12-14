@@ -23,7 +23,9 @@
 
       <div class="lb-img-frame">
         <span class="lb-loading" aria-hidden="true">{{ lang() === 'gu' ? 'ફોટો લોડ થાય છે...' : 'Loading photo...' }}</span>
-        <img [src]="photo.src" [alt]="photo.caption" class="lb-image" decoding="async" fetchpriority="high" />
+        @for (item of [photo]; track item.src) {
+          <img [src]="item.src" [alt]="item.caption" class="lb-image" decoding="async" fetchpriority="high" />
+        }
       </div>
       <p class="lb-caption">{{ photo.caption }}</p>
 

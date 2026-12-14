@@ -77,6 +77,7 @@ export class RajV1PageComponent implements OnInit, OnDestroy {
 
   protected openLightbox(index: number): void {
     this.lightboxIndex.set(index);
+    this.preloadAround(index);
   }
 
   protected closeLightbox(): void {
@@ -89,6 +90,20 @@ export class RajV1PageComponent implements OnInit, OnDestroy {
       return;
     }
     const len = this.photos.length;
-    this.lightboxIndex.set((current + delta + len) % len);
+    const next = (current + delta + len) % len;
+    this.lightboxIndex.set(next);
+    this.preloadAround(next);
+  }
+
+  private preloadAround(index: number): void {
+    if (typeof Image === 'undefined') {
+      return;
+    }
+    const len = this.photos.length;
+    for (const offset of [-1, 1, 2]) {
+      const target = this.photos[(index + offset + len) % len];
+      const img = new Image();
+      img.src = target.src;
+    }
   }
 }

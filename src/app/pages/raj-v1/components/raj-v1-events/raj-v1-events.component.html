@@ -10,9 +10,6 @@
       <button type="button" [class.active]="selectedDay() === 0" (click)="setDay(0)">
         {{ lang() === 'gu' ? 'બધા પ્રસંગો' : 'All Events' }}
       </button>
-      <button type="button" [class.active]="selectedDay() === 1" (click)="setDay(1)">
-        {{ lang() === 'gu' ? '૨૦ ફેબ્રુ · મંડપ' : '20 Feb' }}
-      </button>
       <button type="button" [class.active]="selectedDay() === 2" (click)="setDay(2)">
         {{ lang() === 'gu' ? '૨૧ ફેબ્રુ · ગરબા' : '21 Feb' }}
       </button>
@@ -29,20 +26,24 @@
           </div>
 
           <div class="event-body">
-            <span class="event-time-pill">{{ lang() === 'gu' ? event.timeGu : event.timeEn }}</span>
+            @if (event.id !== 'varyatra') {
+              <span class="event-time-pill">{{ lang() === 'gu' ? event.timeGu : event.timeEn }}</span>
+            }
             <h3>{{ lang() === 'gu' ? event.titleGu : event.titleEn }}</h3>
             <p class="event-sub">{{ lang() === 'gu' ? event.titleEn : event.titleGu }}</p>
             <p class="event-date">{{ lang() === 'gu' ? event.dateGu : event.dateEn }}</p>
-            <p class="event-venue">{{ lang() === 'gu' ? event.venueGu : event.venueEn }}</p>
+            @if (event.id !== 'varyatra') {
+              <p class="event-venue">{{ lang() === 'gu' ? event.venueGu : event.venueEn }}</p>
 
-            <div class="event-footer">
-              <span class="event-host">
-                {{ lang() === 'gu' ? event.hostsGu[0] : event.hostsEn[0] }}
-              </span>
-              <a [href]="event.mapsUrl" target="_blank" rel="noopener noreferrer" class="map-btn" [attr.aria-label]="'Open map for ' + event.titleEn">
-                📍 {{ lang() === 'gu' ? 'નકશો' : 'Map' }}
-              </a>
-            </div>
+              <div class="event-footer">
+                <span class="event-host">
+                  {{ lang() === 'gu' ? event.hostsGu[0] : event.hostsEn[0] }}
+                </span>
+                <a [href]="event.mapsUrl" target="_blank" rel="noopener noreferrer" class="map-btn" [attr.aria-label]="'Open map for ' + event.titleEn">
+                  📍 {{ lang() === 'gu' ? 'નકશો' : 'Map' }}
+                </a>
+              </div>
+            }
           </div>
         </article>
       }
