@@ -27,13 +27,15 @@ import { RajGalleryPhoto } from './raj-invite.utils';
 
           <div class="lb-img-frame">
             <span class="lb-loading" aria-hidden="true">{{ lang() === 'gu' ? 'ફોટો લોડ થાય છે...' : 'Loading photo...' }}</span>
-            <img
-              [src]="item.src"
-              [alt]="lang() === 'gu' ? item.captionGu : item.captionEn"
-              class="lb-img"
-              decoding="async"
-              fetchpriority="high"
-            />
+            @for (curr of [item]; track curr.src) {
+              <img
+                [src]="curr.src"
+                [alt]="lang() === 'gu' ? curr.captionGu : curr.captionEn"
+                class="lb-img"
+                decoding="async"
+                fetchpriority="high"
+              />
+            }
           </div>
 
           <div class="lb-footer">

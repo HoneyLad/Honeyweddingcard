@@ -11,16 +11,18 @@ import { RajRevealDirective } from '../../../raj-shared/raj-reveal.directive';
 })
 export class RajV1EventsComponent {
   readonly lang = input.required<InviteLang>();
-  protected readonly selectedDay = signal<0 | 1 | 2 | 3>(0);
+  protected readonly selectedDay = signal<0 | 2 | 3>(0);
+
+  private readonly ceremonies = RAJ_KANKOTRI_DATA.ceremonies.filter(
+    (c) => c.id !== 'mandap-muhurat'
+  );
 
   protected readonly visibleEvents = computed(() => {
     const day = this.selectedDay();
-    return day === 0
-      ? RAJ_KANKOTRI_DATA.ceremonies
-      : RAJ_KANKOTRI_DATA.ceremonies.filter((c) => c.dayGroup === day);
+    return day === 0 ? this.ceremonies : this.ceremonies.filter((c) => c.dayGroup === day);
   });
 
-  protected setDay(day: 0 | 1 | 2 | 3): void {
+  protected setDay(day: 0 | 2 | 3): void {
     this.selectedDay.set(day);
   }
 }

@@ -6,7 +6,9 @@
     <div class="coverflow-stage" appRajReveal [revealDelayMs]="120">
       <!-- Left 3D Preview -->
       <button type="button" class="cf-card cf-side cf-left" (click)="step(-1)" aria-label="Previous photo">
-        <img [src]="photos[prevIndex()].src" [alt]="photos[prevIndex()].caption" decoding="sync" />
+        @for (p of [photos[prevIndex()]]; track p.src) {
+          <img [src]="p.src" [alt]="p.caption" decoding="sync" />
+        }
       </button>
 
       <!-- Center Active 3D Photo -->
@@ -14,20 +16,25 @@
         @if (centerLoading()) {
           <span class="cf-loading-ring" aria-hidden="true"></span>
         }
-        <img
-          [src]="photos[activeIndex()].src"
-          [alt]="photos[activeIndex()].caption"
-          [class.is-ready]="!centerLoading()"
-          decoding="sync"
-          (load)="onCenterLoad(photos[activeIndex()].src)"
-          (error)="centerLoading.set(false)"
-        />
+        @for (p of [photos[activeIndex()]]; track p.src) {
+          <img
+            [src]="p.src"
+            [alt]="p.caption"
+            [class.is-ready]="!centerLoading()"
+            decoding="sync"
+            fetchpriority="high"
+            (load)="onCenterLoad(p.src)"
+            (error)="centerLoading.set(false)"
+          />
+        }
         <span class="cf-zoom-hint">{{ lang() === 'gu' ? 'ઝૂમ કરો ✦' : 'Tap to Zoom ✦' }}</span>
       </button>
 
       <!-- Right 3D Preview -->
       <button type="button" class="cf-card cf-side cf-right" (click)="step(1)" aria-label="Next photo">
-        <img [src]="photos[nextIndex()].src" [alt]="photos[nextIndex()].caption" decoding="sync" />
+        @for (p of [photos[nextIndex()]]; track p.src) {
+          <img [src]="p.src" [alt]="p.caption" decoding="sync" />
+        }
       </button>
     </div>
 
