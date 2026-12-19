@@ -290,8 +290,8 @@ export const RAJ_KANKOTRI_DATA = {
     {
       id: 'varyatra',
       dayGroup: 3,
-      titleEn: 'Varyatra (Baraat)',
-      titleGu: 'વરયાત્રા',
+      titleEn: 'Wedding Day',
+      titleGu: 'શુભ લગ્ન દિવસ',
       dateEn: 'Mon, 22 Feb 2027',
       dateGu: 'સોમવાર, તા. ૨૨-૨-૨૦૨૭',
       timeEn: '2:00 PM',
