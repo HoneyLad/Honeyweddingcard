@@ -78,26 +78,6 @@
   letter-spacing: 0.04em;
 }
 
-.royal-crest-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.4rem 1.25rem;
-  margin-bottom: 0.75rem;
-  border-radius: 9999px;
-  border: 1px solid rgba(216, 166, 72, 0.65);
-  background: linear-gradient(135deg, rgba(122, 28, 36, 0.85), rgba(45, 29, 21, 0.9));
-  font-family: 'Cinzel', serif;
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: #fde4a4;
-
-  .crest-heart {
-    font-size: 0.8rem;
-    color: #d8a648;
-  }
-}
-
 .darbar-names {
   margin: 0 0 1rem;
   font-family: 'Cinzel', 'Noto Serif Gujarati', serif;
@@ -238,7 +218,6 @@
   .step-2 { transition-delay: 0.9s; }
   .step-3 { transition-delay: 1.2s; }
   .step-4 { transition-delay: 1.5s; }
-  .step-5 { transition-delay: 1.8s; }
 }
 
 @media (max-width: 640px) {

@@ -8,10 +8,10 @@ export const routes: Routes = [
     title: 'Honey & Raj',
   },
   {
-    path: 'royal',
+    path: 'shubh-lagna',
     loadComponent: () =>
       import('./pages/royal/royal-page.component').then((m) => m.RoyalPageComponent),
-    title: 'Honey & Raj — Shubh Lagna Invitation',
+    title: 'ચિ. હની સંગ ચિ. રાજ · શુભ લગ્ન કંકોત્રી',
   },
   {
     path: 'raj',
@@ -20,16 +20,16 @@ export const routes: Routes = [
     title: 'Raj & Honey — Shubh Vivah Invitation',
   },
   {
-    path: 'raj-v1',
+    path: 'shubh-vivah',
     loadComponent: () =>
       import('./pages/raj-v1/raj-v1-page.component').then((m) => m.RajV1PageComponent),
-    title: 'ચિ. રાજ સંગ ચિ. હની · Editorial Wedding Invitation',
+    title: 'ચિ. રાજ સંગ ચિ. હની · શુભ વિવાહ',
   },
   {
     path: 'raj-v2',
     loadComponent: () =>
       import('./pages/raj-v2/raj-v2-page.component').then((m) => m.RajV2PageComponent),
-    title: 'ચિ. રાજ સંગ ચિ. હની · Editorial Wedding Invitation',
+    title: 'ચિ. રાજ સંગ ચિ. હની · શુભ વિવાહ કંકોત્રી',
   },
   {
     path: '**',

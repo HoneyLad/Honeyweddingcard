@@ -61,16 +61,16 @@ export class MusicPlayerComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   private updateRouteFlag(url: string): void {
-    const isGroom = url.startsWith('/raj');
-    const variant = url.startsWith('/raj-v2') ? 'v2' : url.startsWith('/raj-v1') ? 'v1' : null;
+    const isGroom = url.startsWith('/raj') || url.startsWith('/shubh-vivah');
+    const variant = url.startsWith('/raj-v2') ? 'v2' : url.startsWith('/shubh-vivah') ? 'v1' : null;
     this.isGroomRoute.set(isGroom);
-    this.isRoyalRoute.set(url.startsWith('/royal') || isGroom);
+    this.isRoyalRoute.set(url.startsWith('/shubh-lagna') || isGroom);
     this.groomVariant.set(variant);
     if (variant === 'v1' || variant === 'v2') {
       this.audioService.setVideoId('BddP6PYo2gs', 0);
     } else if (isGroom) {
       this.audioService.setVideoId('4vFw1dzXQDs', 0);
-    } else if (url.startsWith('/royal')) {
+    } else if (url.startsWith('/shubh-lagna')) {
       this.audioService.setVideoId('GMs445idyVY', 14);
     } else {
       this.audioService.setVideoId('MWT0Bg1D1P4', 0);
