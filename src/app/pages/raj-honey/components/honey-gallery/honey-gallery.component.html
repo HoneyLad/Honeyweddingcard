@@ -1,30 +1,155 @@
 <section id="hny-gallery" class="hny-gallery">
+  <div class="gallery-aura" aria-hidden="true"></div>
+
   <div class="gallery-wrap">
     <p class="sec-eyebrow" honeyReveal="fade">{{ lang() === 'gu' ? 'અમારી ક્ષણો' : 'The Two Of Us' }}</p>
     <h2 class="sec-title" honeyReveal="up" [revealDelay]="80">
       {{ lang() === 'gu' ? 'પ્રિય યાદોની ગેલેરી' : 'Our Favourite Moments' }}
     </h2>
 
-    <div class="gallery-grid" honeyReveal="up" [revealDelay]="140">
-      @for (photo of photos; track photo.src; let i = $index) {
+    <div class="gallery-mode-bar" honeyReveal="fade" [revealDelay]="120">
+      <div class="mode-pills" role="tablist" aria-label="Gallery View Mode">
         <button
           type="button"
-          class="g-tile"
-          [class.is-wide]="photo.aspect === 'landscape'"
-          (click)="openPhoto.emit(i)"
+          role="tab"
+          class="mode-pill"
+          [class.is-active]="viewMode() === 'stage'"
+          [attr.aria-selected]="viewMode() === 'stage'"
+          (click)="setViewMode('stage')"
         >
-          <img
-            [src]="photo.src"
-            [alt]="lang() === 'gu' ? photo.captionGu : photo.captionEn"
-            loading="lazy"
-            decoding="async"
-          />
-          <span class="g-overlay">
-            <span class="g-caption">{{ lang() === 'gu' ? photo.captionGu : photo.captionEn }}</span>
-            <span class="g-zoom" aria-hidden="true">+</span>
-          </span>
+          <app-honey-ornament kind="sparkle" [size]="13" />
+          <span>{{ lang() === 'gu' ? 'રોયલ સ્ટેજ' : 'Royal Stage' }}</span>
         </button>
-      }
+        <button
+          type="button"
+          role="tab"
+          class="mode-pill"
+          [class.is-active]="viewMode() === 'mosaic'"
+          [attr.aria-selected]="viewMode() === 'mosaic'"
+          (click)="setViewMode('mosaic')"
+        >
+          <app-honey-ornament kind="camera" [size]="14" />
+          <span>{{ lang() === 'gu' ? 'આર્ચ મોઝેક' : 'Arch Mosaic' }}</span>
+        </button>
+      </div>
     </div>
+
+    @if (viewMode() === 'stage') {
+      <div
+        class="stage-shell"
+        honeyReveal="up"
+        [revealDelay]="150"
+        (mouseenter)="isHovered.set(true)"
+        (mouseleave)="isHovered.set(false)"
+        (pointerdown)="onStagePointerDown($event)"
+        (pointerup)="onStagePointerUp($event)"
+      >
+        <div class="stage-viewport">
+          @for (photo of photos; track photo.src; let i = $index) {
+            <button
+              type="button"
+              class="stage-card"
+              [class.is-center]="i === activeIndex()"
+              [class.is-hidden]="isCardHidden(i)"
+              [style.transform]="getCardTransform(i)"
+              [style.opacity]="getCardOpacity(i)"
+              [style.z-index]="getCardZIndex(i)"
+              [attr.aria-label]="lang() === 'gu' ? photo.captionGu : photo.captionEn"
+              (click)="selectSlide(i)"
+            >
+              <span class="arch-frame">
+                <img
+                  [src]="photo.src"
+                  [alt]="lang() === 'gu' ? photo.captionGu : photo.captionEn"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="arch-vignette" aria-hidden="true"></span>
+                @if (i === activeIndex()) {
+                  <span class="card-badge">
+                    <span class="badge-dot"></span>
+                    <span>{{ lang() === 'gu' ? 'મોટું જુઓ' : 'Tap to Expand' }}</span>
+                  </span>
+                }
+              </span>
+            </button>
+          }
+        </div>
+
+        <div class="stage-caption-box">
+          <p class="stage-caption">
+            {{ lang() === 'gu' ? activePhoto().captionGu : activePhoto().captionEn }}
+          </p>
+        </div>
+
+        <div class="stage-controls">
+          <button
+            type="button"
+            class="ctrl-btn"
+            (click)="stepSlide(-1)"
+            [attr.aria-label]="lang() === 'gu' ? 'પાછળનો ફોટો' : 'Previous photo'"
+          >
+            ‹
+          </button>
+
+          <button
+            type="button"
+            class="ctrl-play"
+            (click)="toggleAutoPlay()"
+            [attr.aria-label]="isAutoPlaying() ? 'Pause slideshow' : 'Play slideshow'"
+          >
+            <span>{{ isAutoPlaying() ? '❚❚' : '▶' }}</span>
+            <span class="ctrl-counter">{{ counterText() }}</span>
+          </button>
+
+          <button
+            type="button"
+            class="ctrl-btn"
+            (click)="stepSlide(1)"
+            [attr.aria-label]="lang() === 'gu' ? 'આગળનો ફોટો' : 'Next photo'"
+          >
+            ›
+          </button>
+        </div>
+
+        <div class="stage-thumbs" role="list">
+          @for (photo of photos; track photo.src; let i = $index) {
+            <button
+              type="button"
+              class="thumb-btn"
+              [class.is-active]="i === activeIndex()"
+              (click)="activeIndex.set(i)"
+              [attr.aria-label]="lang() === 'gu' ? photo.captionGu : photo.captionEn"
+            >
+              <img [src]="photo.src" alt="" loading="lazy" decoding="async" />
+            </button>
+          }
+        </div>
+      </div>
+    } @else {
+      <div class="gallery-grid" honeyReveal="up" [revealDelay]="140">
+        @for (photo of photos; track photo.src; let i = $index) {
+          <button
+            type="button"
+            class="g-tile"
+            [class.is-wide]="photo.aspect === 'landscape'"
+            [class.is-arch]="photo.aspect === 'portrait'"
+            (click)="openPhoto.emit(i)"
+          >
+            <img
+              [src]="photo.src"
+              [alt]="lang() === 'gu' ? photo.captionGu : photo.captionEn"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="g-shimmer" aria-hidden="true"></span>
+            <span class="g-overlay">
+              <span class="g-caption">{{ lang() === 'gu' ? photo.captionGu : photo.captionEn }}</span>
+              <span class="g-zoom" aria-hidden="true">+</span>
+            </span>
+          </button>
+        }
+      </div>
+    }
   </div>
 </section>

@@ -2,18 +2,56 @@
   <div class="hero-bg" aria-hidden="true">
     <div class="hero-sky" [honeyParallax]="0.12"></div>
     <div class="hero-arch" [honeyParallax]="0.26"></div>
+    <div class="hero-aurora"></div>
+
+    <!-- Sacred Peacock Mandala Halo behind centerpiece -->
+    <div class="hero-mandala-wrap">
+      <svg class="mandala-ring mandala-outer" viewBox="0 0 400 400" fill="none">
+        <circle cx="200" cy="200" r="190" stroke="url(#hnyGoldGrad)" stroke-width="0.8" stroke-dasharray="4 8" />
+        <circle cx="200" cy="200" r="168" stroke="url(#hnyGoldGrad)" stroke-width="0.6" stroke-opacity="0.45" />
+        <polygon points="200,14 246,84 328,72 316,154 386,200 316,246 328,328 246,316 200,386 154,316 72,328 84,246 14,200 84,154 72,72 154,84"
+                 stroke="url(#hnyGoldGrad)" stroke-width="0.7" stroke-opacity="0.28" fill="none" />
+        <defs>
+          <linearGradient id="hnyGoldGrad" x1="0" y1="0" x2="400" y2="400" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#f2d79a" stop-opacity="0.8" />
+            <stop offset="50%" stop-color="#16b5a6" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#d9b36a" stop-opacity="0.8" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <svg class="mandala-ring mandala-inner" viewBox="0 0 320 320" fill="none">
+        <circle cx="160" cy="160" r="144" stroke="#f2d79a" stroke-width="0.75" stroke-opacity="0.35" stroke-dasharray="2 10" />
+        <circle cx="160" cy="160" r="112" stroke="#16b5a6" stroke-width="0.9" stroke-opacity="0.32" stroke-dasharray="12 6" />
+        <rect x="64" y="64" width="192" height="192" rx="8" stroke="#d9b36a" stroke-width="0.6" stroke-opacity="0.22" />
+        <rect x="64" y="64" width="192" height="192" rx="8" stroke="#d9b36a" stroke-width="0.6" stroke-opacity="0.22" transform="rotate(45 160 160)" />
+      </svg>
+    </div>
+
     <div class="hero-haze"></div>
+
     <div class="hero-particles">
       @for (p of particles; track $index) {
-        <span
-          class="particle"
-          [style.left.%]="p.left"
-          [style.top.%]="p.top"
-          [style.width.px]="p.size"
-          [style.height.px]="p.size"
-          [style.animation-delay]="p.delay + 's'"
-          [style.animation-duration]="p.duration + 's'"
-        ></span>
+        @if (p.kind === 'sparkle') {
+          <span
+            class="particle particle-sparkle"
+            [style.left.%]="p.left"
+            [style.top.%]="p.top"
+            [style.animation-delay]="p.delay + 's'"
+            [style.animation-duration]="p.duration + 's'"
+          >
+            <app-honey-ornament kind="sparkle" [size]="p.size + 6" />
+          </span>
+        } @else {
+          <span
+            class="particle"
+            [style.left.%]="p.left"
+            [style.top.%]="p.top"
+            [style.width.px]="p.size"
+            [style.height.px]="p.size"
+            [style.animation-delay]="p.delay + 's'"
+            [style.animation-duration]="p.duration + 's'"
+          ></span>
+        }
       }
     </div>
   </div>
@@ -21,8 +59,12 @@
   <div class="hero-content">
     <div class="hero-fan" honeyReveal="zoom" aria-hidden="true">
       @for (angle of fan; track angle; let i = $index) {
-        <span class="hf" [style.transform]="'rotate(' + angle + 'deg)'">
-          <app-honey-ornament kind="feather" [size]="20" />
+        <span
+          class="hf"
+          [style.--feather-angle]="angle + 'deg'"
+          [style.--feather-i]="i"
+        >
+          <app-honey-ornament kind="feather" [size]="22" />
         </span>
       }
     </div>
@@ -31,31 +73,42 @@
       {{ lang() === 'gu' ? data.invocationsGu : data.invocationsEn }}
     </p>
 
-    <p class="hero-kicker" honeyReveal="up" [revealDelay]="200">
+    <div class="hero-crest-badge" honeyReveal="fade" [revealDelay]="160">
+      <span class="crest-line"></span>
+      <span class="crest-text">{{ lang() === 'gu' ? '॥ શુભ વિવાહ ॥' : 'ROYAL SHUBH VIVAH' }}</span>
+      <span class="crest-line"></span>
+    </div>
+
+    <p class="hero-kicker" honeyReveal="up" [revealDelay]="220">
       {{ lang() === 'gu' ? 'અમે લગ્નની મધુર પળમાં આપને હૃદયપૂર્વક નિમંત્રીએ છીએ' : 'Together with our families, we joyfully invite you' }}
     </p>
 
     <h1 class="hero-names" honeyReveal="up" [revealDelay]="300">
-      <span class="hn">{{ lang() === 'gu' ? 'રાજ' : 'Raj' }}</span>
-      <span class="hn-amp">{{ lang() === 'gu' ? data.couple.sangGu : '&amp;' }}</span>
-      <span class="hn">{{ lang() === 'gu' ? 'હની' : 'Honey' }}</span>
+      <span class="hn hn-shimmer">{{ lang() === 'gu' ? 'રાજ' : 'Raj' }}</span>
+      <span class="hn-amp">
+        <span class="amp-text">{{ lang() === 'gu' ? data.couple.sangGu : '&amp;' }}</span>
+      </span>
+      <span class="hn hn-shimmer">{{ lang() === 'gu' ? 'હની' : 'Honey' }}</span>
     </h1>
 
     <div class="hero-parents" honeyReveal="up" [revealDelay]="400">
       <p>{{ lang() === 'gu' ? data.couple.groomParentsGu : data.couple.groomParentsEn }}</p>
       <span class="parents-dot">
-        <app-honey-ornament kind="lotus" [size]="22" />
+        <app-honey-ornament kind="lotus" [size]="24" />
       </span>
       <p>{{ lang() === 'gu' ? data.couple.brideParentsGu : data.couple.brideParentsEn }}</p>
     </div>
 
     <p class="hero-date" honeyReveal="up" [revealDelay]="500">
-      {{ lang() === 'gu' ? data.weddingDate.fullGu : data.weddingDate.fullEn }}
+      <span class="date-spark"><app-honey-ornament kind="sparkle" [size]="12" /></span>
+      <span>{{ lang() === 'gu' ? data.weddingDate.fullGu : data.weddingDate.fullEn }}</span>
+      <span class="date-spark"><app-honey-ornament kind="sparkle" [size]="12" /></span>
     </p>
 
     <div class="hero-countdown" honeyReveal="up" [revealDelay]="600">
       @for (unit of countdown(); track unit.labelEn) {
-        <div class="cd-cell">
+        <div class="cd-cell" [class.is-seconds]="unit.isSeconds">
+          <span class="cd-arch-glow" aria-hidden="true"></span>
           <span class="cd-value">{{ unit.value }}</span>
           <span class="cd-label">{{ lang() === 'gu' ? unit.labelGu : unit.labelEn }}</span>
         </div>
@@ -64,7 +117,8 @@
 
     <div class="hero-actions" honeyReveal="up" [revealDelay]="700">
       <button type="button" class="btn-gold" (click)="jumpToSection.emit('nimantran')">
-        {{ lang() === 'gu' ? 'નિમંત્રણ ખોલો' : 'Open Invitation' }}
+        <span>{{ lang() === 'gu' ? 'નિમંત્રણ ખોલો' : 'Open Invitation' }}</span>
+        <span class="btn-shine" aria-hidden="true"></span>
       </button>
       <button type="button" class="btn-ghost" (click)="downloadCalendar()">
         <app-honey-ornament kind="calendar" [size]="16" />

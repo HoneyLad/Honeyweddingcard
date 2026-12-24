@@ -1,4 +1,4 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, NgZone, inject, signal } from '@angular/core';
 
 interface YTPlayerInstance {
   playVideo(): void;
@@ -7,6 +7,8 @@ interface YTPlayerInstance {
   loadVideoById(videoId: string | { videoId: string; startSeconds?: number }): void;
   setLoop?(loopPlaylists: boolean): void;
   getVideoData?(): { video_id?: string };
+  getCurrentTime?(): number;
+  isMuted?(): boolean;
   unMute(): void;
   mute(): void;
   setVolume(volume: number): void;
@@ -47,6 +49,7 @@ declare global {
   providedIn: 'root',
 })
 export class WeddingAudioService {
+  private readonly zone = inject(NgZone);
   readonly isPlaying = signal(false);
   readonly hasInteracted = signal(false);
   readonly youtubeReady = signal(false);
@@ -63,7 +66,11 @@ export class WeddingAudioService {
   private wantPlayOnReady = false;
   private userPaused = false;
   private hasSeekedInitial = false;
+  private isMutedAutoplay = false;
+  private fallbackUnlocked = false;
   private fallbackAudio: HTMLAudioElement | null = null;
+  private autoplayCheckTimer: ReturnType<typeof setTimeout> | null = null;
+  private watchdogTimer: ReturnType<typeof setTimeout> | null = null;
 
   setVideoId(videoId: string, startSeconds = 0): void {
     if (!videoId) {
@@ -124,7 +131,7 @@ export class WeddingAudioService {
       height: 200,
       videoId: this.youtubeVideoId,
       playerVars: {
-        autoplay: 0,
+        autoplay: 1,
         controls: 0,
         disablekb: 1,
         fs: 0,
@@ -140,57 +147,132 @@ export class WeddingAudioService {
         onReady: (event) => {
           this.youtubeReady.set(true);
           event.target.setLoop?.(true);
-          // Ensure iframe has strict-origin-when-cross-origin referrer policy
           const iframe = this.ytContainer?.querySelector('iframe') ?? document.getElementById('yt-wedding-player');
           if (iframe instanceof HTMLIFrameElement) {
             iframe.referrerPolicy = 'strict-origin-when-cross-origin';
             iframe.allow = 'autoplay; encrypted-media';
           }
           if (this.wantPlayOnReady && !this.userPaused) {
-            event.target.unMute();
-            event.target.setVolume(78);
-            if (this.startSeconds > 0 && !this.hasSeekedInitial) {
-              this.hasSeekedInitial = true;
-              event.target.seekTo(this.startSeconds, true);
+            if (this.hasInteracted()) {
+              this.playYouTubeNow(false);
+            } else {
+              void this.autoStart();
             }
-            event.target.playVideo();
           }
         },
         onStateChange: (event) => {
           // 1 = PLAYING, 2 = PAUSED, 0 = ENDED
           if (event.data === 1) {
-            const currentVideoId = this.ytPlayer?.getVideoData?.()?.video_id;
-            if (currentVideoId && currentVideoId !== this.youtubeVideoId) {
-              this.ytPlayer?.loadVideoById(this.youtubeVideoId);
+            if (this.youtubeBlocked() || this.activeSource() === 'fallback' || this.userPaused) {
+              try {
+                this.ytPlayer?.mute();
+                this.ytPlayer?.pauseVideo();
+              } catch {
+                // ignore
+              }
               return;
             }
-            this.activeSource.set('youtube');
-            this.isPlaying.set(true);
-            this.stopFallback();
+            const currentVideoId = this.ytPlayer?.getVideoData?.()?.video_id;
+            if (currentVideoId && currentVideoId !== this.youtubeVideoId) {
+              this.ytPlayer?.loadVideoById({
+                videoId: this.youtubeVideoId,
+                startSeconds: this.startSeconds,
+              });
+              return;
+            }
+            if (this.startSeconds > 0 && !this.hasSeekedInitial) {
+              const current = this.ytPlayer?.getCurrentTime?.() ?? 0;
+              if (current < this.startSeconds - 1) {
+                this.hasSeekedInitial = true;
+                this.ytPlayer?.seekTo(this.startSeconds, true);
+                return;
+              }
+              this.hasSeekedInitial = true;
+            }
+            this.zone.run(() => {
+              this.activeSource.set('youtube');
+              if (!this.isMutedAutoplay) {
+                this.clearWatchdog();
+                this.isPlaying.set(true);
+                this.stopFallback();
+              }
+            });
           } else if (event.data === 2) {
-            if (this.activeSource() === 'youtube') {
-              this.isPlaying.set(false);
-            }
+            this.zone.run(() => {
+              if (this.activeSource() === 'youtube') {
+                this.isPlaying.set(false);
+              }
+            });
           } else if (event.data === 0) {
-            if (this.wantPlayOnReady) {
-              this.ytPlayer?.seekTo(0, true);
-              this.ytPlayer?.playVideo();
-              this.isPlaying.set(true);
-            }
+            this.zone.run(() => {
+              if (this.wantPlayOnReady && !this.userPaused) {
+                this.ytPlayer?.seekTo(this.startSeconds, true);
+                this.ytPlayer?.playVideo();
+                if (!this.isMutedAutoplay) {
+                  this.isPlaying.set(true);
+                }
+              }
+            });
           }
         },
         onError: () => {
-          // YouTube embed disabled/unavailable (e.g. 101/150/153) -> fallback cleanly
-          this.switchToFallback(this.wantPlayOnReady || this.isPlaying());
+          this.switchToFallback(this.wantPlayOnReady && !this.userPaused);
         },
       },
     });
   }
 
+  private playYouTubeNow(muted: boolean): void {
+    if (!this.ytPlayer || !this.youtubeReady() || this.youtubeBlocked()) {
+      return;
+    }
+    try {
+      this.stopFallback();
+      this.activeSource.set('youtube');
+      this.isMutedAutoplay = muted;
+      if (muted) {
+        this.ytPlayer.mute();
+      } else {
+        this.ytPlayer.unMute();
+        this.ytPlayer.setVolume(78);
+      }
+      if (this.startSeconds > 0 && !this.hasSeekedInitial) {
+        const current = this.ytPlayer.getCurrentTime?.() ?? 0;
+        if (current < this.startSeconds - 1) {
+          this.hasSeekedInitial = true;
+          this.ytPlayer.seekTo(this.startSeconds, true);
+        }
+      }
+      this.ytPlayer.playVideo();
+      if (!muted && this.ytPlayer.getPlayerState?.() === 1) {
+        this.clearWatchdog();
+        this.isPlaying.set(true);
+        this.stopFallback();
+      }
+    } catch {
+      if (!muted) {
+        this.switchToFallback(true);
+      }
+    }
+  }
+
   private switchToFallback(autoplay: boolean): void {
+    this.clearWatchdog();
+    if (this.autoplayCheckTimer !== null) {
+      clearTimeout(this.autoplayCheckTimer);
+      this.autoplayCheckTimer = null;
+    }
     this.youtubeBlocked.set(true);
     this.activeSource.set('fallback');
-    if (autoplay) {
+    if (this.ytPlayer) {
+      try {
+        this.ytPlayer.mute();
+        this.ytPlayer.pauseVideo();
+      } catch {
+        // ignore
+      }
+    }
+    if (autoplay && !this.userPaused) {
       void this.playFallback();
     }
   }
@@ -205,7 +287,7 @@ export class WeddingAudioService {
       audio.preload = 'auto';
       audio.volume = 0.68;
       audio.addEventListener('play', () => {
-        if (this.activeSource() === 'fallback') {
+        if (this.activeSource() === 'fallback' && !audio.muted) {
           this.isPlaying.set(true);
         }
       });
@@ -215,7 +297,7 @@ export class WeddingAudioService {
         }
       });
       audio.addEventListener('ended', () => {
-        if (this.activeSource() === 'fallback' && this.wantPlayOnReady) {
+        if (this.activeSource() === 'fallback' && this.wantPlayOnReady && !this.userPaused) {
           audio.currentTime = 0;
           void audio.play();
         }
@@ -225,12 +307,51 @@ export class WeddingAudioService {
     return this.fallbackAudio;
   }
 
+  /**
+   * Synchronously primes HTMLAudioElement inside a user gesture so iOS Safari
+   * and Android Chrome allow the 3-second watchdog to start fallback audio later.
+   */
+  private unlockFallbackAudio(): void {
+    if (this.fallbackUnlocked) {
+      return;
+    }
+    const audio = this.ensureFallbackAudio();
+    if (!audio) {
+      return;
+    }
+    this.fallbackUnlocked = true;
+    audio.muted = true;
+    const p = audio.play();
+    if (p && typeof p.then === 'function') {
+      p.then(() => {
+        if (this.activeSource() !== 'fallback') {
+          audio.pause();
+          audio.currentTime = 0;
+        }
+        audio.muted = false;
+      }).catch(() => {
+        audio.muted = false;
+        this.fallbackUnlocked = false;
+      });
+    }
+  }
+
   private async playFallback(): Promise<boolean> {
+    if (this.ytPlayer) {
+      try {
+        this.ytPlayer.mute();
+        this.ytPlayer.pauseVideo();
+      } catch {
+        // ignore
+      }
+    }
     const audio = this.ensureFallbackAudio();
     if (!audio) {
       return false;
     }
     try {
+      audio.muted = false;
+      audio.volume = 0.68;
       await audio.play();
       this.isPlaying.set(true);
       return true;
@@ -246,26 +367,60 @@ export class WeddingAudioService {
     }
   }
 
+  private clearWatchdog(): void {
+    if (this.watchdogTimer !== null) {
+      clearTimeout(this.watchdogTimer);
+      this.watchdogTimer = null;
+    }
+  }
+
+  private schedulePlayWatchdog(): void {
+    if (typeof window === 'undefined' || this.watchdogTimer !== null || !this.hasInteracted()) {
+      return;
+    }
+    this.watchdogTimer = setTimeout(() => {
+      this.watchdogTimer = null;
+      if (this.userPaused || !this.wantPlayOnReady || this.youtubeBlocked()) {
+        return;
+      }
+      const state = this.ytPlayer?.getPlayerState?.();
+      // 1 = PLAYING, 3 = BUFFERING — do not interrupt real YouTube song if it is playing or buffering
+      if (state === 1 || state === 3) {
+        return;
+      }
+      if (!this.isPlaying()) {
+        this.switchToFallback(true);
+      }
+    }, 4000);
+  }
+
   async autoStart(): Promise<boolean> {
-    if (this.userPaused || this.isPlaying()) {
+    if (this.userPaused || (this.isPlaying() && !this.isMutedAutoplay)) {
       return this.isPlaying();
     }
     this.wantPlayOnReady = true;
 
     if (!this.youtubeBlocked() && this.ytPlayer && this.youtubeReady()) {
-      try {
-        this.activeSource.set('youtube');
-        this.ytPlayer.unMute();
-        this.ytPlayer.setVolume(78);
-        if (this.startSeconds > 0 && !this.hasSeekedInitial) {
-          this.hasSeekedInitial = true;
-          this.ytPlayer.seekTo(this.startSeconds, true);
-        }
-        this.ytPlayer.playVideo();
-        return true;
-      } catch {
-        return false;
+      this.playYouTubeNow(false);
+
+      // If browser/mobile blocked unmuted autoplay, pre-buffer muted so first tap unmutes instantly
+      if (typeof window !== 'undefined' && this.autoplayCheckTimer === null) {
+        this.autoplayCheckTimer = setTimeout(() => {
+          this.autoplayCheckTimer = null;
+          if (this.userPaused || this.hasInteracted()) {
+            return;
+          }
+          const state = this.ytPlayer?.getPlayerState?.();
+          if (state !== 1) {
+            this.playYouTubeNow(true);
+          }
+        }, 250);
       }
+      return true;
+    }
+
+    if (!this.youtubeBlocked() && !this.youtubeReady()) {
+      return false;
     }
 
     if (this.youtubeBlocked()) {
@@ -280,27 +435,16 @@ export class WeddingAudioService {
     this.hasInteracted.set(true);
     this.userPaused = false;
     this.wantPlayOnReady = true;
+    this.isMutedAutoplay = false;
+    this.unlockFallbackAudio();
 
     if (!this.youtubeBlocked() && this.ytPlayer && this.youtubeReady()) {
-      try {
-        this.activeSource.set('youtube');
-        this.ytPlayer.unMute();
-        this.ytPlayer.setVolume(78);
-        if (this.startSeconds > 0 && !this.hasSeekedInitial) {
-          this.hasSeekedInitial = true;
-          this.ytPlayer.seekTo(this.startSeconds, true);
-        }
-        this.ytPlayer.playVideo();
-        this.isPlaying.set(true);
-        return true;
-      } catch {
-        this.switchToFallback(true);
-        return true;
-      }
+      this.playYouTubeNow(false);
+      this.schedulePlayWatchdog();
+      return true;
     }
 
     if (!this.youtubeBlocked() && !this.youtubeReady()) {
-      // Wait for YouTube player onReady so the exact selected song plays without switching to a different fallback track
       return false;
     }
 
@@ -312,6 +456,8 @@ export class WeddingAudioService {
     this.hasInteracted.set(true);
     this.userPaused = true;
     this.wantPlayOnReady = false;
+    this.isMutedAutoplay = false;
+    this.clearWatchdog();
 
     if (!this.youtubeBlocked() && this.ytPlayer && this.youtubeReady()) {
       try {
@@ -333,7 +479,7 @@ export class WeddingAudioService {
   }
 
   async startOnFirstGesture(): Promise<void> {
-    if (this.userPaused || this.isPlaying()) {
+    if (this.userPaused || (this.isPlaying() && !this.isMutedAutoplay)) {
       return;
     }
     await this.play();
