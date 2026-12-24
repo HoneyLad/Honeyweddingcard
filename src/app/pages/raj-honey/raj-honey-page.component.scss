@@ -1,0 +1,46 @@
+:host {
+  /* Peacock jewel palette — scoped to this page, inherited by all children */
+  --hny-night-1: #03171f;
+  --hny-night-2: #052a2c;
+  --hny-emerald: #0b5d4e;
+  --hny-teal: #0e8d84;
+  --hny-teal-bright: #16b5a6;
+  --hny-sapphire: #15418a;
+  --hny-gold: #d9b36a;
+  --hny-gold-bright: #f2d79a;
+  --hny-gold-deep: #b8862e;
+  --hny-ivory: #f6efe0;
+  --hny-rose: #e7a9a0;
+
+  --hny-font-serif: 'Cormorant Garamond', Georgia, serif;
+  --hny-font-display: 'Italiana', 'Cormorant Garamond', serif;
+  --hny-font-script: 'Great Vibes', cursive;
+  --hny-font-cinzel: 'Cinzel', serif;
+  --hny-font-gu: 'Noto Serif Gujarati', 'Noto Sans Gujarati', serif;
+  --hny-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  display: block;
+  background: var(--hny-night-1);
+  color: var(--hny-ivory);
+  font-family: var(--hny-font-sans);
+}
+
+.hny-root {
+  position: relative;
+  min-height: 100vh;
+  overflow: clip;
+}
+
+.hny-main {
+  position: relative;
+}
+
+.hny-main.is-locked {
+  max-height: 100vh;
+  overflow: hidden;
+}
+
+::selection {
+  background: rgba(217, 179, 106, 0.3);
+  color: #fff;
+}

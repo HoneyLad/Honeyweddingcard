@@ -1,0 +1,34 @@
+<div class="hny-root">
+  <app-honey-gate
+    [isOpen]="gateOpened()"
+    [lang]="lang()"
+    (openGate)="handleOpenGate()"
+    (toggleLang)="handleLangChange($event)"
+  />
+
+  <app-honey-navbar
+    [lang]="lang()"
+    [activeSection]="activeSection()"
+    [visible]="gateOpened()"
+    (toggleLang)="handleLangChange($event)"
+    (selectSection)="scrollToSection($event)"
+  />
+
+  <main class="hny-main" [class.is-locked]="!gateOpened()">
+    <app-honey-hero [lang]="lang()" (jumpToSection)="scrollToSection($event)" />
+    <app-honey-invite [lang]="lang()" />
+    <app-honey-events [lang]="lang()" />
+    <app-honey-gallery [lang]="lang()" (openPhoto)="openLightbox($event)" />
+    <app-honey-family [lang]="lang()" />
+    <app-honey-venue [lang]="lang()" (openAlbum)="openLightbox(0)" />
+  </main>
+
+  <app-honey-lightbox
+    [photo]="activePhoto()"
+    [currentIndex]="lightboxIndex() ?? 0"
+    [total]="photos.length"
+    [lang]="lang()"
+    (closed)="closeLightbox()"
+    (step)="stepLightbox($event)"
+  />
+</div>

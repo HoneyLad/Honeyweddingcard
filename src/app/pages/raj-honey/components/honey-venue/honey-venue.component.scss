@@ -1,0 +1,212 @@
+:host {
+  --v-gold: var(--hny-gold, #d9b36a);
+  --v-gold-bright: var(--hny-gold-bright, #f2d79a);
+  --v-ivory: var(--hny-ivory, #f6efe0);
+  display: block;
+}
+
+.hny-venue {
+  position: relative;
+  padding: clamp(70px, 10vw, 120px) 20px 0;
+  background: linear-gradient(180deg, #03171f 0%, #041b1a 100%);
+}
+
+.venue-wrap {
+  max-width: 1000px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.sec-eyebrow {
+  margin: 0 0 10px;
+  font-family: var(--hny-font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--v-gold);
+}
+.sec-title {
+  margin: 0 0 40px;
+  font-family: var(--hny-font-gu, 'Noto Serif Gujarati', serif);
+  font-weight: 600;
+  font-size: clamp(1.8rem, 6vw, 2.8rem);
+  color: var(--v-ivory);
+}
+
+.venue-card {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgba(217, 179, 106, 0.28);
+  background: linear-gradient(165deg, rgba(10, 60, 56, 0.5), rgba(7, 38, 58, 0.5));
+  box-shadow: 0 26px 60px rgba(2, 15, 18, 0.5);
+  text-align: left;
+}
+.venue-map {
+  min-height: 320px;
+}
+.venue-map iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  border: 0;
+  filter: saturate(0.9) contrast(1.02);
+}
+
+.venue-info {
+  padding: clamp(28px, 4vw, 44px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.venue-lotus {
+  color: var(--v-gold);
+}
+.venue-head {
+  margin: 12px 0 0;
+  font-family: var(--hny-font-gu, 'Noto Serif Gujarati', serif);
+  font-size: clamp(0.92rem, 2.8vw, 1.1rem);
+  color: var(--v-gold-bright);
+}
+.venue-couple {
+  margin: 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--hny-font-script, 'Great Vibes', cursive);
+  font-size: clamp(2.4rem, 8vw, 3.4rem);
+  color: var(--v-ivory);
+}
+.vc-amp {
+  font-size: 0.6em;
+  color: var(--v-gold);
+}
+.venue-address {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 22px;
+  color: var(--v-gold);
+  font-family: var(--hny-font-gu, 'Noto Serif Gujarati', serif);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.venue-address span {
+  color: rgba(246, 239, 224, 0.82);
+}
+
+.venue-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.btn-gold,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  font-family: var(--hny-font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+.btn-gold {
+  border: none;
+  background: linear-gradient(135deg, #f2d79a, #d9b36a 50%, #b8862e);
+  color: #06231f;
+  box-shadow: 0 10px 24px rgba(184, 134, 46, 0.4);
+}
+.btn-gold:hover {
+  transform: translateY(-2px);
+}
+.btn-ghost {
+  border: 1px solid rgba(217, 179, 106, 0.45);
+  background: rgba(4, 28, 30, 0.3);
+  color: var(--v-gold-bright);
+}
+.btn-ghost:hover {
+  transform: translateY(-2px);
+  background: rgba(217, 179, 106, 0.14);
+}
+
+.venue-phones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.phone-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 179, 106, 0.3);
+  background: rgba(4, 28, 30, 0.4);
+  color: var(--v-ivory);
+  font-family: var(--hny-font-gu, 'Noto Serif Gujarati', serif);
+  font-size: 0.82rem;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+.phone-chip:hover {
+  border-color: var(--v-gold-bright);
+  color: var(--v-gold-bright);
+}
+.phone-chip app-honey-ornament {
+  color: var(--v-gold);
+}
+
+.hny-footer {
+  margin-top: clamp(60px, 9vw, 100px);
+  padding: 46px 20px 40px;
+  text-align: center;
+  border-top: 1px solid rgba(217, 179, 106, 0.18);
+  background: linear-gradient(180deg, transparent, rgba(2, 12, 11, 0.6));
+}
+.footer-fan {
+  color: var(--v-gold);
+  margin-bottom: 8px;
+}
+.footer-names {
+  margin: 0;
+  font-family: var(--hny-font-script, 'Great Vibes', cursive);
+  font-size: clamp(2rem, 7vw, 2.8rem);
+  color: var(--v-ivory);
+}
+.footer-line {
+  margin: 6px 0 0;
+  font-family: var(--hny-font-cinzel, 'Cinzel', serif);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  color: var(--v-gold-bright);
+}
+.footer-blessing {
+  margin: 14px 0 0;
+  font-family: var(--hny-font-gu, 'Noto Serif Gujarati', serif);
+  font-size: 0.86rem;
+  color: rgba(246, 239, 224, 0.68);
+}
+
+@media (max-width: 860px) {
+  .venue-card {
+    grid-template-columns: 1fr;
+  }
+  .venue-map {
+    order: 2;
+    min-height: 260px;
+  }
+  .venue-map iframe {
+    min-height: 260px;
+  }
+}

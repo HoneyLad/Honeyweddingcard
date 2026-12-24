@@ -1,0 +1,190 @@
+:host {
+  --i-emerald: #0b4a3f;
+  --i-maroon: #8a2f3c;
+  --i-gold-deep: var(--hny-gold-deep, #b8862e);
+  display: block;
+}
+
+.hny-invite {
+  position: relative;
+  padding: clamp(70px, 10vw, 120px) 20px;
+  background:
+    radial-gradient(90% 60% at 50% 0%, rgba(14, 141, 132, 0.16), transparent 70%),
+    linear-gradient(180deg, #03171f 0%, #052a2c 100%);
+}
+
+.invite-wrap {
+  max-width: 760px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.sec-eyebrow {
+  margin: 0 0 10px;
+  font-family: var(--hny-font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--hny-gold, #d9b36a);
+}
+.sec-title {
+  margin: 0 0 40px;
+  font-family: var(--hny-font-display, 'Italiana', serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 6.5vw, 3.1rem);
+  color: var(--hny-ivory, #f6efe0);
+}
+
+.patrika {
+  position: relative;
+  padding: clamp(34px, 6vw, 60px) clamp(22px, 5vw, 56px);
+  border-radius: 10px;
+  background:
+    linear-gradient(170deg, #fbf4e6 0%, #f4e9d2 100%);
+  box-shadow:
+    0 30px 70px rgba(2, 15, 18, 0.5),
+    inset 0 0 0 1px rgba(184, 134, 46, 0.5),
+    inset 0 0 0 8px rgba(251, 244, 230, 1),
+    inset 0 0 0 9px rgba(184, 134, 46, 0.3);
+  color: #3a2e22;
+  overflow: hidden;
+}
+
+.corner {
+  position: absolute;
+  color: var(--i-gold-deep);
+  opacity: 0.6;
+}
+.c-tl {
+  top: 10px;
+  left: 12px;
+  transform: rotate(-135deg);
+}
+.c-tr {
+  top: 10px;
+  right: 12px;
+  transform: rotate(135deg);
+}
+.c-bl {
+  bottom: 10px;
+  left: 12px;
+  transform: rotate(-45deg);
+}
+.c-br {
+  bottom: 10px;
+  right: 12px;
+  transform: rotate(45deg);
+}
+
+.patrika-head {
+  color: var(--i-gold-deep);
+}
+.mantra {
+  margin: 8px 0 0;
+  font-family: var(--hny-font-gu, 'Noto Serif Gujarati', serif);
+  font-size: clamp(1.05rem, 3.6vw, 1.35rem);
+  font-weight: 700;
+  color: var(--i-maroon);
+}
+.invocations {
+  margin: 10px 0 0;
+  font-family: var(--hny-font-gu, 'Noto Serif Gujarati', serif);
+  font-size: clamp(0.78rem, 2.8vw, 0.95rem);
+  color: var(--i-emerald);
+}
+.shloka {
+  margin: 12px auto 0;
+  max-width: 500px;
+  font-family: var(--hny-font-gu, 'Noto Serif Gujarati', serif);
+  font-size: clamp(0.76rem, 2.6vw, 0.9rem);
+  font-style: italic;
+  line-height: 1.7;
+  color: #6a5a44;
+}
+
+.patrika-divider {
+  margin: 20px 0;
+  color: var(--i-gold-deep);
+}
+
+.patrika-body {
+  margin: 0 auto;
+  max-width: 560px;
+  font-family: var(--hny-font-gu, 'Noto Serif Gujarati', serif);
+  font-size: clamp(0.92rem, 3vw, 1.08rem);
+  line-height: 2;
+  color: #43372a;
+}
+
+.couple-block {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px clamp(20px, 5vw, 44px);
+  margin: 34px 0 10px;
+}
+.person {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 220px;
+  max-width: 280px;
+}
+.person-role {
+  font-family: var(--hny-font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--i-gold-deep);
+}
+.person-name {
+  font-family: var(--hny-font-display, 'Italiana', serif);
+  font-size: clamp(1.7rem, 6vw, 2.4rem);
+  line-height: 1.1;
+  color: var(--i-maroon);
+}
+.person-parents {
+  font-family: var(--hny-font-gu, 'Noto Serif Gujarati', serif);
+  font-size: clamp(0.76rem, 2.4vw, 0.88rem);
+  line-height: 1.5;
+  color: #6a5a44;
+}
+.couple-amp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--i-maroon);
+  font-family: var(--hny-font-script, 'Great Vibes', cursive);
+  font-size: 1.6rem;
+}
+
+.patrika-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 10px 24px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(184, 134, 46, 0.14), rgba(138, 47, 60, 0.1));
+  border: 1px solid rgba(184, 134, 46, 0.4);
+  color: var(--i-emerald);
+}
+.patrika-date span {
+  font-family: var(--hny-font-cinzel, 'Cinzel', serif);
+  font-size: clamp(0.76rem, 2.4vw, 0.92rem);
+  letter-spacing: 0.08em;
+}
+.patrika-date app-honey-ornament {
+  color: var(--i-gold-deep);
+}
+
+@media (max-width: 560px) {
+  .couple-amp {
+    width: 100%;
+    order: 0;
+  }
+}
