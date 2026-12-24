@@ -12,6 +12,10 @@
       {{ lang() === 'gu' ? data.invocationsGu : data.invocationsEn }}
     </p>
 
+    <div class="step-item step-2 parents-glass-card parents-glass-card-top">
+      <p>{{ lang() === 'gu' ? data.couple.groomParentsGu : data.couple.groomParentsEn }}</p>
+    </div>
+
     <h2 class="step-item step-2 darbar-names">
       @if (lang() === 'gu') {
         <span>{{ data.couple.groomGu }}</span>
@@ -25,7 +29,6 @@
     </h2>
 
     <div class="step-item step-3 parents-glass-card">
-      <p>{{ lang() === 'gu' ? data.couple.groomParentsGu : data.couple.groomParentsEn }}</p>
       <p>{{ lang() === 'gu' ? data.couple.brideParentsGu : data.couple.brideParentsEn }}</p>
     </div>
 

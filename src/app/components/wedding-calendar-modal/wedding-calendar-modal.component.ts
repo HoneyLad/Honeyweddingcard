@@ -33,7 +33,21 @@ import { Component, input, output } from '@angular/core';
               [attr.title]="d.num === 22 ? (lang() === 'gu' ? 'શુભ વિવાહ' : 'Wedding Day') : ''"
             >
               @if (d.num === 22) {
-                <span class="wedding-ring-badge" aria-hidden="true">💍</span>
+                <span class="wedding-ring-badge" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="11" fill="#fff9eb" stroke="#d4a243" stroke-width="1.5"/>
+                    <!-- Mango leaves -->
+                    <path d="M8.5 10.5C6.5 8.5 6 6.5 7 5.5C8 6.5 9.5 8 10.5 10" fill="#2e6f40"/>
+                    <path d="M15.5 10.5C17.5 8.5 18 6.5 17 5.5C16 6.5 14.5 8 13.5 10" fill="#2e6f40"/>
+                    <!-- Coconut -->
+                    <circle cx="12" cy="8.2" r="2.6" fill="#8b4513"/>
+                    <!-- Kalash pot -->
+                    <path d="M8.2 11.2C7.2 12.6 7 14.8 8.2 16.8C9.2 18.2 10.5 18.8 12 18.8C13.5 18.8 14.8 18.2 15.8 16.8C17 14.8 16.8 12.6 15.8 11.2H8.2Z" fill="#d4a243" stroke="#7a1c24" stroke-width="0.9"/>
+                    <!-- Kalash rim & swastik/tilak -->
+                    <rect x="8.5" y="10" width="7" height="1.6" rx="0.8" fill="#f7df9c" stroke="#7a1c24" stroke-width="0.7"/>
+                    <circle cx="12" cy="14.6" r="1" fill="#7a1c24"/>
+                  </svg>
+                </span>
               }
               <span class="day-num">{{ lang() === 'gu' ? d.gu : d.num }}</span>
               @if (d.num === 22) {
@@ -191,9 +205,12 @@ import { Component, input, output } from '@angular/core';
       .wedding-ring-badge {
         position: absolute;
         top: -8px;
-        right: -6px;
-        font-size: 0.78rem;
+        right: -7px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
         line-height: 1;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
       }
 
       .day-tag {
