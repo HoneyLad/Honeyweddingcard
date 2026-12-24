@@ -1,0 +1,51 @@
+<section id="hny-nimantran" class="hny-invite">
+  <div class="invite-wrap">
+    <p class="sec-eyebrow" honeyReveal="fade">{{ lang() === 'gu' ? 'શુભ વિવાહ નિમંત્રણ' : 'The Invitation' }}</p>
+    <h2 class="sec-title" honeyReveal="up" [revealDelay]="80">
+      {{ lang() === 'gu' ? 'સ્નેહભર્યું આમંત્રણ' : 'With Your Blessings' }}
+    </h2>
+
+    <article class="patrika" honeyReveal="up" [revealDelay]="160">
+      <span class="corner c-tl"><app-honey-ornament kind="feather" [size]="18" /></span>
+      <span class="corner c-tr"><app-honey-ornament kind="feather" [size]="18" /></span>
+      <span class="corner c-bl"><app-honey-ornament kind="feather" [size]="18" /></span>
+      <span class="corner c-br"><app-honey-ornament kind="feather" [size]="18" /></span>
+
+      <div class="patrika-head">
+        <app-honey-ornament kind="lotus" [size]="34" />
+        <p class="mantra">{{ data.gate.mantra }}</p>
+        <p class="invocations">{{ lang() === 'gu' ? data.invocationsGu : data.invocationsEn }}</p>
+        <p class="shloka">{{ lang() === 'gu' ? data.shlokaGu : data.shlokaEn }}</p>
+      </div>
+
+      <div class="patrika-divider"><app-honey-ornament kind="divider" /></div>
+
+      <p class="patrika-body">{{ lang() === 'gu' ? data.couple.inviteMessageGu : data.couple.inviteMessageEn }}</p>
+
+      <div class="couple-block">
+        <div class="person">
+          <span class="person-role">{{ lang() === 'gu' ? 'ચિ. વર' : 'The Groom' }}</span>
+          <span class="person-name">{{ lang() === 'gu' ? data.couple.groomGu : data.couple.groomEn }}</span>
+          <span class="person-parents">{{ lang() === 'gu' ? data.couple.groomParentsGu : data.couple.groomParentsEn }}</span>
+        </div>
+
+        <div class="couple-amp">
+          <app-honey-ornament kind="heart" [size]="22" />
+          <span>{{ lang() === 'gu' ? data.couple.sangGu : 'weds' }}</span>
+        </div>
+
+        <div class="person">
+          <span class="person-role">{{ lang() === 'gu' ? 'ચિ. કન્યા' : 'The Bride' }}</span>
+          <span class="person-name">{{ lang() === 'gu' ? data.couple.brideGu : data.couple.brideEn }}</span>
+          <span class="person-parents">{{ lang() === 'gu' ? data.couple.brideParentsGu : data.couple.brideParentsEn }}</span>
+        </div>
+      </div>
+
+      <div class="patrika-date">
+        <app-honey-ornament kind="sparkle" [size]="14" />
+        <span>{{ lang() === 'gu' ? data.weddingDate.fullGu : data.weddingDate.fullEn }}</span>
+        <app-honey-ornament kind="sparkle" [size]="14" />
+      </div>
+    </article>
+  </div>
+</section>

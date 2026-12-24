@@ -32,6 +32,12 @@ export const routes: Routes = [
     title: 'ચિ. રાજ સંગ ચિ. હની · શુભ વિવાહ કંકોત્રી',
   },
   {
+    path: 'raj-honey',
+    loadComponent: () =>
+      import('./pages/raj-honey/raj-honey-page.component').then((m) => m.RajHoneyPageComponent),
+    title: 'ચિ. રાજ સંગ ચિ. હની · Peacock Royal Wedding Invitation',
+  },
+  {
     path: '**',
     redirectTo: '',
   },

@@ -1,0 +1,53 @@
+<section id="hny-prasango" class="hny-events">
+  <div class="events-wrap">
+    <p class="sec-eyebrow" honeyReveal="fade">{{ lang() === 'gu' ? 'શુભ પ્રસંગો' : 'Celebrate With Us' }}</p>
+    <h2 class="sec-title" honeyReveal="up" [revealDelay]="80">
+      {{ lang() === 'gu' ? 'લગ્ન પ્રસંગોની ઝાંખી' : 'The Wedding Ceremonies' }}
+    </h2>
+
+    <div class="day-tabs" honeyReveal="up" [revealDelay]="140" role="tablist">
+      @for (tab of tabs; track tab.id) {
+        <button
+          type="button"
+          class="day-tab"
+          [class.is-active]="selectedDay() === tab.id"
+          (click)="select(tab.id)"
+        >
+          <span class="tab-label">{{ lang() === 'gu' ? tab.labelGu : tab.labelEn }}</span>
+          @if (tab.dateEn) {
+            <span class="tab-date">{{ lang() === 'gu' ? tab.dateGu : tab.dateEn }}</span>
+          }
+        </button>
+      }
+    </div>
+
+    <div class="timeline">
+      <span class="timeline-spine" aria-hidden="true"></span>
+      @for (c of filtered(); track c.id; let i = $index) {
+        <article class="tl-item" [class.is-right]="i % 2 === 1" honeyReveal="up" [revealDelay]="i * 70">
+          <span class="tl-marker" aria-hidden="true">
+            <app-honey-ornament kind="feather" [size]="16" />
+          </span>
+          <div class="tl-card">
+            <div class="tl-photo">
+              <img [src]="imageFor(c)" [alt]="lang() === 'gu' ? c.titleGu : c.titleEn" loading="lazy" decoding="async" />
+              <span class="tl-time">{{ lang() === 'gu' ? c.timeGu : c.timeEn }}</span>
+            </div>
+            <div class="tl-text">
+              <p class="tl-date">{{ lang() === 'gu' ? c.dateGu : c.dateEn }}</p>
+              <h3 class="tl-title">{{ lang() === 'gu' ? c.titleGu : c.titleEn }}</h3>
+              <p class="tl-note">{{ noteFor(c) }}</p>
+              <p class="tl-venue">
+                <app-honey-ornament kind="pin" [size]="14" />
+                <span>{{ lang() === 'gu' ? c.venueGu : c.venueEn }}</span>
+              </p>
+              <a class="tl-map" [href]="c.mapsUrl" target="_blank" rel="noopener noreferrer">
+                {{ lang() === 'gu' ? 'ગૂગલ મેપ્સ પર જુઓ' : 'View on Google Maps' }} →
+              </a>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

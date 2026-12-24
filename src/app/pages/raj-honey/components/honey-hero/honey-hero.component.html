@@ -1,0 +1,80 @@
+<section id="hny-home" class="hny-hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-sky" [honeyParallax]="0.12"></div>
+    <div class="hero-arch" [honeyParallax]="0.26"></div>
+    <div class="hero-haze"></div>
+    <div class="hero-particles">
+      @for (p of particles; track $index) {
+        <span
+          class="particle"
+          [style.left.%]="p.left"
+          [style.top.%]="p.top"
+          [style.width.px]="p.size"
+          [style.height.px]="p.size"
+          [style.animation-delay]="p.delay + 's'"
+          [style.animation-duration]="p.duration + 's'"
+        ></span>
+      }
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-fan" honeyReveal="zoom" aria-hidden="true">
+      @for (angle of fan; track angle; let i = $index) {
+        <span class="hf" [style.transform]="'rotate(' + angle + 'deg)'">
+          <app-honey-ornament kind="feather" [size]="20" />
+        </span>
+      }
+    </div>
+
+    <p class="hero-invocation" honeyReveal="fade" [revealDelay]="120">
+      {{ lang() === 'gu' ? data.invocationsGu : data.invocationsEn }}
+    </p>
+
+    <p class="hero-kicker" honeyReveal="up" [revealDelay]="200">
+      {{ lang() === 'gu' ? 'અમે લગ્નની મધુર પળમાં આપને હૃદયપૂર્વક નિમંત્રીએ છીએ' : 'Together with our families, we joyfully invite you' }}
+    </p>
+
+    <h1 class="hero-names" honeyReveal="up" [revealDelay]="300">
+      <span class="hn">{{ lang() === 'gu' ? 'રાજ' : 'Raj' }}</span>
+      <span class="hn-amp">{{ lang() === 'gu' ? data.couple.sangGu : '&amp;' }}</span>
+      <span class="hn">{{ lang() === 'gu' ? 'હની' : 'Honey' }}</span>
+    </h1>
+
+    <div class="hero-parents" honeyReveal="up" [revealDelay]="400">
+      <p>{{ lang() === 'gu' ? data.couple.groomParentsGu : data.couple.groomParentsEn }}</p>
+      <span class="parents-dot">
+        <app-honey-ornament kind="lotus" [size]="22" />
+      </span>
+      <p>{{ lang() === 'gu' ? data.couple.brideParentsGu : data.couple.brideParentsEn }}</p>
+    </div>
+
+    <p class="hero-date" honeyReveal="up" [revealDelay]="500">
+      {{ lang() === 'gu' ? data.weddingDate.fullGu : data.weddingDate.fullEn }}
+    </p>
+
+    <div class="hero-countdown" honeyReveal="up" [revealDelay]="600">
+      @for (unit of countdown(); track unit.labelEn) {
+        <div class="cd-cell">
+          <span class="cd-value">{{ unit.value }}</span>
+          <span class="cd-label">{{ lang() === 'gu' ? unit.labelGu : unit.labelEn }}</span>
+        </div>
+      }
+    </div>
+
+    <div class="hero-actions" honeyReveal="up" [revealDelay]="700">
+      <button type="button" class="btn-gold" (click)="jumpToSection.emit('nimantran')">
+        {{ lang() === 'gu' ? 'નિમંત્રણ ખોલો' : 'Open Invitation' }}
+      </button>
+      <button type="button" class="btn-ghost" (click)="downloadCalendar()">
+        <app-honey-ornament kind="calendar" [size]="16" />
+        <span>{{ lang() === 'gu' ? 'કૅલેન્ડરમાં ઉમેરો' : 'Add to Calendar' }}</span>
+      </button>
+    </div>
+  </div>
+
+  <button type="button" class="hero-scroll" (click)="jumpToSection.emit('nimantran')" aria-label="Scroll down">
+    <span class="scroll-text">{{ lang() === 'gu' ? 'નીચે સરકાવો' : 'Scroll' }}</span>
+    <span class="scroll-mouse"><span class="scroll-wheel"></span></span>
+  </button>
+</section>

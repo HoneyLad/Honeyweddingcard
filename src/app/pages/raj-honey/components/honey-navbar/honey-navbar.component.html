@@ -1,0 +1,38 @@
+<header class="hny-topbar" [class.is-scrolled]="scrolled()" [class.is-visible]="visible()">
+  <button type="button" class="brand" (click)="selectSection.emit('home')" aria-label="Back to top">
+    <span class="brand-mono">R<span class="brand-amp">&amp;</span>H</span>
+    <span class="brand-sub">{{ lang() === 'gu' ? '૨૨ ફેબ્રુ ૨૦૨૭' : '22 Feb 2027' }}</span>
+  </button>
+
+  <nav class="top-links" aria-label="Section navigation">
+    @for (item of items; track item.id) {
+      <button
+        type="button"
+        class="top-link"
+        [class.is-active]="activeSection() === item.id"
+        (click)="selectSection.emit(item.id)"
+      >
+        {{ lang() === 'gu' ? item.labelGu : item.labelEn }}
+      </button>
+    }
+  </nav>
+
+  <button type="button" class="lang-toggle" (click)="flip()">
+    <span class="lang-dot" [class.on]="lang() === 'gu'">ગુ</span>
+    <span class="lang-dot" [class.on]="lang() === 'en'">EN</span>
+  </button>
+</header>
+
+<nav class="hny-dock" [class.is-visible]="visible()" aria-label="Section navigation">
+  @for (item of items; track item.id) {
+    <button
+      type="button"
+      class="dock-item"
+      [class.is-active]="activeSection() === item.id"
+      (click)="selectSection.emit(item.id)"
+    >
+      <app-honey-ornament [kind]="item.icon" [size]="20" />
+      <span class="dock-label">{{ lang() === 'gu' ? item.shortGu : item.shortEn }}</span>
+    </button>
+  }
+</nav>

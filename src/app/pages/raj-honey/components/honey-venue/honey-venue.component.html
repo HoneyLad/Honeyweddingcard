@@ -1,0 +1,69 @@
+<section id="hny-sampark" class="hny-venue">
+  <div class="venue-wrap">
+    <p class="sec-eyebrow" honeyReveal="fade">{{ lang() === 'gu' ? 'અમને મળો' : 'Find Us Here' }}</p>
+    <h2 class="sec-title" honeyReveal="up" [revealDelay]="80">
+      {{ lang() === 'gu' ? venue.titleGu : venue.titleEn }}
+    </h2>
+
+    <div class="venue-card" honeyReveal="up" [revealDelay]="140">
+      <div class="venue-map">
+        <iframe
+          title="Venue location map"
+          src="https://maps.google.com/maps?q=Shagun+Residency+Ashram+Road+Jahangirpura+Surat&z=15&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+
+      <div class="venue-info">
+        <span class="venue-lotus"><app-honey-ornament kind="lotus" [size]="30" /></span>
+        <p class="venue-head">{{ lang() === 'gu' ? venue.easelHeadlineGu : venue.easelHeadlineEn }}</p>
+        <p class="venue-couple">
+          <span>{{ lang() === 'gu' ? 'રાજ' : 'Raj' }}</span>
+          <span class="vc-amp">&amp;</span>
+          <span>{{ lang() === 'gu' ? 'હની' : 'Honey' }}</span>
+        </p>
+        <p class="venue-address">
+          <app-honey-ornament kind="pin" [size]="15" />
+          <span>{{ lang() === 'gu' ? venue.addressGu : venue.addressEn }}</span>
+        </p>
+
+        <div class="venue-actions">
+          <a class="btn-gold" [href]="venue.mapsUrl" target="_blank" rel="noopener noreferrer">
+            {{ lang() === 'gu' ? 'ગૂગલ મેપ્સ ખોલો' : 'Open in Google Maps' }}
+          </a>
+          <button type="button" class="btn-ghost" (click)="downloadCalendar()">
+            <app-honey-ornament kind="calendar" [size]="15" />
+            <span>{{ lang() === 'gu' ? 'કૅલેન્ડરમાં ઉમેરો' : 'Add to Calendar' }}</span>
+          </button>
+          <button type="button" class="btn-ghost" (click)="openAlbum.emit()">
+            <app-honey-ornament kind="camera" [size]="15" />
+            <span>{{ lang() === 'gu' ? 'ફોટો આલ્બમ' : 'Photo Album' }}</span>
+          </button>
+        </div>
+
+        <div class="venue-phones">
+          @for (phone of venue.phones; track phone.tel) {
+            <a class="phone-chip" [href]="'tel:' + phone.tel">
+              <app-honey-ornament kind="phone" [size]="14" />
+              <span>{{ lang() === 'gu' ? phone.gu : phone.display }}</span>
+            </a>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="hny-footer">
+    <div class="footer-fan" aria-hidden="true">
+      <app-honey-ornament kind="feather" [size]="18" />
+    </div>
+    <p class="footer-names">{{ lang() === 'gu' ? 'રાજ &amp; હની' : 'Raj &amp; Honey' }}</p>
+    <p class="footer-line">
+      {{ lang() === 'gu' ? '૨૨ ફેબ્રુઆરી ૨૦૨૭ · સુરત, ગુજરાત' : '22 February 2027 · Surat, Gujarat' }}
+    </p>
+    <p class="footer-blessing">
+      {{ lang() === 'gu' ? 'આપના આશીર્વાદ અમારી સૌથી મોટી ભેટ છે ❤' : 'Your blessings are our greatest gift ❤' }}
+    </p>
+  </footer>
+</section>
