@@ -1,0 +1,281 @@
+:host {
+  --g-gold: var(--hny-gold, #d9b36a);
+  --g-gold-bright: var(--hny-gold-bright, #f2d79a);
+  --g-ivory: var(--hny-ivory, #f6efe0);
+}
+
+.hny-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 22px;
+  text-align: center;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 50% 8%, #0b4a46 0%, #072f38 38%, #041c23 72%, #020f14 100%);
+  color: var(--g-ivory);
+  transition:
+    opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 1.1s;
+  will-change: opacity, transform;
+}
+
+.hny-gate.is-open {
+  opacity: 0;
+  transform: scale(1.12);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.gate-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.gate-glow {
+  position: absolute;
+  top: 2%;
+  left: 50%;
+  width: min(90vw, 620px);
+  height: min(90vw, 620px);
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(242, 215, 154, 0.22) 0%, rgba(14, 141, 132, 0.08) 45%, transparent 70%);
+  animation: gate-breathe 7s ease-in-out infinite;
+}
+
+.gate-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  border: 1px solid rgba(217, 179, 106, 0.16);
+  transform: translate(-50%, -50%);
+}
+.gate-ring-1 {
+  width: min(118vw, 760px);
+  height: min(118vw, 760px);
+  animation: gate-spin 60s linear infinite;
+  border-style: dashed;
+}
+.gate-ring-2 {
+  width: min(84vw, 540px);
+  height: min(84vw, 540px);
+  border-color: rgba(22, 181, 166, 0.18);
+  animation: gate-spin 42s linear infinite reverse;
+}
+
+.gate-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(130% 120% at 50% 40%, transparent 55%, rgba(2, 15, 20, 0.6) 100%);
+}
+
+.gate-lang {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 3;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(217, 179, 106, 0.5);
+  background: rgba(4, 28, 30, 0.4);
+  color: var(--g-gold-bright);
+  font-family: var(--hny-font-gu, 'Noto Serif Gujarati', serif);
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+.gate-lang:hover {
+  transform: scale(1.08);
+  background: rgba(217, 179, 106, 0.16);
+}
+
+.gate-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 560px;
+  animation: gate-rise 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gate-fan {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 118px;
+  margin-bottom: 6px;
+}
+.fan-feather {
+  transform-origin: bottom center;
+  margin-inline: -9px;
+  opacity: 0;
+  animation: fan-open 1s cubic-bezier(0.19, 1, 0.22, 1) both;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+}
+
+.gate-mantra {
+  margin: 10px 0 0;
+  font-family: var(--hny-font-gu, 'Noto Serif Gujarati', serif);
+  font-size: clamp(0.95rem, 3.4vw, 1.15rem);
+  color: var(--g-gold-bright);
+  letter-spacing: 0.02em;
+}
+
+.gate-kicker {
+  margin: 20px 0 6px;
+  font-family: var(--hny-font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: rgba(246, 239, 224, 0.72);
+}
+
+.gate-names {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  font-family: var(--hny-font-script, 'Great Vibes', cursive);
+  font-weight: 400;
+  line-height: 1;
+  font-size: clamp(3.4rem, 15vw, 6.2rem);
+  color: var(--g-ivory);
+  text-shadow: 0 2px 30px rgba(242, 215, 154, 0.25);
+}
+.g-amp {
+  font-size: 0.62em;
+  color: var(--g-gold);
+}
+
+.gate-date {
+  margin: 14px 0 0;
+  font-family: var(--hny-font-serif, 'Cormorant Garamond', serif);
+  font-size: clamp(1rem, 3.8vw, 1.28rem);
+  letter-spacing: 0.04em;
+  color: rgba(246, 239, 224, 0.9);
+}
+
+.gate-shlok {
+  margin: 20px auto 0;
+  max-width: 440px;
+  display: grid;
+  gap: 4px;
+}
+.gate-shlok p {
+  margin: 0;
+  font-family: var(--hny-font-gu, 'Noto Serif Gujarati', serif);
+  font-size: clamp(0.82rem, 3vw, 0.96rem);
+  line-height: 1.7;
+  color: rgba(246, 239, 224, 0.68);
+}
+
+.gate-cta {
+  position: relative;
+  margin-top: 30px;
+  padding: 14px 40px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f2d79a 0%, #d9b36a 48%, #b8862e 100%);
+  color: #06231f;
+  font-family: var(--hny-font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 14px 34px rgba(184, 134, 46, 0.42);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.gate-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 42px rgba(184, 134, 46, 0.55);
+}
+.cta-label {
+  position: relative;
+  z-index: 2;
+}
+.cta-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 215, 154, 0.6);
+  animation: cta-pulse 2.4s ease-out infinite;
+}
+
+.gate-audio {
+  margin: 18px 0 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: rgba(242, 215, 154, 0.62);
+  animation: gate-breathe 3.4s ease-in-out infinite;
+}
+
+@keyframes fan-open {
+  from {
+    opacity: 0;
+    transform: rotate(0deg) translateY(24px) scale(0.5);
+  }
+}
+@keyframes gate-rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+@keyframes gate-breathe {
+  0%, 100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+@keyframes gate-spin {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+@keyframes cta-pulse {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gate-glow,
+  .gate-ring,
+  .fan-feather,
+  .gate-inner,
+  .cta-ring,
+  .gate-audio {
+    animation: none !important;
+  }
+  .fan-feather,
+  .gate-inner {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .gate-fan {
+    height: 96px;
+  }
+  .fan-feather {
+    margin-inline: -11px;
+  }
+}

@@ -1,0 +1,54 @@
+<div class="hny-gate" [class.is-open]="isOpen()" role="dialog" aria-modal="true" aria-label="Wedding invitation cover">
+  <div class="gate-bg" aria-hidden="true">
+    <span class="gate-glow"></span>
+    <span class="gate-ring gate-ring-1"></span>
+    <span class="gate-ring gate-ring-2"></span>
+    <span class="gate-vignette"></span>
+  </div>
+
+  <button
+    type="button"
+    class="gate-lang"
+    (click)="flip()"
+    [attr.aria-label]="lang() === 'gu' ? 'Switch to English' : 'ગુજરાતીમાં જુઓ'"
+  >
+    {{ lang() === 'gu' ? 'EN' : 'ગુ' }}
+  </button>
+
+  <div class="gate-inner">
+    <div class="gate-fan" aria-hidden="true">
+      @for (angle of fan; track angle; let i = $index) {
+        <span class="fan-feather" [style.transform]="'rotate(' + angle + 'deg)'" [style.animation-delay]="i * 85 + 'ms'">
+          <app-honey-ornament kind="feather" [size]="24" />
+        </span>
+      }
+    </div>
+
+    <p class="gate-mantra">{{ data.gate.mantra }}</p>
+
+    <p class="gate-kicker">
+      {{ lang() === 'gu' ? 'સ્નેહનું મધુર નિમંત્રણ' : 'The Wedding Invitation Of' }}
+    </p>
+
+    <h1 class="gate-names">
+      <span class="g-name">{{ lang() === 'gu' ? 'રાજ' : 'Raj' }}</span>
+      <span class="g-amp">{{ lang() === 'gu' ? '&amp;' : '&amp;' }}</span>
+      <span class="g-name">{{ lang() === 'gu' ? 'હની' : 'Honey' }}</span>
+    </h1>
+
+    <p class="gate-date">{{ lang() === 'gu' ? data.weddingDate.fullGu : data.weddingDate.fullEn }}</p>
+
+    <div class="gate-shlok">
+      @for (line of (lang() === 'gu' ? data.gate.shlokLinesGu : data.gate.shlokLinesEn); track line) {
+        <p>{{ line }}</p>
+      }
+    </div>
+
+    <button type="button" class="gate-cta" (click)="openGate.emit()">
+      <span class="cta-label">{{ lang() === 'gu' ? data.gate.ctaGu : data.gate.ctaEn }}</span>
+      <span class="cta-ring" aria-hidden="true"></span>
+    </button>
+
+    <p class="gate-audio">{{ lang() === 'gu' ? data.gate.audioHintGu : data.gate.audioHintEn }}</p>
+  </div>
+</div>

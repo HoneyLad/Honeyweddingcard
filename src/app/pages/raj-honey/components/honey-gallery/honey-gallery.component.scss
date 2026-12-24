@@ -1,0 +1,119 @@
+:host {
+  --g-gold: var(--hny-gold, #d9b36a);
+  --g-ivory: var(--hny-ivory, #f6efe0);
+  display: block;
+}
+
+.hny-gallery {
+  position: relative;
+  padding: clamp(70px, 10vw, 120px) 20px;
+  background: linear-gradient(180deg, #04212b 0%, #052a2c 100%);
+}
+
+.gallery-wrap {
+  max-width: 1080px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.sec-eyebrow {
+  margin: 0 0 10px;
+  font-family: var(--hny-font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--g-gold);
+}
+.sec-title {
+  margin: 0 0 40px;
+  font-family: var(--hny-font-display, 'Italiana', serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 6.5vw, 3.1rem);
+  color: var(--g-ivory);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 220px;
+  gap: 14px;
+}
+.g-tile {
+  position: relative;
+  padding: 0;
+  border: 1px solid rgba(217, 179, 106, 0.2);
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #072f38;
+  box-shadow: 0 12px 30px rgba(2, 15, 18, 0.35);
+}
+.g-tile.is-wide {
+  grid-column: span 2;
+}
+.g-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.g-tile:hover img {
+  transform: scale(1.08);
+}
+.g-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px;
+  background: linear-gradient(180deg, transparent 45%, rgba(3, 20, 18, 0.85) 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.g-tile:hover .g-overlay,
+.g-tile:focus-visible .g-overlay {
+  opacity: 1;
+}
+.g-caption {
+  font-family: var(--hny-font-gu, 'Noto Serif Gujarati', serif);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  text-align: left;
+  color: var(--g-ivory);
+}
+.g-zoom {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(242, 215, 154, 0.6);
+  color: var(--hny-gold-bright, #f2d79a);
+  font-size: 1.1rem;
+}
+
+@media (max-width: 760px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 180px;
+    gap: 10px;
+  }
+  .g-overlay {
+    opacity: 1;
+    background: linear-gradient(180deg, transparent 55%, rgba(3, 20, 18, 0.8) 100%);
+  }
+}
+
+@media (max-width: 420px) {
+  .gallery-grid {
+    grid-auto-rows: 150px;
+  }
+  .g-caption {
+    font-size: 0.72rem;
+  }
+}

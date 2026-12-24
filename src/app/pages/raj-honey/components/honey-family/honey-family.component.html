@@ -1,0 +1,92 @@
+<section id="hny-parivar" class="hny-family">
+  <div class="family-wrap">
+    <p class="sec-eyebrow" honeyReveal="fade">{{ lang() === 'gu' ? 'અમારો પરિવાર' : 'With Our Families' }}</p>
+    <h2 class="sec-title" honeyReveal="up" [revealDelay]="80">
+      {{ lang() === 'gu' ? 'આશીર્વાદ આપનાર સ્વજનો' : 'Our Beloved Family' }}
+    </h2>
+
+    <!-- Nimantrak -->
+    <article class="fam-panel" honeyReveal="up">
+      <header class="fam-head">
+        <app-honey-ornament kind="lotus" [size]="26" />
+        <h3>{{ lang() === 'gu' ? data.nimantrak.titleGu : data.nimantrak.titleEn }}</h3>
+      </header>
+      <div class="fam-names single">
+        @for (name of (lang() === 'gu' ? data.nimantrak.namesGu : data.nimantrak.namesEn); track name) {
+          <span class="solo-name">{{ name }}</span>
+        }
+      </div>
+      <p class="fam-address">{{ lang() === 'gu' ? data.nimantrak.addressGu : data.nimantrak.addressEn }}</p>
+    </article>
+
+    <!-- Snehadhin -->
+    <article class="fam-panel" honeyReveal="up">
+      <header class="fam-head">
+        <app-honey-ornament kind="lotus" [size]="26" />
+        <h3>{{ lang() === 'gu' ? data.snehadhin.titleGu : data.snehadhin.titleEn }}</h3>
+      </header>
+      <div class="fam-names single grand">
+        @for (name of (lang() === 'gu' ? data.snehadhin.grandparentsGu : data.snehadhin.grandparentsEn); track name) {
+          <span class="solo-name">{{ name }}</span>
+        }
+      </div>
+      <div class="fam-pairs">
+        @for (pair of data.snehadhin.pairs; track $index) {
+          <div class="pair-row">
+            <span>{{ lang() === 'gu' ? pair.leftGu : pair.leftEn }}</span>
+            <span class="pair-dot"><app-honey-ornament kind="sparkle" [size]="11" /></span>
+            <span>{{ lang() === 'gu' ? pair.rightGu : pair.rightEn }}</span>
+          </div>
+        }
+      </div>
+    </article>
+
+    <!-- Mosal Paksh -->
+    <article class="fam-panel" honeyReveal="up">
+      <header class="fam-head">
+        <app-honey-ornament kind="lotus" [size]="26" />
+        <h3>{{ lang() === 'gu' ? data.mosalPaksh.titleGu : data.mosalPaksh.titleEn }}</h3>
+      </header>
+      <div class="fam-pairs">
+        @for (pair of data.mosalPaksh.pairs; track $index) {
+          <div class="pair-row">
+            <span>{{ lang() === 'gu' ? pair.leftGu : pair.leftEn }}</span>
+            <span class="pair-dot"><app-honey-ornament kind="sparkle" [size]="11" /></span>
+            <span>{{ lang() === 'gu' ? pair.rightGu : pair.rightEn }}</span>
+          </div>
+        }
+      </div>
+    </article>
+
+    <!-- Darshanabhilashi -->
+    <article class="fam-panel" honeyReveal="up">
+      <header class="fam-head">
+        <app-honey-ornament kind="lotus" [size]="26" />
+        <h3>{{ lang() === 'gu' ? data.darshanabhilashi.titleGu : data.darshanabhilashi.titleEn }}</h3>
+      </header>
+      <div class="fam-pairs">
+        @for (pair of data.darshanabhilashi.pairs; track $index) {
+          <div class="pair-row">
+            <span>{{ lang() === 'gu' ? pair.leftGu : pair.leftEn }}</span>
+            <span class="pair-dot"><app-honey-ornament kind="sparkle" [size]="11" /></span>
+            <span>{{ lang() === 'gu' ? pair.rightGu : pair.rightEn }}</span>
+          </div>
+        }
+      </div>
+    </article>
+
+    <!-- Baal Kalarav -->
+    <article class="fam-panel kids" honeyReveal="up">
+      <header class="fam-head">
+        <app-honey-ornament kind="heart" [size]="24" />
+        <h3>{{ lang() === 'gu' ? data.baalKalarav.titleGu : data.baalKalarav.titleEn }}</h3>
+      </header>
+      <div class="kids-lines">
+        @for (line of (lang() === 'gu' ? data.baalKalarav.linesGu : data.baalKalarav.linesEn); track line) {
+          <p>{{ line }}</p>
+        }
+      </div>
+      <p class="kids-names">{{ lang() === 'gu' ? data.baalKalarav.kidsGu : data.baalKalarav.kidsEn }}</p>
+    </article>
+  </div>
+</section>
