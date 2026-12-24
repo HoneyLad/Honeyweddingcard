@@ -28,6 +28,7 @@ export class MusicPlayerComponent implements OnInit, AfterViewInit, OnDestroy {
   protected readonly groomVariant = signal<'v1' | 'v2' | null>(null);
 
   private routerSub: Subscription | null = null;
+  private autoStartTimer: ReturnType<typeof setTimeout> | null = null;
   private gestureHandler = () => {
     void this.audioService.startOnFirstGesture();
   };
@@ -39,20 +40,38 @@ export class MusicPlayerComponent implements OnInit, AfterViewInit, OnDestroy {
       .subscribe((event) => this.updateRouteFlag(event.urlAfterRedirects));
 
     if (typeof window !== 'undefined') {
-      window.addEventListener('pointerdown', this.gestureHandler, { once: true, passive: true });
+      window.addEventListener('pointerdown', this.gestureHandler, { passive: true });
+      window.addEventListener('touchstart', this.gestureHandler, { passive: true });
+      window.addEventListener('click', this.gestureHandler, { passive: true });
+      window.addEventListener('keydown', this.gestureHandler, { passive: true });
     }
   }
 
   ngAfterViewInit(): void {
     if (this.ytHost?.nativeElement) {
       this.audioService.initYouTubePlayer(this.ytHost.nativeElement);
+      void this.audioService.autoStart();
+      if (typeof window !== 'undefined') {
+        this.autoStartTimer = setTimeout(() => {
+          if (!this.audioService.isPlaying()) {
+            void this.audioService.autoStart();
+          }
+        }, 2000);
+      }
     }
   }
 
   ngOnDestroy(): void {
     this.routerSub?.unsubscribe();
+    if (this.autoStartTimer) {
+      clearTimeout(this.autoStartTimer);
+      this.autoStartTimer = null;
+    }
     if (typeof window !== 'undefined') {
       window.removeEventListener('pointerdown', this.gestureHandler);
+      window.removeEventListener('touchstart', this.gestureHandler);
+      window.removeEventListener('click', this.gestureHandler);
+      window.removeEventListener('keydown', this.gestureHandler);
     }
   }
 
@@ -66,12 +85,14 @@ export class MusicPlayerComponent implements OnInit, AfterViewInit, OnDestroy {
     this.isGroomRoute.set(isGroom);
     this.isRoyalRoute.set(url.startsWith('/shubh-lagna') || isGroom);
     this.groomVariant.set(variant);
-    if (variant === 'v1' || variant === 'v2') {
+    if (variant === 'v1') {
+      this.audioService.setVideoId('Vjt_tfcJ3Qw', 12);
+    } else if (variant === 'v2') {
       this.audioService.setVideoId('BddP6PYo2gs', 0);
     } else if (isGroom) {
       this.audioService.setVideoId('4vFw1dzXQDs', 0);
     } else if (url.startsWith('/shubh-lagna')) {
-      this.audioService.setVideoId('GMs445idyVY', 14);
+      this.audioService.setVideoId('GMs445idyVY', 0);
     } else {
       this.audioService.setVideoId('MWT0Bg1D1P4', 0);
     }

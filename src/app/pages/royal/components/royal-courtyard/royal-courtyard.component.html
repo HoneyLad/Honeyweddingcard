@@ -34,6 +34,12 @@
         {{ lang() === 'gu' ? data.invocationsGu : data.invocationsEn }}
       </p>
 
+      <div class="parents-card parents-card-top">
+        <p class="parent-line">
+          {{ lang() === 'gu' ? data.couple.brideParentsGu : data.couple.brideParentsEn }}
+        </p>
+      </div>
+
       <h1 class="courtyard-names">
         @if (lang() === 'gu') {
           <span>{{ data.couple.brideGu }}</span>
@@ -47,9 +53,6 @@
       </h1>
 
       <div class="parents-card">
-        <p class="parent-line">
-          {{ lang() === 'gu' ? data.couple.brideParentsGu : data.couple.brideParentsEn }}
-        </p>
         <p class="parent-line">
           {{ lang() === 'gu' ? data.couple.groomParentsGu : data.couple.groomParentsEn }}
         </p>

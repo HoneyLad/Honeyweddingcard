@@ -101,15 +101,19 @@
 .parents-glass-card {
   max-width: 620px;
   width: 100%;
-  padding: 0.85rem 1.25rem;
+  padding: 0.72rem 1.25rem;
   border-radius: 14px;
   background-color: rgba(252, 248, 238, 0.08);
   border: 1px solid rgba(216, 166, 72, 0.42);
   backdrop-filter: blur(8px);
   margin-bottom: 1.5rem;
 
+  &.parents-glass-card-top {
+    margin-bottom: 0.85rem;
+  }
+
   p {
-    margin: 0.3rem 0;
+    margin: 0.15rem 0;
     font-family: 'Noto Sans Gujarati', 'Cormorant Garamond', serif;
     font-size: clamp(0.88rem, 1.4vw, 1.02rem);
     color: #f3e6cc;
