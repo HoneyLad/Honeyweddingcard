@@ -40,10 +40,11 @@ export class MusicPlayerComponent implements OnInit, AfterViewInit, OnDestroy {
       .subscribe((event) => this.updateRouteFlag(event.urlAfterRedirects));
 
     if (typeof window !== 'undefined') {
-      window.addEventListener('pointerdown', this.gestureHandler, { passive: true });
-      window.addEventListener('touchstart', this.gestureHandler, { passive: true });
-      window.addEventListener('click', this.gestureHandler, { passive: true });
-      window.addEventListener('keydown', this.gestureHandler, { passive: true });
+      window.addEventListener('pointerdown', this.gestureHandler, { capture: true, passive: true });
+      window.addEventListener('touchstart', this.gestureHandler, { capture: true, passive: true });
+      window.addEventListener('touchend', this.gestureHandler, { capture: true, passive: true });
+      window.addEventListener('click', this.gestureHandler, { capture: true, passive: true });
+      window.addEventListener('keydown', this.gestureHandler, { capture: true, passive: true });
     }
   }
 
@@ -56,7 +57,7 @@ export class MusicPlayerComponent implements OnInit, AfterViewInit, OnDestroy {
           if (!this.audioService.isPlaying()) {
             void this.audioService.autoStart();
           }
-        }, 2000);
+        }, 800);
       }
     }
   }
@@ -68,10 +69,11 @@ export class MusicPlayerComponent implements OnInit, AfterViewInit, OnDestroy {
       this.autoStartTimer = null;
     }
     if (typeof window !== 'undefined') {
-      window.removeEventListener('pointerdown', this.gestureHandler);
-      window.removeEventListener('touchstart', this.gestureHandler);
-      window.removeEventListener('click', this.gestureHandler);
-      window.removeEventListener('keydown', this.gestureHandler);
+      window.removeEventListener('pointerdown', this.gestureHandler, { capture: true });
+      window.removeEventListener('touchstart', this.gestureHandler, { capture: true });
+      window.removeEventListener('touchend', this.gestureHandler, { capture: true });
+      window.removeEventListener('click', this.gestureHandler, { capture: true });
+      window.removeEventListener('keydown', this.gestureHandler, { capture: true });
     }
   }
 
